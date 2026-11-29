@@ -99,11 +99,14 @@
       cards.forEach(function (c) {
         c.style.display = 'none';
         c.classList.remove('is-flipped', 'is-anim-out', 'is-anim-in');
+        c.style.transform = '';
       });
       var card = currentCard();
       card.style.display = '';
 
       if (incoming && !reduceMotion) {
+        // Force a reflow so the animation fires fresh
+        void card.offsetWidth;
         card.classList.add('is-anim-in');
         card.addEventListener('animationend', function h() {
           card.classList.remove('is-anim-in');
@@ -168,22 +171,23 @@
     // ── Mouse tilt (gyroscope feel) ──
     function applyTilt(card, e) {
       if (reduceMotion) return;
+      // Don't tilt a flipped card — the CSS transform handles that
+      if (card.classList.contains('is-flipped')) return;
       var rect = card.getBoundingClientRect();
       var cx = rect.left + rect.width / 2;
       var cy = rect.top + rect.height / 2;
-      var dx = (e.clientX - cx) / (rect.width / 2);   // -1 to 1
-      var dy = (e.clientY - cy) / (rect.height / 2);  // -1 to 1
-      var tiltX = -dy * 6;   // max 6deg vertical
-      var tiltY = dx * 8;    // max 8deg horizontal
-      card.style.transform = card.classList.contains('is-flipped')
-        ? 'rotateY(180deg) rotateX(' + (-tiltX) + 'deg) rotateY(' + (-tiltY + 180) + 'deg)'
-        : 'rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
+      var dx = (e.clientX - cx) / (rect.width / 2);
+      var dy = (e.clientY - cy) / (rect.height / 2);
+      var tiltX = -dy * 5;
+      var tiltY =  dx * 7;
+      card.style.transform = 'rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
     }
 
     function clearTilt(card) {
-      card.style.transform = card.classList.contains('is-flipped')
-        ? 'rotateY(180deg)'
-        : '';
+      // Only clear the inline tilt — CSS handles the flip rotation
+      if (!card.classList.contains('is-flipped')) {
+        card.style.transform = '';
+      }
     }
 
     stage.addEventListener('mousemove', function (e) {

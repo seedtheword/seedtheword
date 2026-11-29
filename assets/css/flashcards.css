@@ -128,12 +128,11 @@
 .fc-card {
   position: absolute;
   top: 0; left: 50%;
-  /* tilt via custom props — never overwrites the flip transform */
   --fc-tilt-x: 0deg;
   --fc-tilt-y: 0deg;
   transform: translateX(-50%) rotateX(var(--fc-tilt-x)) rotateY(var(--fc-tilt-y));
   width: 100%; max-width: 620px;
-  min-height: 420px;
+  min-height: 380px;
   transform-style: preserve-3d;
   cursor: pointer;
   z-index: 1;
@@ -173,8 +172,8 @@
   border: 1px solid var(--fc-glass-border);
   box-shadow: var(--fc-shadow);
   background: var(--fc-glass-strong);
-  overflow: auto;
-  /* Gold top accent bar */
+  /* overflow: visible so buttons/QR at the bottom aren't clipped */
+  overflow: visible;
 }
 /* Sheen overlay on front face */
 .fc-face--front::after {

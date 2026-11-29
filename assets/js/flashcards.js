@@ -103,6 +103,11 @@
 
     function showCard(card, animate) {
       card.style.display = '';
+      // Update stage height to match this card's natural height
+      requestAnimationFrame(function () {
+        var h = card.offsetHeight;
+        if (h > 10) stage.style.minHeight = h + 'px';
+      });
       if (animate && !reduceMotion) {
         // Force reflow so animation restarts
         void card.offsetWidth;
@@ -190,6 +195,11 @@
       var flipped = card.classList.toggle('is-flipped');
       dots.children[order[pos]].classList.toggle('is-flipped', flipped);
       flipBtn.textContent = flipped ? 'Flip back' : 'Flip';
+      // Resize stage after flip transition completes
+      setTimeout(function () {
+        var h = card.offsetHeight;
+        if (h > 10) stage.style.minHeight = h + 'px';
+      }, 680);
     }
 
     // ── Mouse tilt via CSS custom props (never touches transform) ──

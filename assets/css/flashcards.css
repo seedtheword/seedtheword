@@ -1,235 +1,426 @@
 /* ============================================================
-   Seed the Word — Flashcard deck (shared across the how-to pages)
-   Flip to memorize · swipe on mobile · richer desktop layout.
-   Warm glass / gold + green to match the how-to pages.
+   Seed the Word — Flashcard deck v2 (Premium 3D edition)
+   
+   What's new vs v1:
+   - Deck-stack illusion: next 2 cards peek out behind current
+   - Card entry: staggered fade-up on page load
+   - 3D flip: custom cubic-bezier for a satisfying "snap"
+   - Navigation: current card "throws" forward on advance,
+     next card rises from the deck
+   - Hover tilt: subtle gyroscope 3D perspective on mouse move
+   - Light sheen: glimmer sweep across front face on hover
+   - Back face: warm tinted surface + gold glow so it reads
+     clearly as the "answer" state
+   - Flip button pulses subtly to invite interaction
    ============================================================ */
+
 :root {
-  --fc-bg: var(--color-bg, #FDFBF7);
-  --fc-ink: var(--color-text, #1A1E24);
-  --fc-ink-2: var(--color-text-secondary, #4a5260);
-  --fc-muted: var(--color-text-muted, #6b7280);
-  --fc-gold: var(--color-gold, #D97736);
-  --fc-gold-soft: var(--color-gold-soft, rgba(217,119,54,0.08));
-  --fc-green: var(--color-olive, #2C4A3E);
-  --fc-green-soft: var(--color-olive-soft, rgba(44,74,62,0.08));
-  --fc-glass: rgba(255, 255, 255, 0.72);
+  --fc-bg:           var(--color-bg, #FDFBF7);
+  --fc-ink:          var(--color-text, #1A1E24);
+  --fc-ink-2:        var(--color-text-secondary, #4a5260);
+  --fc-muted:        var(--color-text-muted, #6b7280);
+  --fc-gold:         var(--color-gold, #D97736);
+  --fc-gold-soft:    var(--color-gold-soft, rgba(217,119,54,0.08));
+  --fc-green:        var(--color-olive, #2C4A3E);
+  --fc-green-soft:   var(--color-olive-soft, rgba(44,74,62,0.08));
+  --fc-glass:        rgba(255,255,255,0.72);
   --fc-glass-strong: var(--color-bg-elevated, #FFFFFF);
   --fc-glass-border: var(--color-border, #E8E4DF);
-  --fc-border: var(--color-border-subtle, rgba(0,0,0,0.06));
-  --fc-radius: var(--radius-xl, 24px);
-  --fc-shadow: var(--shadow-md, 0 4px 16px rgba(0,0,0,0.08));
-  --fc-shadow-lg: var(--shadow-lg, 0 8px 40px rgba(0,0,0,0.10));
-  --fc-blur: blur(18px);
-  --fc-ease: var(--ease, cubic-bezier(0.4,0,0.2,1));
+  --fc-border:       var(--color-border-subtle, rgba(0,0,0,0.06));
+  --fc-radius:       var(--radius-xl, 24px);
+  --fc-shadow:       0 8px 32px rgba(0,0,0,0.10);
+  --fc-shadow-lg:    0 20px 60px rgba(0,0,0,0.18);
+  --fc-shadow-deck:  0 4px 12px rgba(0,0,0,0.08);
+  --fc-blur:         blur(18px);
+  /* Flip: fast-in, decelerate at the end — feels physical */
+  --fc-flip-ease:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Navigation throw */
+  --fc-throw-ease:   cubic-bezier(0.55, 0, 1, 0.45);
+  --fc-rise-ease:    cubic-bezier(0.0, 0.0, 0.2, 1.0);
 }
 
-/* Deck shell */
-.fc-deck { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+/* ── Deck shell ── */
+.fc-deck {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
 .fc-deck__head {
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
 }
 .fc-deck__progress {
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.8rem; font-weight: 700;
-  letter-spacing: 0.04em; color: var(--fc-green);
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--fc-green);
 }
 .fc-deck__tools { display: flex; gap: 0.5rem; }
+
+/* Tool buttons */
 .fc-tool {
   display: inline-flex; align-items: center; gap: 0.35rem;
   padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--fc-glass-border); background: var(--fc-glass);
   backdrop-filter: var(--fc-blur); -webkit-backdrop-filter: var(--fc-blur);
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600;
-  color: var(--fc-ink-2); transition: all 0.2s var(--fc-ease);
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.78rem; font-weight: 600; color: var(--fc-ink-2);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.fc-tool:hover { border-color: var(--fc-gold); color: var(--fc-gold); transform: translateY(-1px); }
+.fc-tool:hover {
+  border-color: var(--fc-gold); color: var(--fc-gold);
+  transform: translateY(-1px); box-shadow: 0 4px 12px rgba(217,119,54,0.15);
+}
 
-/* Progress dots */
-.fc-dots { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
-.fc-dot {
-  width: 9px; height: 9px; border-radius: 50%; border: none; cursor: pointer; padding: 0;
-  background: rgba(44, 95, 46, 0.22); transition: all 0.2s var(--fc-ease);
+/* ── Progress dots ── */
+.fc-dots {
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+  justify-content: center; margin-top: 1rem;
 }
-.fc-dot.is-active { background: var(--fc-green); transform: scale(1.3); }
+.fc-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  border: none; cursor: pointer; padding: 0;
+  background: rgba(44,74,62,0.18);
+  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.fc-dot.is-active {
+  background: var(--fc-green); transform: scale(1.4);
+  box-shadow: 0 0 0 3px rgba(44,74,62,0.15);
+}
 .fc-dot.is-flipped { background: var(--fc-gold); }
 
-/* Stage — where the current card lives (mobile-first single card) */
+/* ── Stage — 3D viewport ── */
 .fc-stage {
-  position: relative; perspective: 1600px;
-  min-height: 380px; display: flex; align-items: stretch; justify-content: center;
+  position: relative;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+  min-height: 420px;
+  display: flex; align-items: center; justify-content: center;
   touch-action: pan-y;
+  /* Extra bottom padding so deck shadows aren't clipped */
+  padding-bottom: 1.5rem;
 }
 
-/* Card */
+/* ── Deck stack: ghost cards peek behind the active one ── */
+/* JS adds .fc-deck-ghost-1 and .fc-deck-ghost-2 to the stage */
+.fc-deck-ghost {
+  position: absolute;
+  width: 100%; max-width: 620px;
+  min-height: 420px;
+  border-radius: var(--fc-radius);
+  border: 1px solid var(--fc-glass-border);
+  background: var(--fc-glass-strong);
+  pointer-events: none;
+  transform-origin: center bottom;
+}
+.fc-deck-ghost--1 {
+  transform: translateY(10px) scale(0.96) rotateX(1deg);
+  opacity: 0.6;
+  box-shadow: var(--fc-shadow-deck);
+  z-index: 0;
+}
+.fc-deck-ghost--2 {
+  transform: translateY(20px) scale(0.92) rotateX(2deg);
+  opacity: 0.35;
+  box-shadow: var(--fc-shadow-deck);
+  z-index: -1;
+}
+
+/* ── Card ── */
 .fc-card {
-  position: relative; width: 100%; max-width: 620px;
-  transform-style: preserve-3d; cursor: pointer;
-  transition: transform 0.55s var(--fc-ease);
-  min-height: 380px;
+  position: relative;
+  width: 100%; max-width: 620px;
+  min-height: 420px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  z-index: 1;
+  /* Default state: risen from deck */
+  transition: transform 0.65s var(--fc-flip-ease);
+  /* Entry animation */
+  animation: fc-card-entry 0.6s var(--fc-rise-ease) both;
 }
-.fc-card.is-flipped { transform: rotateY(180deg); }
-.fc-card.is-anim-out { opacity: 0; transform: translateX(var(--fc-slide, -40px)) scale(0.96); transition: opacity 0.18s, transform 0.18s; }
 
-.fc-face {
-  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 2.5rem 2rem; border-radius: var(--fc-radius);
-  border: 1px solid var(--fc-glass-border); box-shadow: var(--fc-shadow);
-  background: var(--fc-glass-strong); backdrop-filter: var(--fc-blur); -webkit-backdrop-filter: var(--fc-blur);
-  overflow: auto;
+@keyframes fc-card-entry {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
-.fc-face--front { }
-.fc-face--back { transform: rotateY(180deg); background: linear-gradient(140deg, var(--fc-green-soft), var(--fc-gold-soft)), var(--fc-glass-strong); }
-/* Colored top accent per face */
+
+/* Flipped state */
+.fc-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Throw forward (navigate away) */
+.fc-card.is-anim-out {
+  opacity: 0;
+  transform: translateY(-24px) scale(1.04) rotateX(6deg);
+  transition: opacity 0.22s var(--fc-throw-ease),
+              transform 0.22s var(--fc-throw-ease);
+  pointer-events: none;
+}
+/* Rise in (new card entering) */
+.fc-card.is-anim-in {
+  animation: fc-card-rise 0.42s var(--fc-rise-ease) both;
+}
+@keyframes fc-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Card faces ── */
+.fc-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2.5rem 2rem;
+  border-radius: var(--fc-radius);
+  border: 1px solid var(--fc-glass-border);
+  box-shadow: var(--fc-shadow);
+  background: var(--fc-glass-strong);
+  overflow: auto;
+  /* Gold top accent bar */
+}
+/* Sheen overlay on front face */
+.fc-face--front::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: var(--fc-radius);
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  transition: background-position 0.6s ease;
+  pointer-events: none;
+}
+.fc-card:hover .fc-face--front::after {
+  background-position: -200% 0;
+}
+
+/* Top accent bar */
 .fc-face::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
   border-radius: var(--fc-radius) var(--fc-radius) 0 0;
   background: linear-gradient(90deg, var(--fc-green), var(--fc-gold));
 }
 
+/* Back face — distinct warm surface + gold glow so user knows it flipped */
+.fc-face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(
+    145deg,
+    rgba(44,74,62,0.06) 0%,
+    rgba(217,119,54,0.05) 100%
+  ), var(--fc-glass-strong);
+  border-color: rgba(217,119,54,0.3);
+  box-shadow: 0 8px 32px rgba(217,119,54,0.12), var(--fc-shadow);
+}
+/* Back face accent bar is gold-first */
+.fc-face--back::before {
+  background: linear-gradient(90deg, var(--fc-gold), var(--fc-green));
+}
+
+/* ── Typography ── */
 .fc-kicker {
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.68rem; font-weight: 800;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--fc-gold); margin: 0 0 0.85rem;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--fc-gold); margin: 0 0 0.85rem;
 }
 .fc-front-title {
-  font-family: var(--font-serif, 'Fraunces', Georgia, serif); font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
   font-weight: 600; color: var(--fc-ink); line-height: 1.2; margin: 0;
 }
-.fc-front-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; color: var(--fc-muted); margin: 0.85rem 0 0; line-height: 1.6; }
-.fc-back-title {
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; font-weight: 800;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--fc-green); margin: 0 0 0.75rem;
+.fc-front-sub {
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.9rem; color: var(--fc-muted); margin: 0.85rem 0 0; line-height: 1.6;
 }
-.fc-back-body { font-family: 'Inter', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.75; color: var(--fc-ink-2); }
+.fc-back-title {
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--fc-green); margin: 0 0 0.75rem;
+}
+.fc-back-body {
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.98rem; line-height: 1.75; color: var(--fc-ink-2);
+}
 .fc-back-body p { margin: 0 0 0.85rem; }
 .fc-back-body ul { padding-left: 1.2rem; margin: 0.5rem 0 0.85rem; }
 .fc-back-body li { margin-bottom: 0.4rem; }
 .fc-back-body li::marker { color: var(--fc-gold); }
-.fc-back-body a { color: var(--fc-gold); font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; }
+.fc-back-body a {
+  color: var(--fc-gold); font-weight: 600; text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
 .fc-back-body a:hover { border-bottom-color: var(--fc-gold); }
 .fc-back-body strong { color: var(--fc-ink); }
 
-/* Flip hint */
-.fc-flip-hint {
-  position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center;
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; color: var(--fc-muted);
-  pointer-events: none;
+/* Scripture card variant */
+.fc-card--scripture .fc-face--front {
+  background: linear-gradient(135deg, var(--fc-green-soft), var(--fc-gold-soft)),
+              var(--fc-glass-strong);
 }
-.fc-flip-hint__key { display: none; }
+.fc-scripture-quote {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+  font-style: italic; line-height: 1.55; color: var(--fc-ink); margin: 0;
+}
+.fc-scripture-cite {
+  display: block;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.8rem; font-weight: 700; color: var(--fc-green);
+  margin-top: 1rem; letter-spacing: 0.02em;
+}
 
-/* Scripture card variant (front only, elegant) */
-.fc-card--scripture .fc-face--front { background: linear-gradient(135deg, var(--fc-green-soft), var(--fc-gold-soft)), var(--fc-glass-strong); }
-.fc-scripture-quote { font-family: var(--font-serif, 'Fraunces', Georgia, serif); font-size: clamp(1.15rem, 3.5vw, 1.5rem); font-style: italic; line-height: 1.55; color: var(--fc-ink); margin: 0; }
-.fc-scripture-cite { display: block; font-family: 'Inter', system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--fc-green); margin-top: 1rem; letter-spacing: 0.02em; }
-
-/* Nav arrows */
+/* ── Nav arrows ── */
 .fc-nav {
-  display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; margin-top: 1.25rem;
 }
 .fc-arrow {
   width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--fc-glass-border); background: var(--fc-glass-strong);
   backdrop-filter: var(--fc-blur); -webkit-backdrop-filter: var(--fc-blur);
-  font-size: 1.3rem; color: var(--fc-green); display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--fc-shadow); transition: all 0.2s var(--fc-ease);
+  font-size: 1.3rem; color: var(--fc-green);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--fc-shadow-deck);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
 }
-.fc-arrow:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--fc-shadow-lg); border-color: var(--fc-gold); color: var(--fc-gold); }
-.fc-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+.fc-arrow:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: var(--fc-shadow-lg);
+  border-color: var(--fc-gold); color: var(--fc-gold);
+}
+.fc-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* Flip button — pulses gently to invite first interaction */
 .fc-nav__flip {
-  padding: 0.85rem 1.6rem; border-radius: 999px; cursor: pointer;
-  border: none; background: linear-gradient(135deg, var(--fc-green), #3a7d3c); color: #fff;
-  font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 0.9rem;
-  box-shadow: 0 4px 16px rgba(44, 95, 46, 0.3); transition: all 0.2s var(--fc-ease);
+  padding: 0.85rem 1.75rem; border-radius: 999px; cursor: pointer; border: none;
+  background: linear-gradient(135deg, var(--fc-green) 0%, #3a7d3c 100%);
+  color: #fff;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-weight: 700; font-size: 0.9rem;
+  box-shadow: 0 4px 20px rgba(44,74,62,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fc-flip-pulse 3s ease-in-out infinite;
 }
-.fc-nav__flip:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(44, 95, 46, 0.4); }
+@keyframes fc-flip-pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(44,74,62,0.35); }
+  50%       { box-shadow: 0 4px 28px rgba(44,74,62,0.55); }
+}
+.fc-nav__flip:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(44,74,62,0.5);
+  animation: none;
+}
 
-/* Card CTA button (used on cards that end with an action).
-   NOTE: these are <a> tags, and the how-to pages have a page-level
-   `.seed-card a { color: gold }` rule. We force WHITE text with !important so
-   the label is always high-contrast on the colored button, no matter the page. */
+/* ── Card CTA button ── */
 .fc-card-btn {
-  display: inline-block; margin-top: 1rem; padding: 0.8rem 1.6rem; border-radius: 14px;
+  display: inline-block; margin-top: 1rem;
+  padding: 0.8rem 1.6rem; border-radius: 14px;
   background: linear-gradient(135deg, var(--fc-green), #3a7d3c);
-  color: #fff !important; text-decoration: none !important; border-bottom: none !important;
-  font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 0.9rem;
-  box-shadow: 0 4px 16px rgba(44, 95, 46, 0.3); transition: all 0.2s var(--fc-ease);
+  color: #fff !important; text-decoration: none !important;
+  border-bottom: none !important;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-weight: 700; font-size: 0.9rem;
+  box-shadow: 0 4px 16px rgba(44,74,62,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-.fc-card-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(44, 95, 46, 0.4); color: #fff !important; }
-/* Gold variant: deep, saturated gold with WHITE text for strong contrast. */
-.fc-card-btn--gold { background: linear-gradient(135deg, #9a6a15, #b8801f); color: #fff !important; box-shadow: 0 4px 16px rgba(154, 106, 21, 0.4); }
-.fc-card-btn--gold:hover { box-shadow: 0 8px 24px rgba(154, 106, 21, 0.5); color: #fff !important; }
-.fc-card-qr { width: 116px; height: 116px; border-radius: 12px; border: 1px solid var(--fc-border); margin-top: 1rem; display: block; }
+.fc-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(44,74,62,0.45);
+  color: #fff !important;
+}
+.fc-card-btn--gold {
+  background: linear-gradient(135deg, #9a6a15, #b8801f);
+  box-shadow: 0 4px 16px rgba(154,106,21,0.4);
+  color: #fff !important;
+}
+.fc-card-btn--gold:hover {
+  box-shadow: 0 8px 24px rgba(154,106,21,0.5); color: #fff !important;
+}
 
-/* Live stat chips on a card */
-.fc-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 0.5rem; }
-.fc-stat { background: var(--fc-glass); border: 1px solid var(--fc-glass-border); border-radius: 14px; padding: 0.9rem; text-align: center; }
-.fc-stat__num { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--fc-green); line-height: 1; }
-.fc-stat__label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fc-muted); margin-top: 0.35rem; }
+/* ── QR code ── */
+.fc-card-qr {
+  width: 116px; height: 116px; border-radius: 12px;
+  border: 1px solid var(--fc-border); margin-top: 1rem; display: block;
+}
 
-/* Desktop: richer layout — bigger stage + an overview strip of upcoming cards */
+/* ── Desktop overview strip ── */
 @media (min-width: 900px) {
-  .fc-stage { min-height: 440px; }
-  .fc-card, .fc-face { min-height: 440px; }
-  .fc-face { padding: 3rem 3rem; }
+  .fc-stage { min-height: 460px; }
+  .fc-card, .fc-face, .fc-deck-ghost { min-height: 460px; }
+  .fc-face { padding: 3rem; }
   .fc-overview { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
 }
 .fc-overview { display: none; }
 .fc-mini {
   padding: 0.55rem 0.95rem; border-radius: 12px; cursor: pointer; max-width: 180px;
   border: 1px solid var(--fc-glass-border); background: var(--fc-glass);
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.76rem; font-weight: 600; color: var(--fc-ink-2);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.2s var(--fc-ease);
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.76rem; font-weight: 600; color: var(--fc-ink-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: transform 0.18s, border-color 0.18s, color 0.18s;
 }
 .fc-mini.is-active { border-color: var(--fc-green); color: var(--fc-green); background: var(--fc-green-soft); }
 .fc-mini:hover { transform: translateY(-1px); border-color: var(--fc-gold); }
 
-/* No-JS fallback: show all cards stacked, front + back visible */
+/* ── No-JS fallback ── */
 .fc-nojs .fc-card { position: relative; transform: none !important; margin-bottom: 1rem; min-height: auto; }
 .fc-nojs .fc-face { position: relative; inset: auto; transform: none !important; backface-visibility: visible; margin-bottom: 0.5rem; }
+.fc-nojs .fc-deck-ghost { display: none; }
 
+/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .fc-card { transition: none; }
-  .fc-arrow, .fc-tool, .fc-card-btn, .fc-nav__flip, .fc-mini { transition: none; }
+  .fc-card { transition: none; animation: none; }
+  .fc-card.is-anim-in { animation: none; }
+  .fc-nav__flip { animation: none; }
+  .fc-arrow, .fc-tool, .fc-card-btn, .fc-mini { transition: none; }
+  .fc-face--front::after { transition: none; }
 }
 
-
-/* Print/Save button on the deck */
+/* ── Print button ── */
 .fc-print {
   display: inline-flex; align-items: center; gap: 0.35rem;
   padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--fc-glass-border); background: var(--fc-glass);
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600;
-  color: var(--fc-ink-2); transition: all 0.2s var(--fc-ease);
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size: 0.78rem; font-weight: 600; color: var(--fc-ink-2);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
 }
 .fc-print:hover { border-color: var(--fc-green); color: var(--fc-green); transform: translateY(-1px); }
 
-/* ── Print layout: flatten the deck into a clean take-home sheet ──
-   Every card prints with BOTH sides visible (concept + explanation),
-   one card per block, page-breaks between cards, no interactive chrome. */
+/* ── Print layout ── */
 @media print {
-  /* Print ONLY the dedicated print container that JS builds on demand
-     (#fc-print-root). Everything else on the page is hidden. This avoids the
-     3D-transform / absolute-position issues of the live flip cards. */
   body > *:not(#fc-print-root) { display: none !important; }
   #fc-print-root { display: block !important; }
   body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }
-
-/* On-demand print container (hidden on screen, shown only when printing). */
 #fc-print-root { display: none; padding: 0.25in 0.2in; color: #111; }
-#fc-print-root .fcp-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; margin: 0 0 0.15rem; color: #1a3a1e; }
-#fc-print-root .fcp-sub { font-family: 'Inter', system-ui, sans-serif; font-size: 0.8rem; color: #555; margin: 0 0 0.9rem; }
+#fc-print-root .fcp-title { font-family: var(--font-serif, 'Fraunces', Georgia, serif); font-size: 1.6rem; margin: 0 0 0.15rem; color: #1a3a1e; }
+#fc-print-root .fcp-sub { font-family: var(--font-sans, 'Inter', system-ui, sans-serif); font-size: 0.8rem; color: #555; margin: 0 0 0.9rem; }
 #fc-print-root .fcp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35in; }
-#fc-print-root .fcp-card {
-  border: 1.5px solid #c8963e; border-radius: 12px; padding: 0.28in 0.28in;
-  break-inside: avoid; page-break-inside: avoid; min-height: 2.6in;
-  display: flex; flex-direction: column;
-}
-#fc-print-root .fcp-kicker { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #9a6a15; margin: 0 0 0.4rem; }
-#fc-print-root .fcp-q { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; color: #111; margin: 0 0 0.35rem; line-height: 1.2; }
-#fc-print-root .fcp-divider { border: 0; border-top: 1px dashed #c8963e; margin: 0.35rem 0; }
-#fc-print-root .fcp-a { font-family: 'Inter', system-ui, sans-serif; font-size: 0.85rem; line-height: 1.5; color: #222; }
+#fc-print-root .fcp-card { border: 1.5px solid #D97736; border-radius: 12px; padding: 0.28in; break-inside: avoid; page-break-inside: avoid; min-height: 2.6in; display: flex; flex-direction: column; }
+#fc-print-root .fcp-kicker { font-family: var(--font-sans, 'Inter', system-ui, sans-serif); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #9a6a15; margin: 0 0 0.4rem; }
+#fc-print-root .fcp-q { font-family: var(--font-serif, 'Fraunces', Georgia, serif); font-size: 1.15rem; color: #111; margin: 0 0 0.35rem; line-height: 1.2; }
+#fc-print-root .fcp-divider { border: 0; border-top: 1px dashed #D97736; margin: 0.35rem 0; }
+#fc-print-root .fcp-a { font-family: var(--font-sans, 'Inter', system-ui, sans-serif); font-size: 0.85rem; line-height: 1.5; color: #222; }
 #fc-print-root .fcp-a p { margin: 0 0 0.4rem; }
 #fc-print-root .fcp-a ul { margin: 0.2rem 0 0.4rem; padding-left: 1.1rem; }
 #fc-print-root .fcp-a li { margin-bottom: 0.2rem; }

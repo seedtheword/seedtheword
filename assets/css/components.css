@@ -1,0 +1,643 @@
+/* ============================================================
+   Seed the Word — Shared Component Library v1
+   
+   Aesthetic reference: news.html (editorial, warm, restrained)
+   Tokens: always from theme.css — never hardcode hex here.
+   
+   Load order: after theme.css, before page-specific styles.
+   <link rel="stylesheet" href="assets/css/components.css?v=1">
+   ============================================================ */
+
+/* ── Fonts (canonical import — use this, not Playfair Display) ── */
+/* Loaded via Google Fonts in <head>:
+   family=Fraunces:opsz,wght@9..144,400;600;700
+   family=Inter:wght@400;500;600;700
+   family=IBM+Plex+Mono:wght@400;500               ← new addition for labels
+*/
+
+/* ============================================================
+   1. KICKER / EYEBROW LABEL
+   The small uppercase mono label above a section title or card.
+   Used everywhere — previously reinvented on every page.
+   ============================================================ */
+.kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+.kicker--muted {
+  color: var(--color-text-muted);
+}
+.kicker--olive {
+  color: var(--color-olive);
+}
+
+/* ============================================================
+   2. SECTION TITLE
+   Editorial-weight serif heading with optional gold underbar.
+   ============================================================ */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  font-weight: 400;              /* editorial — not heavy */
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0 0 1.5rem;
+  line-height: 1.2;
+}
+.section-title--center {
+  text-align: center;
+}
+.section-title--underbar {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-border);
+}
+/* Gold accent line — narrower, editorial */
+.section-title--accent::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--color-gold);
+  margin-top: 0.6rem;
+  border-radius: 2px;
+}
+.section-title--center.section-title--accent::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================
+   3. EDITORIAL CARD  (the news.html card pattern)
+   White card, 1px warm border, clean hover.
+   For content cards: testimonies, announcements, event previews.
+   ============================================================ */
+.card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--duration-normal) var(--ease),
+              transform var(--duration-normal) var(--ease);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.card__img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+.card__body {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.card__title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 0;
+}
+.card__text {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin: 0;
+  flex: 1;
+}
+.card__link {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  text-decoration: none;
+  margin-top: auto;
+  align-self: flex-start;
+}
+.card__link:hover {
+  color: var(--color-gold-hover);
+}
+
+/* Gold-left-border announcement variant */
+.card--announcement {
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.card--announcement-urgent {
+  border-left-color: var(--color-danger);
+}
+
+/* ============================================================
+   4. SCRIPTURE / QUOTE BLOCK
+   Warm gradient background, serif italic body, gold cite.
+   ============================================================ */
+.scripture-block {
+  position: relative;
+  background: linear-gradient(135deg, var(--color-olive-soft) 0%, var(--color-gold-soft) 100%);
+  border: 1px solid rgba(44, 74, 62, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 1.75rem 2rem 1.5rem;
+}
+.scripture-block::before {
+  content: '\201C';            /* opening curly quote */
+  position: absolute;
+  top: -0.4rem;
+  left: 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  color: var(--color-olive);
+  opacity: 0.18;
+  line-height: 1;
+  pointer-events: none;
+}
+.scripture-block__text {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--color-text);
+  margin: 0;
+}
+.scripture-block__cite {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-olive);
+  margin-top: 0.85rem;
+}
+/* Voice / prayer variant — plainer, centered */
+.scripture-block--plain {
+  background: var(--color-bg-subtle);
+  border: none;
+  text-align: center;
+}
+.scripture-block--plain::before {
+  display: none;
+}
+
+/* ============================================================
+   5. STATUS / LABEL PILL  (badges, tags, priority chips)
+   ============================================================ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pill--olive {
+  background: var(--color-olive-soft);
+  color: var(--color-olive);
+}
+.pill--gold {
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+}
+.pill--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.pill--muted {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+}
+/* Solid fill variant (for hero tags like news.html) */
+.pill--solid-gold {
+  background: var(--color-gold);
+  color: #fff;
+}
+.pill--solid-olive {
+  background: var(--color-olive);
+  color: #fff;
+}
+/* Live indicator */
+.pill--live {
+  background: var(--color-danger);
+  color: #fff;
+  animation: pill-pulse 2s infinite;
+}
+@keyframes pill-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+/* ============================================================
+   6. BUTTONS
+   Corrected system: primary = olive, accent = gold.
+   Replaces the red btn-primary in main.css for new components.
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease),
+              box-shadow var(--duration-fast) var(--ease),
+              background-color var(--duration-fast) var(--ease);
+  white-space: nowrap;
+}
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+/* Primary — olive */
+.btn--primary {
+  background: var(--color-olive);
+  color: #fff;
+  border-color: var(--color-olive);
+}
+.btn--primary:hover {
+  background: var(--color-olive-hover);
+  border-color: var(--color-olive-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+/* Accent — gold */
+.btn--accent {
+  background: var(--color-gold);
+  color: #fff;
+  border-color: var(--color-gold);
+}
+.btn--accent:hover {
+  background: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+/* Outline */
+.btn--outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.btn--outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-1px);
+}
+/* Ghost — minimal */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border-color: transparent;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.btn--ghost:hover {
+  color: var(--color-text);
+  background: var(--color-bg-subtle);
+}
+/* Size modifiers */
+.btn--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+}
+.btn--lg {
+  padding: 1rem 2.25rem;
+  font-size: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+/* ============================================================
+   7. SKELETON SHIMMER  (reference implementation)
+   Matches the design codex. Use this — not the main.css shimmer.
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-bg-elevated) 50%,
+    var(--color-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skel-shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+  color: transparent !important;
+  pointer-events: none;
+}
+@keyframes skel-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+/* Common skeleton shapes */
+.skeleton--text {
+  height: 1em;
+  border-radius: 3px;
+  display: block;
+}
+.skeleton--title {
+  height: 1.4rem;
+  width: 60%;
+  border-radius: 3px;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.skeleton--img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+.skeleton--avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ============================================================
+   8. TOAST NOTIFICATION  (non-blocking, screen reader friendly)
+   JS: stwToast(message, type)  — type: 'success'|'error'|'info'
+   ============================================================ */
+.toast-stack {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 9999;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(90vw, 420px);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--color-slate);
+  color: var(--color-cream);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: toast-in 0.25s var(--ease) both;
+}
+.toast--success { background: var(--color-olive); }
+.toast--error   { background: var(--color-danger); }
+.toast--info    { background: var(--color-info); }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toast-out {
+  to   { opacity: 0; transform: translateY(4px) scale(0.97); }
+}
+
+/* ============================================================
+   9. MODAL SHELL  (backdrop + sheet pattern)
+   Shared across news, community, store pages.
+   ============================================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal[hidden],
+.modal:not(.is-open) {
+  display: none !important;
+}
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal__sheet {
+  position: relative;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-xl);
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.modal__title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0;
+}
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-xs);
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal__close:hover {
+  color: var(--color-text);
+  background: var(--color-bg-subtle);
+}
+.modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+
+/* ============================================================
+   10. NAV PILL  (bottom-of-page "continue" links)
+   From how-to pages — now a shared pattern.
+   ============================================================ */
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-bg-elevated);
+  transition: border-color var(--duration-fast) var(--ease),
+              color var(--duration-fast) var(--ease),
+              transform var(--duration-fast) var(--ease);
+}
+.nav-pill:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-1px);
+}
+.nav-pill-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ============================================================
+   11. STEP NUMBER BADGE  (numbered process steps)
+   ============================================================ */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-olive-soft);
+  border: 1px solid rgba(44, 74, 62, 0.15);
+  color: var(--color-olive);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   12. FORM FIELDS  (canonical focus pattern)
+   ============================================================ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.field__label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.field__input,
+.field__select,
+.field__textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: var(--color-bg-elevated);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease),
+              box-shadow var(--duration-fast) var(--ease);
+  -webkit-appearance: none;
+}
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-glow);
+}
+.field__input::placeholder,
+.field__textarea::placeholder {
+  color: var(--color-text-muted);
+}
+.field__hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.field--error .field__input,
+.field--error .field__textarea {
+  border-color: var(--color-danger);
+}
+.field--error .field__hint {
+  color: var(--color-danger);
+}
+
+/* ============================================================
+   13. DARK MODE overrides  (all tokens already handle this —
+   these are component-level dark mode adjustments only)
+   ============================================================ */
+[data-theme="dark"] .card {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border);
+}
+[data-theme="dark"] .scripture-block {
+  border-color: rgba(74, 138, 114, 0.2);
+}
+[data-theme="dark"] .modal__sheet {
+  background: var(--color-bg-elevated);
+}
+
+/* ============================================================
+   14. REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .btn,
+  .nav-pill,
+  .skeleton {
+    transition: none;
+    animation: none;
+  }
+  .pill--live,
+  .toast {
+    animation: none;
+  }
+}

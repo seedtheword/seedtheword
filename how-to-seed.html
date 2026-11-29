@@ -10,47 +10,20 @@
   <meta property="og:title" content="How to Seed — Plant the Word wherever you go">
   <meta property="og:description" content="Join our team, get trained, and start sharing Bibles and the Gospel.">
   <meta property="og:image" content="https://seedtheword.org/assets/images/og-image.jpg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/theme.css?v=1">
   <link rel="stylesheet" href="assets/css/main.css?v=33">
+  <link rel="stylesheet" href="assets/css/components.css?v=1">
   <link rel="stylesheet" href="assets/css/flashcards.css?v=5">
   <script src="assets/js/theme-toggle.js?v=1"></script>
   <style>
     /* ============================================================
-       How to Seed — Soft UI / Liquid Glass / Minimalist
-       Inspired by PayPal (clean spacing), Apple (translucent layers),
-       Nike (bold statements). Mobile-first. Gold + Green accents.
+       How to Seed — aligned to design codex (components.css v1)
+       All --seed-* locals removed. Using theme.css tokens only.
        ============================================================ */
-    :root {
-      --seed-bg: #f4f1ec;
-      --seed-surface: rgba(255, 255, 255, 0.6);
-      --seed-glass: rgba(255, 255, 255, 0.45);
-      --seed-glass-border: rgba(255, 255, 255, 0.7);
-      --seed-glass-strong: rgba(255, 255, 255, 0.72);
-      --seed-ink: #1a1a1a;
-      --seed-ink-2: #3d3d3d;
-      --seed-muted: #6b6b6b;
-      --seed-gold: #c8963e;
-      --seed-gold-soft: rgba(200, 150, 62, 0.12);
-      --seed-green: #2c5f2e;
-      --seed-green-soft: rgba(44, 95, 46, 0.10);
-      --seed-green-glow: rgba(44, 95, 46, 0.25);
-      --seed-border: rgba(0, 0, 0, 0.06);
-      --seed-radius: 24px;
-      --seed-radius-sm: 16px;
-      --seed-radius-xs: 10px;
-      --seed-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
-      --seed-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.08);
-      --seed-blur: blur(20px);
-      --seed-transition: cubic-bezier(0.4, 0, 0.2, 1);
-    }
 
     body {
-      background: var(--seed-bg);
-      background-image:
-        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(44, 95, 46, 0.06) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(200, 150, 62, 0.06) 0%, transparent 50%);
-      min-height: 100vh;
+      background: var(--color-bg);
     }
 
     /* -- Hero -- */
@@ -67,50 +40,47 @@
       left: -20%;
       width: 140%;
       height: 140%;
-      background: radial-gradient(ellipse at 50% 30%, rgba(44, 95, 46, 0.08) 0%, transparent 60%);
+      background: radial-gradient(ellipse at 50% 30%, var(--color-olive-soft) 0%, transparent 60%);
       pointer-events: none;
     }
     .seed-hero__phase {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.5rem 1.25rem;
-      background: var(--seed-glass);
-      backdrop-filter: var(--seed-blur);
-      -webkit-backdrop-filter: var(--seed-blur);
-      border: 1px solid var(--seed-glass-border);
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      padding: 0.4rem 1.1rem;
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--seed-green);
+      color: var(--color-olive);
       margin-bottom: 1.5rem;
     }
     .seed-hero__phase-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--seed-green);
-      box-shadow: 0 0 8px var(--seed-green-glow);
+      background: var(--color-olive);
     }
     .seed-hero__title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: var(--font-serif);
       font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 700;
-      color: var(--seed-ink);
+      font-weight: 400;
+      color: var(--color-text);
       margin: 0 0 1rem;
       letter-spacing: -0.02em;
       line-height: 1.1;
     }
     .seed-hero__subtitle {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--seed-muted);
-      max-width: 560px;
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: var(--color-text-muted);
+      max-width: 540px;
       margin: 0 auto;
-      line-height: 1.7;
-      font-weight: 400;
+      line-height: 1.75;
     }
 
     /* -- Content container -- */
@@ -120,236 +90,39 @@
       padding: 0 1.5rem 5rem;
     }
 
-    /* -- Glass cards -- */
-    .seed-card {
-      background: var(--seed-glass-strong);
-      backdrop-filter: var(--seed-blur);
-      -webkit-backdrop-filter: var(--seed-blur);
-      border: 1px solid var(--seed-glass-border);
-      border-radius: var(--seed-radius);
-      padding: 2.5rem 2rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--seed-shadow);
-      transition: transform 0.3s var(--seed-transition), box-shadow 0.3s var(--seed-transition);
-    }
-    .seed-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--seed-shadow-lg);
-    }
-    .seed-card__kicker {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--seed-gold);
-      margin: 0 0 0.75rem;
-    }
-    .seed-card__title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--seed-ink);
-      margin: 0 0 1rem;
-      line-height: 1.3;
-    }
-    .seed-card p,
-    .seed-card li {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: var(--seed-ink-2);
-    }
-    .seed-card ul {
-      padding-left: 1.25rem;
-      margin: 0.75rem 0 1rem;
-    }
-    .seed-card li {
-      margin-bottom: 0.5rem;
-    }
-    .seed-card li::marker {
-      color: var(--seed-gold);
-    }
-    .seed-card a {
-      color: var(--seed-gold);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-    .seed-card a:hover {
-      border-bottom-color: var(--seed-gold);
-    }
-
-    /* -- Scripture accent card -- */
-    .seed-scripture {
-      position: relative;
-      background: linear-gradient(135deg, var(--seed-green-soft) 0%, var(--seed-gold-soft) 100%);
-      border: 1px solid rgba(44, 95, 46, 0.15);
-      border-radius: var(--seed-radius-sm);
-      padding: 1.75rem 2rem;
-      margin: 1.5rem 0;
-    }
-    .seed-scripture::before {
-      content: '"';
-      position: absolute;
-      top: -0.3rem;
-      left: 1.25rem;
-      font-family: 'Playfair Display', serif;
-      font-size: 4rem;
-      color: var(--seed-green);
-      opacity: 0.2;
-      line-height: 1;
-    }
-    .seed-scripture p {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.05rem;
-      font-style: italic;
-      line-height: 1.7;
-      color: var(--seed-ink);
-      margin: 0;
-    }
-    .seed-scripture cite {
-      display: block;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.78rem;
-      font-style: normal;
-      font-weight: 600;
-      color: var(--seed-green);
-      margin-top: 0.75rem;
-      letter-spacing: 0.02em;
-    }
-
-    /* -- Step cards (numbered process) -- */
-    .seed-steps {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-    @media (min-width: 540px) {
-      .seed-steps {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    .seed-step {
-      background: var(--seed-glass);
-      backdrop-filter: var(--seed-blur);
-      -webkit-backdrop-filter: var(--seed-blur);
-      border: 1px solid var(--seed-glass-border);
-      border-radius: var(--seed-radius-sm);
-      padding: 1.75rem 1.5rem;
-      text-align: left;
-      transition: transform 0.3s var(--seed-transition), box-shadow 0.3s var(--seed-transition);
-    }
-    .seed-step:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--seed-shadow);
-    }
-    .seed-step__number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--seed-green-soft);
-      color: var(--seed-green);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.8rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      border: 1px solid rgba(44, 95, 46, 0.15);
-    }
-    .seed-step__title {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--seed-ink);
-      margin: 0 0 0.5rem;
-    }
-    .seed-step__desc {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.88rem;
-      color: var(--seed-muted);
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    /* -- CTA card (elevated glass with gold accent) -- */
+    /* -- CTA card (elevated with gold top accent) -- */
     .seed-cta {
       position: relative;
-      background: var(--seed-glass-strong);
-      backdrop-filter: var(--seed-blur);
-      -webkit-backdrop-filter: var(--seed-blur);
-      border: 1px solid var(--seed-glass-border);
-      border-radius: var(--seed-radius);
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
       padding: 3rem 2rem;
       margin: 2rem 0;
       text-align: center;
-      box-shadow: var(--seed-shadow-lg);
+      box-shadow: var(--shadow-md);
       overflow: hidden;
     }
     .seed-cta::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--seed-green), var(--seed-gold));
-      border-radius: var(--seed-radius) var(--seed-radius) 0 0;
+      background: linear-gradient(90deg, var(--color-olive), var(--color-gold));
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     }
     .seed-cta__title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: var(--font-serif);
       font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--seed-ink);
+      font-weight: 400;
+      color: var(--color-text);
       margin: 0 0 0.6rem;
     }
     .seed-cta__desc {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.92rem;
-      color: var(--seed-muted);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
       margin: 0 0 1.5rem;
-      line-height: 1.6;
-    }
-    .seed-cta__btn {
-      display: inline-block;
-      padding: 0.9rem 2rem;
-      background: linear-gradient(135deg, var(--seed-green) 0%, #3a7d3c 100%);
-      color: #fff;
-      border-radius: 14px;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      box-shadow: 0 4px 16px rgba(44, 95, 46, 0.3);
-      transition: transform 0.2s var(--seed-transition), box-shadow 0.2s var(--seed-transition);
-    }
-    .seed-cta__btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(44, 95, 46, 0.4);
-    }
-    .seed-cta__btn--gold {
-      background: linear-gradient(135deg, var(--seed-gold) 0%, #d4a84b 100%);
-      box-shadow: 0 4px 16px rgba(200, 150, 62, 0.3);
-    }
-    .seed-cta__btn--gold:hover {
-      box-shadow: 0 6px 24px rgba(200, 150, 62, 0.4);
-    }
-    .seed-cta__qr {
-      width: 120px;
-      height: 120px;
-      margin: 1.25rem auto 0;
-      display: block;
-      border-radius: var(--seed-radius-xs);
-      border: 1px solid var(--seed-border);
-    }
-    .seed-cta__qr-hint {
-      font-size: 0.72rem;
-      color: var(--seed-muted);
-      margin-top: 0.6rem;
+      line-height: 1.65;
     }
 
     /* -- Navigation footer -- */
@@ -357,80 +130,18 @@
       text-align: center;
       margin-top: 3rem;
       padding-top: 2rem;
-    }
-    .seed-nav-footer__label {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--seed-muted);
-      margin: 0 0 1rem;
-    }
-    .seed-nav-links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .seed-nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.75rem 1.5rem;
-      background: var(--seed-glass);
-      backdrop-filter: var(--seed-blur);
-      -webkit-backdrop-filter: var(--seed-blur);
-      border: 1px solid var(--seed-glass-border);
-      border-radius: 999px;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--seed-ink-2);
-      text-decoration: none;
-      transition: all 0.2s var(--seed-transition);
-    }
-    .seed-nav-link:hover {
-      background: var(--seed-glass-strong);
-      border-color: var(--seed-gold);
-      color: var(--seed-gold);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(200, 150, 62, 0.15);
+      border-top: 1px solid var(--color-border);
     }
 
-    /* -- Mobile refinements -- */
+    /* -- Mobile -- */
     @media (max-width: 600px) {
-      .seed-hero {
-        padding: 3.5rem 1.25rem 3rem;
-      }
-      .seed-card {
-        padding: 2rem 1.5rem;
-        border-radius: 20px;
-      }
-      .seed-cta {
-        padding: 2.5rem 1.5rem;
-      }
-      .seed-steps {
-        grid-template-columns: 1fr;
-      }
-      .seed-nav-links {
-        flex-direction: column;
-        align-items: center;
-      }
+      .seed-hero { padding: 3.5rem 1.25rem 3rem; }
+      .seed-cta { padding: 2.5rem 1.5rem; }
     }
 
     /* -- Reduced motion -- */
     @media (prefers-reduced-motion: reduce) {
-      .seed-card,
-      .seed-step,
-      .seed-cta__btn,
-      .seed-nav-link {
-        transition: none;
-      }
-      .seed-card:hover,
-      .seed-step:hover {
-        transform: none;
-      }
+      .seed-cta:hover { transform: none; }
     }
   </style>
 </head>
@@ -449,7 +160,7 @@
 
 <!-- Content -->
 <div class="seed-content">
-  <p style="text-align:center;font-family:'Inter',sans-serif;font-size:0.9rem;color:var(--seed-muted);margin:0 0 1.5rem;">Flip each card to learn it — swipe or use the arrows to move</p>
+  <p style="text-align:center;font-family:var(--font-sans);font-size:0.85rem;color:var(--color-text-muted);margin:0 0 1.5rem;">Flip each card to learn it — swipe or use the arrows to move</p>
 
   <section class="fc-deck fc-nojs" data-fc-deck aria-label="How to Seed flashcards">
 
@@ -588,11 +299,11 @@
 
   <!-- Navigation -->
   <nav class="seed-nav-footer" aria-label="Continue the journey">
-    <p class="seed-nav-footer__label">Continue the journey</p>
-    <div class="seed-nav-links">
-      <a class="seed-nav-link" href="how-to-grow.html">💧 How to Grow</a>
-      <a class="seed-nav-link" href="how-to-harvest.html">🌾 How to Harvest</a>
-      <a class="seed-nav-link" href="start-here.html">📖 Start Here</a>
+    <p class="kicker kicker--muted" style="margin-bottom:1rem;">Continue the journey</p>
+    <div class="nav-pill-row">
+      <a class="nav-pill" href="how-to-grow.html">💧 How to Grow</a>
+      <a class="nav-pill" href="how-to-harvest.html">🌾 How to Harvest</a>
+      <a class="nav-pill" href="start-here.html">📖 Start Here</a>
     </div>
   </nav>
 </div>

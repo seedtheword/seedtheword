@@ -10,388 +10,92 @@
   <meta property="og:title" content="How to Harvest — Gather the Fruit">
   <meta property="og:description" content="Testimonies, church placement, and the fruit of faithful evangelism.">
   <meta property="og:image" content="https://seedtheword.org/assets/images/og-image.jpg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/theme.css?v=1">
   <link rel="stylesheet" href="assets/css/main.css?v=33">
+  <link rel="stylesheet" href="assets/css/components.css?v=1">
   <link rel="stylesheet" href="assets/css/flashcards.css?v=6">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
   <script src="assets/js/theme-toggle.js?v=1"></script>
   <style>
-    /* ============================================================
-       How to Harvest — Soft UI / Liquid Glass / Minimalist
-       Same design system as seed/grow pages. Green + Gold accents.
-       ============================================================ */
-    :root {
-      --harv-bg: #f4f1ec;
-      --harv-surface: rgba(255, 255, 255, 0.6);
-      --harv-glass: rgba(255, 255, 255, 0.45);
-      --harv-glass-border: rgba(255, 255, 255, 0.7);
-      --harv-glass-strong: rgba(255, 255, 255, 0.72);
-      --harv-ink: #1a1a1a;
-      --harv-ink-2: #3d3d3d;
-      --harv-muted: #6b6b6b;
-      --harv-gold: #c8963e;
-      --harv-gold-soft: rgba(200, 150, 62, 0.12);
-      --harv-green: #2c5f2e;
-      --harv-green-soft: rgba(44, 95, 46, 0.10);
-      --harv-green-glow: rgba(44, 95, 46, 0.25);
-      --harv-border: rgba(0, 0, 0, 0.06);
-      --harv-radius: 24px;
-      --harv-radius-sm: 16px;
-      --harv-radius-xs: 10px;
-      --harv-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
-      --harv-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.08);
-      --harv-blur: blur(20px);
-      --harv-transition: cubic-bezier(0.4, 0, 0.2, 1);
+    /* ── DaisyUI brand override ── */
+    :root, [data-theme="light"] {
+      --rounded-box: 1rem; --rounded-btn: 0.625rem; --rounded-badge: 1.9rem; --animation-btn: 0.15s;
     }
+    .btn-primary  { background-color: var(--color-olive) !important; border-color: var(--color-olive) !important; }
+    .btn-primary:hover { background-color: var(--color-olive-hover) !important; border-color: var(--color-olive-hover) !important; }
+    .btn-secondary { background-color: var(--color-gold) !important; border-color: var(--color-gold) !important; }
+    .btn-secondary:hover { background-color: var(--color-gold-hover) !important; border-color: var(--color-gold-hover) !important; }
 
-    body {
-      background: var(--harv-bg);
-      background-image:
-        radial-gradient(ellipse 80% 60% at 50% 10%, rgba(200, 150, 62, 0.07) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 30% 90%, rgba(44, 95, 46, 0.05) 0%, transparent 50%);
-      min-height: 100vh;
-    }
+    body { background: var(--color-bg); }
 
-    /* ── Hero ── */
-    .harv-hero {
-      position: relative;
-      padding: 5rem 1.5rem 4rem;
-      text-align: center;
-      overflow: hidden;
+    /* Hero */
+    .page-hero {
+      position: relative; padding: 5rem 1.5rem 4rem;
+      text-align: center; overflow: hidden;
     }
-    .harv-hero::before {
-      content: '';
-      position: absolute;
-      top: -40%;
-      left: -20%;
-      width: 140%;
-      height: 140%;
-      background: radial-gradient(ellipse at 50% 40%, rgba(200, 150, 62, 0.05) 0%, transparent 60%);
+    .page-hero::before {
+      content: ''; position: absolute; top: -40%; left: -20%;
+      width: 140%; height: 140%;
+      background: radial-gradient(ellipse at 50% 40%, var(--color-gold-soft) 0%, transparent 60%);
       pointer-events: none;
     }
-    .harv-hero__phase {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1.25rem;
-      background: var(--harv-glass);
-      backdrop-filter: var(--harv-blur);
-      -webkit-backdrop-filter: var(--harv-blur);
-      border: 1px solid var(--harv-glass-border);
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--harv-green);
+    .page-hero__phase {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      background: var(--color-bg-elevated); border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-olive);
       margin-bottom: 1.5rem;
     }
-    .harv-hero__phase-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--harv-gold), var(--harv-green));
-      box-shadow: 0 0 8px rgba(200, 150, 62, 0.4);
+    .page-hero__phase-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-gold), var(--color-olive));
     }
-    .harv-hero__title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 700;
-      color: var(--harv-ink);
-      margin: 0 0 1rem;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+    .page-hero__title {
+      font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 400; color: var(--color-text); margin: 0 0 1rem;
+      letter-spacing: -0.02em; line-height: 1.1;
     }
-    .harv-hero__subtitle {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--harv-muted);
-      max-width: 580px;
-      margin: 0 auto;
-      line-height: 1.7;
-      font-weight: 400;
+    .page-hero__subtitle {
+      font-family: var(--font-sans); font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: var(--color-text-muted); max-width: 580px; margin: 0 auto; line-height: 1.75;
     }
 
-    /* ── Content container ── */
-    .harv-content {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 1.5rem 5rem;
+    /* Content container */
+    .page-content { max-width: 800px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+    /* CTA card */
+    .page-cta {
+      position: relative; background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+      padding: 3rem 2rem; margin: 2rem 0; text-align: center;
+      box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .page-cta::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--color-olive), var(--color-gold));
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+    .page-cta__title {
+      font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400;
+      color: var(--color-text); margin: 0 0 0.6rem;
+    }
+    .page-cta__desc {
+      font-family: var(--font-sans); font-size: 0.9rem;
+      color: var(--color-text-muted); margin: 0 0 1.5rem; line-height: 1.65;
     }
 
-    /* ── Glass cards ── */
-    .harv-card {
-      background: var(--harv-glass-strong);
-      backdrop-filter: var(--harv-blur);
-      -webkit-backdrop-filter: var(--harv-blur);
-      border: 1px solid var(--harv-glass-border);
-      border-radius: var(--harv-radius);
-      padding: 2.5rem 2rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--harv-shadow);
-      transition: transform 0.3s var(--harv-transition), box-shadow 0.3s var(--harv-transition);
-    }
-    .harv-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--harv-shadow-lg);
-    }
-    .harv-card__kicker {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--harv-gold);
-      margin: 0 0 0.75rem;
-    }
-    .harv-card__title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--harv-ink);
-      margin: 0 0 1rem;
-      line-height: 1.3;
-    }
-    .harv-card p,
-    .harv-card li {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: var(--harv-ink-2);
-    }
-    .harv-card ul {
-      padding-left: 1.25rem;
-      margin: 0.75rem 0 1rem;
-    }
-    .harv-card li {
-      margin-bottom: 0.5rem;
-    }
-    .harv-card li::marker {
-      color: var(--harv-gold);
-    }
-    .harv-card a {
-      color: var(--harv-gold);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-    .harv-card a:hover {
-      border-bottom-color: var(--harv-gold);
+    /* Navigation footer */
+    .page-nav-footer {
+      text-align: center; margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
     }
 
-    /* ── Scripture block ── */
-    .harv-scripture {
-      position: relative;
-      background: linear-gradient(135deg, var(--harv-gold-soft) 0%, var(--harv-green-soft) 100%);
-      border: 1px solid rgba(200, 150, 62, 0.15);
-      border-radius: var(--harv-radius-sm);
-      padding: 1.75rem 2rem;
-      margin: 1.5rem 0;
-    }
-    .harv-scripture::before {
-      content: '"';
-      position: absolute;
-      top: -0.3rem;
-      left: 1.25rem;
-      font-family: 'Playfair Display', serif;
-      font-size: 4rem;
-      color: var(--harv-gold);
-      opacity: 0.25;
-      line-height: 1;
-    }
-    .harv-scripture p {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.05rem;
-      font-style: italic;
-      line-height: 1.7;
-      color: var(--harv-ink);
-      margin: 0;
-    }
-    .harv-scripture cite {
-      display: block;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.78rem;
-      font-style: normal;
-      font-weight: 600;
-      color: var(--harv-gold);
-      margin-top: 0.75rem;
-      letter-spacing: 0.02em;
-    }
-
-    /* ── Impact stats ── */
-    .harv-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-    @media (min-width: 540px) {
-      .harv-stats {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    .harv-stat {
-      background: var(--harv-glass);
-      backdrop-filter: var(--harv-blur);
-      -webkit-backdrop-filter: var(--harv-blur);
-      border: 1px solid var(--harv-glass-border);
-      border-radius: var(--harv-radius-sm);
-      padding: 1.5rem 1rem;
-      text-align: center;
-      transition: transform 0.3s var(--harv-transition);
-    }
-    .harv-stat:hover {
-      transform: translateY(-3px);
-    }
-    .harv-stat__number {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--harv-green);
-      line-height: 1;
-      margin-bottom: 0.4rem;
-    }
-    .harv-stat__label {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--harv-muted);
-      text-transform: uppercase;
-    }
-
-    /* ── CTA block ── */
-    .harv-cta {
-      position: relative;
-      background: var(--harv-glass-strong);
-      backdrop-filter: var(--harv-blur);
-      -webkit-backdrop-filter: var(--harv-blur);
-      border: 1px solid var(--harv-glass-border);
-      border-radius: var(--harv-radius);
-      padding: 3rem 2rem;
-      margin: 2rem 0;
-      text-align: center;
-      box-shadow: var(--harv-shadow-lg);
-      overflow: hidden;
-    }
-    .harv-cta::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--harv-green), var(--harv-gold));
-      border-radius: var(--harv-radius) var(--harv-radius) 0 0;
-    }
-    .harv-cta__title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: var(--harv-ink);
-      margin: 0 0 0.5rem;
-    }
-    .harv-cta__desc {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.9rem;
-      color: var(--harv-muted);
-      margin: 0 0 1.25rem;
-      line-height: 1.6;
-    }
-    .harv-cta__btn {
-      display: inline-block;
-      padding: 0.85rem 1.75rem;
-      background: linear-gradient(135deg, var(--harv-gold) 0%, #d4a84b 100%);
-      color: #fff;
-      border-radius: 14px;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      box-shadow: 0 4px 16px rgba(200, 150, 62, 0.3);
-      transition: transform 0.2s var(--harv-transition), box-shadow 0.2s var(--harv-transition);
-    }
-    .harv-cta__btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(200, 150, 62, 0.4);
-    }
-
-    /* ── Navigation footer ── */
-    .harv-nav-footer {
-      text-align: center;
-      margin-top: 3rem;
-      padding-top: 2rem;
-    }
-    .harv-nav-footer__label {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--harv-muted);
-      margin: 0 0 1rem;
-    }
-    .harv-nav-links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .harv-nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.75rem 1.5rem;
-      background: var(--harv-glass);
-      backdrop-filter: var(--harv-blur);
-      -webkit-backdrop-filter: var(--harv-blur);
-      border: 1px solid var(--harv-glass-border);
-      border-radius: 999px;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--harv-ink-2);
-      text-decoration: none;
-      transition: all 0.2s var(--harv-transition);
-    }
-    .harv-nav-link:hover {
-      background: var(--harv-glass-strong);
-      border-color: var(--harv-gold);
-      color: var(--harv-gold);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(200, 150, 62, 0.15);
-    }
-
-    /* ── Mobile ── */
     @media (max-width: 600px) {
-      .harv-hero {
-        padding: 3.5rem 1.25rem 3rem;
-      }
-      .harv-card {
-        padding: 2rem 1.5rem;
-        border-radius: 20px;
-      }
-      .harv-cta {
-        padding: 2.5rem 1.5rem;
-      }
-      .harv-stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .harv-nav-links {
-        flex-direction: column;
-        align-items: center;
-      }
-    }
-
-    /* ── Reduced motion ── */
-    @media (prefers-reduced-motion: reduce) {
-      .harv-card, .harv-stat, .harv-cta__btn, .harv-nav-link {
-        transition: none;
-      }
-      .harv-card:hover, .harv-stat:hover {
-        transform: none;
-      }
+      .page-hero { padding: 3.5rem 1.25rem 3rem; }
+      .page-cta  { padding: 2.5rem 1.5rem; }
     }
   </style>
 </head>
@@ -399,18 +103,37 @@
 <header class="site-header" id="site-header"><div class="container"><div class="header-left"><a href="index.html" class="site-logo"><img src="assets/images/stw-logo.jpg" alt="Seed the Word" class="site-logo__img">Seed the Word</a></div><nav id="site-nav"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="store.html">Store</a></li><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="community.html">Community</a></li><li><a href="team.html" class="nav-login">Login</a></li></ul></nav><button class="hamburger" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button></div></header>
 
 <!-- Hero -->
-<section class="harv-hero">
-  <div class="harv-hero__phase">
-    <span class="harv-hero__phase-dot"></span>
+<section class="page-hero">
+  <div class="page-hero__phase">
+    <span class="page-hero__phase-dot"></span>
     Phase 3
   </div>
-  <h1 class="harv-hero__title">How to Harvest</h1>
-  <p class="harv-hero__subtitle">Gather the fruit. See what God has done through faithful sowing, celebrate the testimonies, and help believers find their home in the body of Christ.</p>
+  <h1 class="page-hero__title">How to Harvest</h1>
+  <p class="page-hero__subtitle">Gather the fruit. See what God has done through faithful sowing, celebrate the testimonies, and help believers find their home in the body of Christ.</p>
 </section>
 
 <!-- Content -->
-<div class="harv-content">
-  <p style="text-align:center;font-family:'Inter',sans-serif;font-size:0.9rem;color:var(--harv-muted,#6b6b6b);margin:0 0 1.5rem;">Flip each card to learn it · swipe or use the arrows to move</p>
+<div class="page-content">
+
+  <!-- Stepper -->
+  <div style="display:flex;align-items:flex-start;justify-content:center;gap:0;margin-bottom:2rem;padding:0 0.5rem;">
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+      <div style="width:2rem;height:2rem;border-radius:50%;background:var(--color-bg-elevated);border:2px solid var(--color-border);color:var(--color-text-muted);display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:0.72rem;font-weight:700;">1</div>
+      <div style="font-family:var(--font-sans);font-size:0.72rem;color:var(--color-text-muted);font-weight:600;margin-top:0.4rem;">Seed</div>
+    </div>
+    <div style="flex:1;height:2px;background:var(--color-olive);margin-top:1rem;min-width:1.5rem;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+      <div style="width:2rem;height:2rem;border-radius:50%;background:var(--color-bg-elevated);border:2px solid var(--color-border);color:var(--color-text-muted);display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:0.72rem;font-weight:700;">2</div>
+      <div style="font-family:var(--font-sans);font-size:0.72rem;color:var(--color-text-muted);font-weight:600;margin-top:0.4rem;">Grow</div>
+    </div>
+    <div style="flex:1;height:2px;background:var(--color-olive);margin-top:1rem;min-width:1.5rem;"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+      <div style="width:2rem;height:2rem;border-radius:50%;background:var(--color-olive);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:0.72rem;font-weight:700;position:relative;z-index:1;">3</div>
+      <div style="font-family:var(--font-sans);font-size:0.72rem;color:var(--color-olive);font-weight:600;margin-top:0.4rem;">Harvest</div>
+    </div>
+  </div>
+
+  <p style="text-align:center;font-family:var(--font-sans);font-size:0.85rem;color:var(--color-text-muted);margin:0 0 1.5rem;">Flip each card to learn it — swipe or use the arrows to move</p>
 
   <section class="fc-deck fc-nojs" data-fc-deck aria-label="How to Harvest flashcards">
 
@@ -496,12 +219,12 @@
   </section>
 
   <!-- Navigation -->
-  <nav class="harv-nav-footer" aria-label="Continue the journey">
-    <p class="harv-nav-footer__label">Continue the journey</p>
-    <div class="harv-nav-links">
-      <a class="harv-nav-link" href="how-to-seed.html">🌱 How to Seed</a>
-      <a class="harv-nav-link" href="how-to-grow.html">💧 How to Grow</a>
-      <a class="harv-nav-link" href="start-here.html">📖 Start Here</a>
+  <nav class="page-nav-footer" aria-label="Continue the journey">
+    <p class="kicker kicker--muted" style="margin-bottom:1rem;">Continue the journey</p>
+    <div class="nav-pill-row">
+      <a class="nav-pill" href="how-to-seed.html">🌱 How to Seed</a>
+      <a class="nav-pill" href="how-to-grow.html">💧 How to Grow</a>
+      <a class="nav-pill" href="start-here.html">📖 Start Here</a>
     </div>
   </nav>
 </div>
@@ -561,7 +284,7 @@
   </div>
 </footer>
 <script src="assets/js/flashcards.js?v=4"></script>
-<!-- Live impact numbers from MinistryStats (falls back to the static values). -->
+<!-- Live impact numbers -->
 <script>
 (function(){
   function set(id,val){ var el=document.getElementById(id); if(el&&val!=null) el.textContent=val; }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618751,
-  "lastModified": "2026-11-29T21:10:32Z",
+  "lastUpdateId": 669618752,
+  "lastModified": "2026-11-29T22:40:31Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -975,6 +975,16 @@
       "kind": "telegram",
       "text": "Team, let's be praying for Ella's dad Jorge:\n\n\"My father was having some heart issues this weekend so we've been at the ER all weekend\"",
       "ts": "2026-11-29T20:57:52Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 7931,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "I noticed my Spotify had years of my music, so I looked and downloaded every year to my library.\n\nAnd what is crazy is I can tell exactly what was happening every year of my life.\n\nI can't wait to see what the year looks like now.\n\nProbably filled with worship, and praise.\n\nAnd thats my prayer and Thanksgiving.\n\nI saw my life just in song choices, go deep into the pit, and start the process of leaving it.\n\nNow I am free of it, and I am excited of what I might see.",
+      "ts": "2026-11-29T22:34:36Z"
     }
   ]
 }

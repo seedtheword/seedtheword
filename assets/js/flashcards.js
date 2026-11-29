@@ -1,19 +1,19 @@
 /* ============================================================
-   Seed the Word — Flashcard deck controller v2 (Premium)
-
-   New in v2:
-   - Ghost cards create a physical deck-stack illusion
-   - Navigation throws the current card forward and rises
-     the next one from the deck
-   - Mouse-move tilt (gyroscope feel) on the active card
-   - Flip button pulses on first card to invite interaction
-   - Card entry stagger on page load
+   Seed the Word — Flashcard deck controller v3
+   
+   Fixed in v3:
+   - Cards use position:absolute inside the stage — only the
+     active card is ever visible, ghosts sit behind it
+   - Flip works via CSS class — no inline transform fighting
+   - Tilt uses CSS custom properties so it never touches
+     the transform property that CSS flip uses
+   - Navigation throw/rise is class-based animation
    ============================================================ */
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function initDeck(deck) {
     var cards = Array.prototype.slice.call(deck.querySelectorAll('.fc-card'));
@@ -38,14 +38,21 @@
     var stage = document.createElement('div');
     stage.className = 'fc-stage';
 
-    // Ghost cards (deck-stack illusion)
-    var ghost1 = document.createElement('div');
-    ghost1.className = 'fc-deck-ghost fc-deck-ghost--1';
+    // Ghost cards (purely decorative — peek behind active card)
     var ghost2 = document.createElement('div');
     ghost2.className = 'fc-deck-ghost fc-deck-ghost--2';
+    ghost2.setAttribute('aria-hidden', 'true');
+    var ghost1 = document.createElement('div');
+    ghost1.className = 'fc-deck-ghost fc-deck-ghost--1';
+    ghost1.setAttribute('aria-hidden', 'true');
+
     stage.appendChild(ghost2);
     stage.appendChild(ghost1);
-    cards.forEach(function (c) { stage.appendChild(c); });
+    // Cards go in AFTER ghosts so they layer on top
+    cards.forEach(function (c) {
+      c.style.display = 'none'; // hide all initially
+      stage.appendChild(c);
+    });
 
     var nav = document.createElement('div');
     nav.className = 'fc-nav';
@@ -80,32 +87,24 @@
     deck.appendChild(dots);
     deck.appendChild(overview);
 
-    var progressEl   = head.querySelector('[data-fc-progress]');
-    var flipBtn      = nav.querySelector('[data-fc-flip]');
-    var prevBtn      = nav.querySelector('[data-fc-prev]');
-    var nextBtn      = nav.querySelector('[data-fc-next]');
+    var progressEl = head.querySelector('[data-fc-progress]');
+    var flipBtn    = nav.querySelector('[data-fc-flip]');
+    var prevBtn    = nav.querySelector('[data-fc-prev]');
+    var nextBtn    = nav.querySelector('[data-fc-next]');
 
     function currentCard() { return cards[order[pos]]; }
     function hasBack(card) { return !!card.querySelector('.fc-face--back'); }
 
-    // ── Show ghosts based on how many cards remain ──
     function updateGhosts() {
       var remaining = cards.length - pos - 1;
-      ghost1.style.opacity = remaining >= 1 ? '' : '0';
-      ghost2.style.opacity = remaining >= 2 ? '' : '0';
+      ghost1.style.visibility = remaining >= 1 ? 'visible' : 'hidden';
+      ghost2.style.visibility = remaining >= 2 ? 'visible' : 'hidden';
     }
 
-    function render(incoming) {
-      cards.forEach(function (c) {
-        c.style.display = 'none';
-        c.classList.remove('is-flipped', 'is-anim-out', 'is-anim-in');
-        c.style.transform = '';
-      });
-      var card = currentCard();
+    function showCard(card, animate) {
       card.style.display = '';
-
-      if (incoming && !reduceMotion) {
-        // Force a reflow so the animation fires fresh
+      if (animate && !reduceMotion) {
+        // Force reflow so animation restarts
         void card.offsetWidth;
         card.classList.add('is-anim-in');
         card.addEventListener('animationend', function h() {
@@ -113,10 +112,28 @@
           card.removeEventListener('animationend', h);
         });
       }
+    }
+
+    function hideCard(card) {
+      card.style.display = 'none';
+      card.classList.remove('is-flipped', 'is-anim-in', 'is-anim-out');
+      // Clear any inline tilt
+      card.style.setProperty('--fc-tilt-x', '0deg');
+      card.style.setProperty('--fc-tilt-y', '0deg');
+    }
+
+    function render(incoming) {
+      // Hide all cards
+      cards.forEach(hideCard);
+
+      // Show current
+      showCard(currentCard(), incoming);
 
       progressEl.textContent = (pos + 1) + ' / ' + cards.length;
       prevBtn.disabled = pos === 0;
       nextBtn.disabled = pos === cards.length - 1;
+
+      var card = currentCard();
       flipBtn.style.visibility = hasBack(card) ? 'visible' : 'hidden';
       flipBtn.textContent = 'Flip';
 
@@ -130,35 +147,42 @@
       updateGhosts();
     }
 
-    function goTo(newPos, dir) {
+    function goTo(newPos) {
       if (newPos < 0 || newPos >= cards.length || newPos === pos) return;
       if (isAnimating) return;
-      isAnimating = true;
-
-      var outgoing = currentCard();
-      clearTilt(outgoing);
 
       if (reduceMotion) {
-        pos = newPos; render(false); isAnimating = false; return;
+        pos = newPos; render(false); return;
       }
 
+      isAnimating = true;
+      var outgoing = currentCard();
+
+      // Throw outgoing card off screen
       outgoing.classList.add('is-anim-out');
-      var delay = 200;
-      setTimeout(function () {
-        outgoing.classList.remove('is-anim-out');
-        outgoing.style.display = 'none';
+      outgoing.addEventListener('animationend', function h() {
+        outgoing.removeEventListener('animationend', h);
+        hideCard(outgoing);
         pos = newPos;
         render(true);
         isAnimating = false;
-      }, delay);
+      });
+
+      // Safety fallback if animation doesn't fire (e.g. display:none)
+      setTimeout(function () {
+        if (isAnimating) {
+          hideCard(outgoing);
+          pos = newPos;
+          render(true);
+          isAnimating = false;
+        }
+      }, 400);
     }
 
     function goToCardIndex(cardIdx) {
       var p = order.indexOf(cardIdx);
-      if (p >= 0 && p !== pos) goTo(p, p > pos ? 1 : -1);
+      if (p >= 0 && p !== pos) goTo(p);
     }
-    function next() { goTo(pos + 1, 1); }
-    function prev() { goTo(pos - 1, -1); }
 
     function flip() {
       var card = currentCard();
@@ -168,45 +192,28 @@
       flipBtn.textContent = flipped ? 'Flip back' : 'Flip';
     }
 
-    // ── Mouse tilt (gyroscope feel) ──
-    function applyTilt(card, e) {
-      if (reduceMotion) return;
-      // Don't tilt a flipped card — the CSS transform handles that
-      if (card.classList.contains('is-flipped')) return;
-      var rect = card.getBoundingClientRect();
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
-      var dx = (e.clientX - cx) / (rect.width / 2);
-      var dy = (e.clientY - cy) / (rect.height / 2);
-      var tiltX = -dy * 5;
-      var tiltY =  dx * 7;
-      card.style.transform = 'rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
-    }
-
-    function clearTilt(card) {
-      // Only clear the inline tilt — CSS handles the flip rotation
-      if (!card.classList.contains('is-flipped')) {
-        card.style.transform = '';
-      }
-    }
-
+    // ── Mouse tilt via CSS custom props (never touches transform) ──
     stage.addEventListener('mousemove', function (e) {
+      if (reduceMotion || isAnimating) return;
       var card = currentCard();
-      if (card && !isAnimating) applyTilt(card, e);
+      if (!card || card.classList.contains('is-flipped')) return;
+      var rect = card.getBoundingClientRect();
+      var dx = (e.clientX - (rect.left + rect.width  / 2)) / (rect.width  / 2);
+      var dy = (e.clientY - (rect.top  + rect.height / 2)) / (rect.height / 2);
+      card.style.setProperty('--fc-tilt-x', (-dy * 5) + 'deg');
+      card.style.setProperty('--fc-tilt-y', ( dx * 7) + 'deg');
     });
     stage.addEventListener('mouseleave', function () {
       var card = currentCard();
-      if (card) {
-        card.style.transition = 'transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94)';
-        clearTilt(card);
-        setTimeout(function () { card.style.transition = ''; }, 420);
-      }
+      if (!card) return;
+      card.style.setProperty('--fc-tilt-x', '0deg');
+      card.style.setProperty('--fc-tilt-y', '0deg');
     });
 
     // ── Wire controls ──
     flipBtn.addEventListener('click', flip);
-    nextBtn.addEventListener('click', next);
-    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', function () { goTo(pos + 1); });
+    prevBtn.addEventListener('click', function () { goTo(pos - 1); });
 
     stage.addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
@@ -221,7 +228,8 @@
       pos = 0; render(false);
     });
     head.querySelector('[data-fc-restart]').addEventListener('click', function () {
-      order = cards.map(function (_, i) { return i; }); pos = 0; render(false);
+      order = cards.map(function (_, i) { return i; });
+      pos = 0; render(false);
     });
 
     var printBtn = head.querySelector('[data-fc-print]');
@@ -270,8 +278,8 @@
     // ── Keyboard ──
     deck.setAttribute('tabindex', '0');
     deck.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(pos + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(pos - 1); }
       else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
     });
 
@@ -284,7 +292,7 @@
       var t = e.changedTouches[0];
       var dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) next(); else prev();
+        if (dx < 0) goTo(pos + 1); else goTo(pos - 1);
       }
     }, { passive: true });
 
@@ -292,10 +300,7 @@
   }
 
   function boot() {
-    document.querySelectorAll('[data-fc-deck]').forEach(function (deck, di) {
-      // Stagger deck init slightly if multiple decks on the page
-      setTimeout(function () { initDeck(deck); }, di * 80);
-    });
+    document.querySelectorAll('[data-fc-deck]').forEach(initDeck);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

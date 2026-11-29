@@ -96,14 +96,13 @@
   min-height: 420px;
   display: flex; align-items: center; justify-content: center;
   touch-action: pan-y;
-  /* Extra bottom padding so deck shadows aren't clipped */
   padding-bottom: 1.5rem;
 }
 
 /* ── Deck stack: ghost cards peek behind the active one ── */
-/* JS adds .fc-deck-ghost-1 and .fc-deck-ghost-2 to the stage */
 .fc-deck-ghost {
   position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 620px;
   min-height: 420px;
   border-radius: var(--fc-radius);
@@ -113,69 +112,55 @@
   transform-origin: center bottom;
 }
 .fc-deck-ghost--1 {
-  transform: translateY(10px) scale(0.96) rotateX(1deg);
-  opacity: 0.6;
+  transform: translateX(-50%) translateY(10px) scale(0.96);
+  opacity: 0.55;
   box-shadow: var(--fc-shadow-deck);
   z-index: 0;
 }
 .fc-deck-ghost--2 {
-  transform: translateY(20px) scale(0.92) rotateX(2deg);
-  opacity: 0.35;
+  transform: translateX(-50%) translateY(20px) scale(0.92);
+  opacity: 0.3;
   box-shadow: var(--fc-shadow-deck);
   z-index: -1;
 }
 
 /* ── Card ── */
 .fc-card {
-  position: relative;
+  position: absolute;
+  top: 0; left: 50%;
+  /* tilt via custom props — never overwrites the flip transform */
+  --fc-tilt-x: 0deg;
+  --fc-tilt-y: 0deg;
+  transform: translateX(-50%) rotateX(var(--fc-tilt-x)) rotateY(var(--fc-tilt-y));
   width: 100%; max-width: 620px;
   min-height: 420px;
   transform-style: preserve-3d;
   cursor: pointer;
   z-index: 1;
-  /* Default state: risen from deck */
   transition: transform 0.65s var(--fc-flip-ease);
-  /* Entry animation */
-  animation: fc-card-entry 0.6s var(--fc-rise-ease) both;
 }
 
-@keyframes fc-card-entry {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Flipped state */
+/* Flipped: rotate the whole card — tilt zeroed out when flipped by JS */
 .fc-card.is-flipped {
-  transform: rotateY(180deg);
+  transform: translateX(-50%) rotateY(180deg);
 }
 
-/* Throw forward (navigate away) */
-.fc-card.is-anim-out {
-  opacity: 0;
-  transform: translateY(-24px) scale(1.04) rotateX(6deg);
-  transition: opacity 0.22s var(--fc-throw-ease),
-              transform 0.22s var(--fc-throw-ease);
-  pointer-events: none;
-}
-/* Rise in (new card entering) */
+/* Entry animation */
 .fc-card.is-anim-in {
   animation: fc-card-rise 0.42s var(--fc-rise-ease) both;
 }
 @keyframes fc-card-rise {
-  from {
-    opacity: 0;
-    transform: translateY(32px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateX(-50%) translateY(28px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(-50%) rotateX(var(--fc-tilt-x)) rotateY(var(--fc-tilt-y)); }
+}
+
+/* Throw-forward exit */
+.fc-card.is-anim-out {
+  animation: fc-card-throw 0.22s var(--fc-throw-ease) both;
+}
+@keyframes fc-card-throw {
+  from { opacity: 1; transform: translateX(-50%) scale(1); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(1.04); }
 }
 
 /* ── Card faces ── */
@@ -368,6 +353,8 @@
   .fc-face { padding: 3rem; }
   .fc-overview { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
 }
+/* Make the stage take at least the card height so it doesn't collapse */
+.fc-stage { min-height: 420px; }
 .fc-overview { display: none; }
 .fc-mini {
   padding: 0.55rem 0.95rem; border-radius: 12px; cursor: pointer; max-width: 180px;

@@ -16,306 +16,420 @@
   <meta name="twitter:title" content="20-Day Reading Plan — Seed the Word Ministry">
   <meta name="twitter:image" content="https://seedtheword.org/assets/images/og-image.jpg">
   <title>20-Day Reading Plan — Seed the Word Ministry</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/theme.css?v=1">
   <link rel="stylesheet" href="assets/css/main.css?v=33">
+  <link rel="stylesheet" href="assets/css/components.css?v=1">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
   <script src="assets/js/theme-toggle.js?v=1"></script>
   <style>
+    /* ── DaisyUI brand override ── */
+    :root, [data-theme="light"] {
+      --rounded-box: 1rem; --rounded-btn: 0.625rem; --rounded-badge: 1.9rem; --animation-btn: 0.15s;
+    }
+    .btn-primary  { background-color: var(--color-olive) !important; border-color: var(--color-olive) !important; color: #fff !important; }
+    .btn-primary:hover { background-color: var(--color-olive-hover) !important; }
+    .btn-secondary { background-color: var(--color-gold) !important; border-color: var(--color-gold) !important; color: #fff !important; }
+
+    body { background: var(--color-bg); }
+
+    /* ═══════════════════════════════════════════════
+       HERO — matches how-to pages, mobile-first
+    ═══════════════════════════════════════════════ */
     .plan-hero {
-      background: linear-gradient(135deg, var(--green) 0%, #1a4a1c 100%);
-      color: #fff;
-      padding: 4rem 1.5rem 3.5rem;
+      position: relative;
+      padding: 4rem 1.25rem 3.5rem;
       text-align: center;
+      overflow: hidden;
     }
-    .plan-hero h1 {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      font-weight: 400;
+    .plan-hero::before {
+      content: '';
+      position: absolute; top: -40%; left: -20%;
+      width: 140%; height: 140%;
+      background: radial-gradient(ellipse at 50% 30%, var(--color-olive-soft) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .plan-hero__badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: var(--color-bg-elevated); border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-olive);
+      margin-bottom: 1.25rem;
+    }
+    .plan-hero__badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--color-gold);
+    }
+    .plan-hero__title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-weight: 400; color: var(--color-text);
       margin: 0 0 0.75rem;
-      line-height: 1.2;
-    }
-    .plan-hero__eyebrow {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold, #d4a574);
-      margin: 0 0 1rem;
-      display: block;
+      letter-spacing: -0.02em; line-height: 1.1;
     }
     .plan-hero__lead {
-      max-width: 620px;
-      margin: 0 auto 1.5rem;
-      font-size: 1.05rem;
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      color: var(--color-text-muted);
+      max-width: 560px; margin: 0 auto 1.5rem;
       line-height: 1.75;
-      opacity: 0.93;
     }
     .plan-hero__verse {
-      max-width: 560px;
-      margin: 1.25rem auto 0;
-      font-style: italic;
-      font-size: 0.97rem;
-      line-height: 1.65;
-      opacity: 0.88;
-      border-left: 3px solid rgba(255,255,255,0.3);
-      padding-left: 1.2rem;
+      display: inline-block;
+      max-width: 480px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, var(--color-olive-soft), var(--color-gold-soft));
+      border: 1px solid rgba(44,74,62,0.12);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem 1rem 1.5rem;
+      border-left: 3px solid var(--color-olive);
       text-align: left;
     }
-    .plan-hero__verse cite {
-      display: block;
-      margin-top: 0.45rem;
-      font-size: 0.85rem;
-      font-style: normal;
-      letter-spacing: 0.05em;
-      opacity: 0.75;
+    .plan-hero__verse p {
+      font-family: var(--font-serif);
+      font-size: 0.95rem; font-style: italic;
+      line-height: 1.65; color: var(--color-text); margin: 0;
     }
+    .plan-hero__verse cite {
+      display: block; margin-top: 0.4rem;
+      font-family: var(--font-sans); font-size: 0.75rem;
+      font-style: normal; font-weight: 600;
+      color: var(--color-olive); letter-spacing: 0.03em;
+    }
+    .plan-hero__actions {
+      display: flex; gap: 0.75rem; flex-wrap: wrap;
+      justify-content: center; margin-top: 1rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       PROGRESS BAR — 20 days
+    ═══════════════════════════════════════════════ */
+    .plan-progress-wrap {
+      max-width: 560px; margin: 0 auto 1.5rem;
+      padding: 0 1.25rem;
+    }
+    .plan-progress-label {
+      display: flex; justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--color-text-muted); margin-bottom: 0.4rem;
+    }
+    .plan-progress-bar {
+      height: 4px; background: var(--color-border);
+      border-radius: var(--radius-full); overflow: hidden;
+    }
+    .plan-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-olive), var(--color-gold));
+      border-radius: var(--radius-full);
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ═══════════════════════════════════════════════
+       BODY
+    ═══════════════════════════════════════════════ */
     .plan-body {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 2rem;
+      max-width: 680px; margin: 0 auto;
+      padding: 1.5rem 1.25rem 2rem;
     }
     .plan-intro {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      color: var(--text);
-      margin: 0 0 2.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem; line-height: 1.8;
+      color: var(--color-text-secondary);
+      margin: 0 0 2rem;
     }
-    .plan-week {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 1.75rem;
+
+    /* ═══════════════════════════════════════════════
+       SKELETON LOADING — shown before JS renders
+    ═══════════════════════════════════════════════ */
+    .plan-skeleton {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .plan-skeleton__week {
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .plan-skeleton__header {
+      height: 68px;
+      background: linear-gradient(90deg, var(--color-bg-subtle) 25%, var(--color-bg-elevated) 50%, var(--color-bg-subtle) 75%);
+      background-size: 200% 100%;
+      animation: skel-shimmer 1.5s infinite;
+    }
+    .plan-skeleton__rows { padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .plan-skeleton__row {
+      height: 44px; border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--color-bg-subtle) 25%, var(--color-bg-elevated) 50%, var(--color-bg-subtle) 75%);
+      background-size: 200% 100%;
+      animation: skel-shimmer 1.5s infinite;
+    }
+    .plan-skeleton__row:nth-child(2) { animation-delay: 0.1s; }
+    .plan-skeleton__row:nth-child(3) { animation-delay: 0.2s; }
+    .plan-skeleton__row:nth-child(4) { animation-delay: 0.3s; }
+    .plan-skeleton__row:nth-child(5) { animation-delay: 0.4s; }
+    @keyframes skel-shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       WEEK CARDS — staggered entry animation
+    ═══════════════════════════════════════════════ */
+    .plan-week {
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      /* Entry animation — driven by --week-delay custom prop */
+      opacity: 0;
+      transform: translateY(20px);
+      animation: plan-week-enter 0.5s cubic-bezier(0.0, 0.0, 0.2, 1.0) var(--week-delay, 0s) both;
+    }
+    @keyframes plan-week-enter {
+      to { opacity: 1; transform: translateY(0); }
     }
     .plan-week__header {
-      background: linear-gradient(135deg, rgba(44,95,46,0.07) 0%, rgba(44,95,46,0.03) 100%);
-      border-bottom: 2px solid rgba(44,95,46,0.12);
-      padding: 1.25rem 1.75rem 1rem;
+      background: linear-gradient(135deg, var(--color-olive-soft) 0%, transparent 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem 1.25rem 0.85rem;
+      /* Gold left accent bar */
+      border-left: 3px solid var(--color-olive);
     }
     .plan-week__title {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: var(--green);
-      margin: 0 0 0.3rem;
+      font-family: var(--font-serif);
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--color-olive); margin: 0 0 0.2rem;
+      line-height: 1.3;
     }
     .plan-week__focus {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-style: italic;
-      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.8rem; color: var(--color-text-muted);
+      font-style: italic; margin: 0;
     }
+
+    /* ═══════════════════════════════════════════════
+       DAY ROWS — mobile-first, touch-friendly
+    ═══════════════════════════════════════════════ */
     .plan-days { list-style: none; padding: 0; margin: 0; }
     .plan-day {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1rem 1.75rem;
-      border-top: 1px solid rgba(44,95,46,0.07);
+      display: flex; align-items: flex-start; gap: 0.85rem;
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--color-border-subtle);
+      transition: background var(--duration-fast) var(--ease);
     }
     .plan-day:first-child { border-top: none; }
     .plan-day--dbs {
-      background: rgba(212,165,116,0.06);
+      background: var(--color-gold-soft);
+      border-left: 3px solid var(--color-gold);
     }
+    .plan-day:hover { background: var(--color-bg-subtle); }
+    .plan-day--dbs:hover { background: rgba(217,119,54,0.12); }
+
     .plan-day__num {
       flex-shrink: 0;
-      width: 2.1rem;
-      height: 2.1rem;
+      width: 2rem; height: 2rem;
       border-radius: 50%;
-      background: rgba(44,95,46,0.12);
-      color: var(--green);
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.15rem;
+      background: var(--color-olive-soft);
+      color: var(--color-olive);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 0.1rem;
     }
     .plan-day--dbs .plan-day__num {
-      background: rgba(212,165,116,0.25);
-      color: #8b6230;
+      background: var(--color-gold-soft);
+      color: var(--color-gold);
     }
     .plan-day__body { flex: 1; min-width: 0; }
     .plan-day__top {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.3rem;
+      display: flex; align-items: center;
+      flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.25rem;
     }
     .plan-day__weekday {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.18rem 0.55rem;
-      border-radius: 4px;
-      background: rgba(44,95,46,0.1);
-      color: var(--green);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.15rem 0.45rem; border-radius: 4px;
+      background: var(--color-olive-soft); color: var(--color-olive);
       flex-shrink: 0;
     }
     .plan-day--dbs .plan-day__weekday {
-      background: rgba(212,165,116,0.22);
-      color: #8b6230;
+      background: var(--color-gold-soft); color: var(--color-gold);
     }
     .plan-day__label {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--color-text); line-height: 1.3;
     }
     .plan-day__anchor {
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-style: italic;
-      margin: 0.1rem 0 0.3rem;
+      font-family: var(--font-serif);
+      font-size: 0.82rem; color: var(--color-text-muted);
+      font-style: italic; margin: 0 0 0.25rem;
+      line-height: 1.4;
     }
     .plan-day__seed {
       display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.18rem 0.6rem;
-      background: var(--green);
-      color: #fff;
-      border-radius: 4px;
-      margin-bottom: 0.35rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      background: var(--color-olive); color: #fff;
+      border-radius: var(--radius-xs); margin-bottom: 0.3rem;
     }
     .plan-day__note {
-      font-size: 0.93rem;
-      line-height: 1.65;
-      color: var(--muted);
-      margin: 0 0 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem; line-height: 1.65;
+      color: var(--color-text-secondary); margin: 0 0 0.3rem;
     }
     .plan-day__yv {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--green);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(44,95,46,0.3);
-      transition: border-color 0.15s;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600;
+      color: var(--color-olive); text-decoration: none;
+      border-bottom: 1px solid var(--color-olive-soft);
+      transition: border-color var(--duration-fast);
     }
-    .plan-day__yv:hover { border-color: var(--green); }
+    .plan-day__yv:hover { border-color: var(--color-olive); }
+    .plan-day__yv::after { content: '→'; font-size: 0.75rem; }
+
+    /* ═══════════════════════════════════════════════
+       HANDOFF + SHARE CARDS
+    ═══════════════════════════════════════════════ */
     .plan-handoff {
-      background: linear-gradient(135deg, rgba(247,243,236,0.9) 0%, rgba(255,250,243,0.9) 100%);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 2rem 1.75rem;
-      margin: 2.5rem 0 1.5rem;
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-gold);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.25rem;
+      margin: 1.75rem 0 1.25rem;
     }
     .plan-handoff h2 {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 1.3rem;
-      color: var(--green);
-      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.1rem; font-weight: 400;
+      color: var(--color-olive); margin: 0 0 0.6rem;
     }
-    .plan-handoff p { font-size: 1rem; line-height: 1.75; color: var(--text); margin: 0; }
-    .plan-handoff a { color: var(--green); font-weight: 700; text-decoration: underline; }
+    .plan-handoff p {
+      font-family: var(--font-sans);
+      font-size: 0.9rem; line-height: 1.75;
+      color: var(--color-text); margin: 0;
+    }
+    .plan-handoff a {
+      color: var(--color-olive); font-weight: 700; text-decoration: underline;
+    }
     .plan-share {
-      display: flex;
-      align-items: center;
-      gap: 1.75rem;
-      padding: 1.75rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex; align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
     }
     .plan-share__copy { flex: 1; min-width: 0; }
-    .plan-share__copy h2 { font-family: Georgia, serif; font-size: 1.2rem; color: var(--green); margin: 0 0 0.5rem; }
-    .plan-share__copy p { font-size: 0.97rem; line-height: 1.65; color: var(--text); margin: 0; }
-    .plan-share__copy a { color: var(--green); font-weight: 600; text-decoration: underline; }
-    .plan-share__qr { flex-shrink: 0; padding: 0.5rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
-    .plan-share__qr img { display: block; width: 160px; height: 160px; }
-    .plan-loading, .plan-error { padding: 2rem; text-align: center; color: var(--muted); font-style: italic; }
-    @media (max-width: 540px) {
-      .plan-share { flex-direction: column; text-align: center; gap: 1rem; }
-      .plan-day { padding: 0.9rem 1rem; }
-      .plan-week__header { padding: 1rem; }
+    .plan-share__copy h2 {
+      font-family: var(--font-serif); font-size: 1rem; font-weight: 400;
+      color: var(--color-olive); margin: 0 0 0.4rem;
+    }
+    .plan-share__copy p {
+      font-family: var(--font-sans); font-size: 0.85rem;
+      line-height: 1.65; color: var(--color-text); margin: 0;
+    }
+    .plan-share__copy a { color: var(--color-olive); font-weight: 600; text-decoration: underline; }
+    .plan-share__qr {
+      flex-shrink: 0; padding: 0.4rem;
+      background: #fff; border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+    .plan-share__qr img { display: block; width: 120px; height: 120px; }
+
+    .plan-loading {
+      text-align: center; color: var(--color-text-muted);
+      font-style: italic; padding: 2rem;
+      font-family: var(--font-sans); font-size: 0.9rem;
     }
 
-    /* Print / Save button */
-    .plan-print-btn {
-      display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.25rem;
-      padding: 0.6rem 1.2rem; border-radius: 999px; cursor: pointer;
-      border: 1.5px solid #E8E4DF; background: #fff; color: #2c5f2e;
-      font-family: 'Inter', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .plan-print-btn:hover { border-color: #2c5f2e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(44,95,46,0.15); }
-
-    /* ── Print: clean take-home reading plan ── */
+    /* ═══════════════════════════════════════════════
+       PRINT
+    ═══════════════════════════════════════════════ */
     @media print {
-      .site-header, .site-footer, #site-nav, .hamburger, .theme-toggle,
-      .plan-print-btn, .plan-share, .plan-hero__verse { display: none !important; }
+      .site-header, .site-footer, .plan-print-btn,
+      .plan-share, .plan-hero__verse, .plan-hero__actions,
+      .plan-progress-wrap, nav { display: none !important; }
       body { background: #fff !important; }
-      .plan-hero { padding: 0.5rem 0 1rem !important; }
-      .plan-week, .plan-day { break-inside: avoid; page-break-inside: avoid; }
+      .plan-week { break-inside: avoid; page-break-inside: avoid; animation: none; opacity: 1; transform: none; }
       a { color: #000 !important; text-decoration: none !important; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       MOBILE REFINEMENTS  (≥375px default above)
+    ═══════════════════════════════════════════════ */
+    @media (max-width: 540px) {
+      .plan-share { flex-direction: column; text-align: center; gap: 1rem; }
+      .plan-share__qr img { width: 100px; height: 100px; }
+      .plan-day { padding: 0.75rem 1rem; }
+      .plan-week__header { padding: 0.85rem 1rem; }
+      .plan-hero { padding: 3rem 1rem 2.75rem; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       REDUCED MOTION
+    ═══════════════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      .plan-week { animation: none; opacity: 1; transform: none; }
+      .plan-skeleton__header, .plan-skeleton__row { animation: none; }
+      .plan-progress-fill { transition: none; }
     }
   </style>
 </head>
 <body>
+<header class="site-header" id="site-header"><div class="container"><div class="header-left"><a href="index.html" class="site-logo"><img src="assets/images/stw-logo.jpg" alt="Seed the Word" class="site-logo__img">Seed the Word</a></div><nav id="site-nav"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="store.html">Store</a></li><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="community.html">Community</a></li><li><a href="team.html" class="nav-login">Login</a></li></ul></nav><button class="hamburger" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button></div></header>
 
-<header class="site-header" id="site-header">
-  <div class="container">
-    <div class="header-left">
-      <a href="index.html" class="site-logo">
-        <img src="assets/images/stw-logo.jpg" alt="Seed the Word" class="site-logo__img">
-        Seed the Word
-      </a>
-      <div class="header-verse">
-        <span class="header-verse__text">"He answered and said unto them, He that soweth the good seed is the Son of man;" — Matthew 13:37 KJV</span>
-      </div>
-    </div>
-    <nav id="site-nav">
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="store.html">Store</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="news.html">News</a></li>
-        <li><a href="community.html">Community</a></li>
-        <li><a href="team.html" class="nav-login">Login</a></li>
-      </ul>
-    </nav>
-    <div class="header-social">
-      <a href="https://www.instagram.com/seedtheword/" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#E4405F" width="32" height="32"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-      </a>
-      <a href="https://t.me/seedtheword" target="_blank" rel="noopener" aria-label="Telegram">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0088cc" width="32" height="32"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
-      </a>
-      <a href="https://twitch.tv/seedtheword" target="_blank" rel="noopener" aria-label="Twitch">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#9146FF" width="32" height="32"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
-      </a>
-      <a href="https://open.spotify.com/show/2rK4fCJuHWp8ji7Cj66EXK" target="_blank" rel="noopener" aria-label="Spotify">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1DB954" width="32" height="32"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12A12 12 0 0 0 12 0zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.36-2.11-10.54-1.16a.75.75 0 1 1-.34-1.46c4.56-1.04 8.48-.59 11.65 1.34.35.22.46.69.26 1.03zm1.47-3.28a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.67 13.5 1.6.44.27.58.85.31 1.29zm.13-3.41c-3.87-2.3-10.25-2.51-13.94-1.39a1.13 1.13 0 1 1-.66-2.17c4.24-1.29 11.28-1.04 15.73 1.6a1.13 1.13 0 0 1-1.13 1.96z"/></svg>
-      </a>
-    </div>
-    <button class="hamburger" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
+<!-- Hero -->
 <section class="plan-hero">
-  <span class="plan-hero__eyebrow">20-Day / Month Reading Plan</span>
-  <h1>Where to start reading</h1>
-  <p class="plan-hero__lead">Four weeks. Five days each — Monday through Friday. Every Monday is a Bible Discussion Study (DBS) where we gather and dig in together. Tuesday through Friday is one focused passage with an anchor verse to carry with you.</p>
+  <div class="plan-hero__badge">
+    <span class="plan-hero__badge-dot"></span>
+    20-Day Reading Plan
+  </div>
+  <h1 class="plan-hero__title">Where to start reading</h1>
+  <p class="plan-hero__lead">Four weeks. Five days each — Monday through Friday. Every Monday is a Bible Discussion Study where we gather and dig in together.</p>
   <blockquote class="plan-hero__verse">
     <p>"Your word is a lamp to my feet and a light to my path."</p>
     <cite>— Psalm 119:105 ESV</cite>
   </blockquote>
-  <button type="button" class="plan-print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+  <div class="plan-hero__actions">
+    <button type="button" class="btn btn--outline btn--sm" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <a class="btn btn--primary btn--sm" href="community.html">Join us daily →</a>
+  </div>
 </section>
 
-<section class="plan-body">
-  <p class="plan-intro">The plan walks through four themes in order: who Jesus is, trusting God in prayer and praise, what salvation means, and then what the Christian walk looks like in daily life. There's no quiz at the end. If you miss a day, pick up where you left off. The point is the meeting, not the streak.</p>
-
-  <div id="plan-weeks">
-    <p class="plan-loading">Loading the reading plan…</p>
+<!-- 20-day progress bar (animated in after load) -->
+<div class="plan-progress-wrap">
+  <div class="plan-progress-label">
+    <span>Day 1</span><span>Day 20</span>
   </div>
+  <div class="plan-progress-bar">
+    <div class="plan-progress-fill" id="plan-progress-fill"></div>
+  </div>
+</div>
+
+<section class="plan-body">
+  <p class="plan-intro">The plan walks through four themes: who Jesus is, trusting God in prayer and praise, what salvation means, and what the Christian walk looks like in daily life. If you miss a day, pick up where you left off.</p>
+
+  <!-- Skeleton shown while JS renders the plan -->
+  <div id="plan-skeleton" class="plan-skeleton" aria-hidden="true">
+    <div class="plan-skeleton__week"><div class="plan-skeleton__header"></div><div class="plan-skeleton__rows"><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div></div></div>
+    <div class="plan-skeleton__week"><div class="plan-skeleton__header"></div><div class="plan-skeleton__rows"><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div></div></div>
+    <div class="plan-skeleton__week"><div class="plan-skeleton__header"></div><div class="plan-skeleton__rows"><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div></div></div>
+    <div class="plan-skeleton__week"><div class="plan-skeleton__header"></div><div class="plan-skeleton__rows"><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div><div class="plan-skeleton__row"></div></div></div>
+  </div>
+
+  <div id="plan-weeks"></div>
 
   <section class="plan-handoff">
     <h2>When you finish Day 20</h2>
@@ -325,22 +439,22 @@
   <section class="plan-share">
     <div class="plan-share__copy">
       <h2>Share this plan</h2>
-      <p>Know someone just starting out? They can scan this code with their phone camera, or send them <a href="https://seedtheword.org/start-here.html">the link directly</a>.</p>
+      <p>Know someone just starting out? They can scan this code or visit <a href="https://seedtheword.org/start-here.html">seedtheword.org/start-here</a>.</p>
     </div>
     <div class="plan-share__qr">
-      <img src="assets/images/start-here-qr.svg" alt="QR code linking to start-here.html" width="160" height="160" loading="lazy">
+      <img src="assets/images/start-here-qr.svg" alt="QR code linking to start-here.html" width="120" height="120" loading="lazy">
     </div>
   </section>
 </section>
 
 <!-- What's Next -->
-<section style="padding:2.5rem 1.5rem;max-width:720px;margin:0 auto;text-align:center;">
-  <p style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#B8860B;margin:0 0 0.4rem;">What's next</p>
-  <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;font-weight:400;margin:0 0 1rem;">Continue walking the path</h2>
-  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
-    <a href="how-to-seed.html" style="padding:0.8rem 1.25rem;border:1.5px solid #E8E4DF;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;color:#1A1A1A;">🌱 How to Seed</a>
-    <a href="how-to-grow.html" style="padding:0.8rem 1.25rem;border:1.5px solid #E8E4DF;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;color:#1A1A1A;">💧 How to Grow</a>
-    <a href="how-to-harvest.html" style="padding:0.8rem 1.25rem;border:1.5px solid #E8E4DF;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;color:#1A1A1A;">🌾 How to Harvest</a>
+<section style="padding:2rem 1.25rem 3rem;max-width:680px;margin:0 auto;text-align:center;">
+  <p class="kicker kicker--muted" style="margin-bottom:0.75rem;">What's next</p>
+  <h2 style="font-family:var(--font-serif);font-size:1.4rem;font-weight:400;color:var(--color-text);margin:0 0 1rem;">Continue walking the path</h2>
+  <div class="nav-pill-row">
+    <a class="nav-pill" href="how-to-seed.html">🌱 How to Seed</a>
+    <a class="nav-pill" href="how-to-grow.html">💧 How to Grow</a>
+    <a class="nav-pill" href="how-to-harvest.html">🌾 How to Harvest</a>
   </div>
 </section>
 
@@ -400,13 +514,10 @@
 </footer>
 
 <script src="assets/js/main.js?v=15" defer></script>
-
 <script>
-var footerYearEl = document.getElementById('footer-year');
-if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
-
 (function renderPlan() {
-  const target = document.getElementById('plan-weeks');
+  var target = document.getElementById('plan-weeks');
+  var skeleton = document.getElementById('plan-skeleton');
   if (!target) return;
 
   function esc(s) {
@@ -415,46 +526,45 @@ if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
     });
   }
 
-  const WEEK_META = {
-    1: { title: 'Week 1: Who is Jesus',      focus: 'Understanding Jesus and His ministry.' },
-    2: { title: 'Week 2: Trust in God',       focus: 'Prayer, repentance, and praise.' },
-    3: { title: 'Week 3: What is Salvation',  focus: 'Grace, faith, and the body of Christ.' },
-    4: { title: 'Week 4: The Christian Walk', focus: 'Faith in action and living the Great Commission.' },
+  var WEEK_META = {
+    1: { title: 'Week 1 — Who is Jesus',      focus: 'Understanding Jesus and His ministry.' },
+    2: { title: 'Week 2 — Trust in God',       focus: 'Prayer, repentance, and praise.' },
+    3: { title: 'Week 3 — What is Salvation',  focus: 'Grace, faith, and the body of Christ.' },
+    4: { title: 'Week 4 — The Christian Walk', focus: 'Faith in action and the Great Commission.' },
   };
 
-  // Reading plan — static, no fetch needed
-  const ENTRIES = [
+  var ENTRIES = [
     { day:1,  week:1, weekday:'Mon', label:'Monday Bible Study #1 (DBS)', anchor:'', seed_theme:'', note:'Gather with us for the first Bible Discussion Study. Bring your questions. There are no wrong ones.', yv:'' },
     { day:2,  week:1, weekday:'Tue', label:'John 1', anchor:'\u201cLamb of God\u201d', seed_theme:'', note:'John starts before the beginning. This is who Jesus has always been \u2014 the Word, the light, God with us.', yv:'https://www.bible.com/bible/59/JHN.1.ESV' },
     { day:3,  week:1, weekday:'Wed', label:'John 3:16 & 3:29', anchor:'\u201cTherefore this joy of mine is now complete.\u201d', seed_theme:'', note:'A teacher comes to Jesus by night and gets the most famous verse in the Bible. Read it slowly \u2014 this is the heart of the gospel.', yv:'https://www.bible.com/bible/59/JHN.3.ESV' },
     { day:4,  week:1, weekday:'Thu', label:'John 8', anchor:'\u201cI AM\u201d', seed_theme:'', note:'A woman is dragged in to be condemned. Watch how Jesus answers \u2014 both her accusers and her \u2014 and you\u2019ll see what mercy looks like.', yv:'https://www.bible.com/bible/59/JHN.8.ESV' },
     { day:5,  week:1, weekday:'Fri', label:'John 14:19', anchor:'\u201c\u2026but you will see me.\u201d', seed_theme:'', note:'Jesus is preparing his friends for what comes next. This is a promise to people who are afraid of being left behind.', yv:'https://www.bible.com/bible/59/JHN.14.ESV' },
     { day:6,  week:2, weekday:'Mon', label:'Monday Bible Study #2 (DBS)', anchor:'', seed_theme:'', note:'The second DBS. Bring what you\u2019ve been sitting with from the first week.', yv:'' },
-    { day:7,  week:2, weekday:'Tue', label:'Psalm 23', anchor:'\u201cThe Lord is my shepherd\u201d', seed_theme:'', note:'The most-read poem in human history. Read it as if you wrote it about your own life \u2014 because in a real way, you can.', yv:'https://www.bible.com/bible/59/PSA.23.ESV' },
-    { day:8,  week:2, weekday:'Wed', label:'Psalm 51', anchor:'\u201cO God of my salvation / Prayer of repentance\u201d', seed_theme:'', note:'David has just done something terrible and he is not pretending otherwise. This is what real repentance sounds like, in front of a real God.', yv:'https://www.bible.com/bible/59/PSA.51.ESV' },
-    { day:9,  week:2, weekday:'Thu', label:'Psalm 139', anchor:'You are known', seed_theme:'', note:'You are known. Not generally \u2014 specifically, completely, before you said a single word. Let that land before you read tomorrow\u2019s chapter.', yv:'https://www.bible.com/bible/59/PSA.139.ESV' },
+    { day:7,  week:2, weekday:'Tue', label:'Psalm 23', anchor:'\u201cThe Lord is my shepherd\u201d', seed_theme:'', note:'The most-read poem in human history. Read it as if you wrote it about your own life.', yv:'https://www.bible.com/bible/59/PSA.23.ESV' },
+    { day:8,  week:2, weekday:'Wed', label:'Psalm 51', anchor:'\u201cPrayer of repentance\u201d', seed_theme:'', note:'David has just done something terrible and he is not pretending otherwise. This is what real repentance sounds like.', yv:'https://www.bible.com/bible/59/PSA.51.ESV' },
+    { day:9,  week:2, weekday:'Thu', label:'Psalm 139', anchor:'You are known', seed_theme:'', note:'You are known. Not generally \u2014 specifically, completely, before you said a single word.', yv:'https://www.bible.com/bible/59/PSA.139.ESV' },
     { day:10, week:2, weekday:'Fri', label:'Psalm 91', anchor:'\u201c\u2026show him my salvation.\u201d', seed_theme:'', note:'A psalm for fear. When you don\u2019t know what\u2019s coming, this one tells you who is already there.', yv:'https://www.bible.com/bible/59/PSA.91.ESV' },
     { day:11, week:3, weekday:'Mon', label:'Monday Bible Study #3 (DBS)', anchor:'', seed_theme:'', note:'The third DBS. Come ready to ask: what does it mean to receive grace?', yv:'' },
-    { day:12, week:3, weekday:'Tue', label:'Romans 3:24', anchor:'\u201c\u2026grace as a gift\u201d', seed_theme:'', note:'Paul stops the conversation to make sure no one misunderstands: nobody earns this. Salvation is a gift, received by trust, period.', yv:'https://www.bible.com/bible/59/ROM.3.ESV' },
-    { day:13, week:3, weekday:'Wed', label:'Romans 5:1 & 5:15', anchor:'\u201c\u2026justified by faith / free gift\u201d', seed_theme:'', note:'Reconciliation is the word. Not tolerance, not second chance \u2014 reconciliation. You and God on the same side again, because of Jesus.', yv:'https://www.bible.com/bible/59/ROM.5.ESV' },
-    { day:14, week:3, weekday:'Thu', label:'Romans 8:16', anchor:'\u201c\u2026children of God\u201d', seed_theme:'', note:'Read the last paragraph out loud. Then read it again. Nothing \u2014 nothing \u2014 can separate you from the love of God in Christ Jesus.', yv:'https://www.bible.com/bible/59/ROM.8.ESV' },
-    { day:15, week:3, weekday:'Fri', label:'Romans 12:5 & 12:9', anchor:'\u201c\u2026one body in Christ / Let love be genuine.\u201d', seed_theme:'', note:'Paul turns from theology to life. \u2018Be transformed by the renewing of your mind\u2019 is the bridge from believing to living.', yv:'https://www.bible.com/bible/59/ROM.12.ESV' },
+    { day:12, week:3, weekday:'Tue', label:'Romans 3:24', anchor:'\u201c\u2026grace as a gift\u201d', seed_theme:'', note:'Nobody earns this. Salvation is a gift, received by trust, period.', yv:'https://www.bible.com/bible/59/ROM.3.ESV' },
+    { day:13, week:3, weekday:'Wed', label:'Romans 5:1 & 5:15', anchor:'\u201cjustified by faith / free gift\u201d', seed_theme:'', note:'Not tolerance, not second chance \u2014 reconciliation. You and God on the same side again, because of Jesus.', yv:'https://www.bible.com/bible/59/ROM.5.ESV' },
+    { day:14, week:3, weekday:'Thu', label:'Romans 8:16', anchor:'\u201c\u2026children of God\u201d', seed_theme:'', note:'Read the last paragraph out loud. Nothing \u2014 nothing \u2014 can separate you from the love of God in Christ Jesus.', yv:'https://www.bible.com/bible/59/ROM.8.ESV' },
+    { day:15, week:3, weekday:'Fri', label:'Romans 12:5 & 12:9', anchor:'\u201cLet love be genuine.\u201d', seed_theme:'', note:'\u2018Be transformed by the renewing of your mind\u2019 is the bridge from believing to living.', yv:'https://www.bible.com/bible/59/ROM.12.ESV' },
     { day:16, week:4, weekday:'Mon', label:'Monday Bible Study #4 (DBS)', anchor:'', seed_theme:'', note:'The final DBS. Come ready to ask: how does faith show up in how I live?', yv:'' },
-    { day:17, week:4, weekday:'Tue', label:'Matthew 6:9-13 & 9:33', anchor:'\u201cThe Lord\u2019s Prayer\u201d', seed_theme:'Serve with Grace', note:'How to give, how to pray, how to handle worry. Notice how often Jesus says \u2018your Father\u2019 \u2014 this is a family conversation, not a performance review.', yv:'https://www.bible.com/bible/59/MAT.6.ESV' },
-    { day:18, week:4, weekday:'Wed', label:'James 1:2-8', anchor:'\u201c\u2026testing of your faith produces steadfastness.\u201d', seed_theme:'Encounter the Word', note:'James is practical to the bone. If your faith doesn\u2019t show up in how you treat people, he wants to know why.', yv:'https://www.bible.com/bible/59/JAS.1.ESV' },
-    { day:19, week:4, weekday:'Thu', label:'1 John 4:8 & 4:11', anchor:'\u201cGod is love / love one another.\u201d', seed_theme:'Embrace Fellowship', note:'\u2018God is love\u2019 is not a sentiment here; it\u2019s a definition. And the test of whether we know him is whether that love is showing up in us.', yv:'https://www.bible.com/bible/59/1JN.4.ESV' },
-    { day:20, week:4, weekday:'Fri', label:'Philippians 4:6-7', anchor:'\u201cDo not be anxious\u2026\u201d', seed_theme:'Make Disciples of All Nations', note:'Paul writes this from a prison cell and tells you not to be anxious. Read it knowing the man writing has earned the right to say so.', yv:'https://www.bible.com/bible/59/PHP.4.ESV' },
+    { day:17, week:4, weekday:'Tue', label:'Matthew 6:9-13 & 9:33', anchor:'\u201cThe Lord\u2019s Prayer\u201d', seed_theme:'Serve with Grace', note:'Notice how often Jesus says \u2018your Father\u2019 \u2014 this is a family conversation, not a performance review.', yv:'https://www.bible.com/bible/59/MAT.6.ESV' },
+    { day:18, week:4, weekday:'Wed', label:'James 1:2-8', anchor:'\u201ctesting of your faith produces steadfastness.\u201d', seed_theme:'Encounter the Word', note:'James is practical to the bone. If your faith doesn\u2019t show up in how you treat people, he wants to know why.', yv:'https://www.bible.com/bible/59/JAS.1.ESV' },
+    { day:19, week:4, weekday:'Thu', label:'1 John 4:8 & 4:11', anchor:'\u201cGod is love / love one another.\u201d', seed_theme:'Embrace Fellowship', note:'\u2018God is love\u2019 is not a sentiment here; it\u2019s a definition. The test of whether we know him is whether that love shows up in us.', yv:'https://www.bible.com/bible/59/1JN.4.ESV' },
+    { day:20, week:4, weekday:'Fri', label:'Philippians 4:6-7', anchor:'\u201cDo not be anxious\u2026\u201d', seed_theme:'Make Disciples of All Nations', note:'Paul writes this from a prison cell. Read it knowing the man writing has earned the right to say so.', yv:'https://www.bible.com/bible/59/PHP.4.ESV' },
   ];
 
-  const weeks = [1,2,3,4];
-  const html = weeks.map(function(w) {
-    const meta = WEEK_META[w];
-    const days = ENTRIES.filter(function(e) { return e.week === w; });
-    const dayRows = days.map(function(e) {
-      const isDbs = !e.yv;
-      const seedTag = e.seed_theme ? '<span class="plan-day__seed">' + esc(e.seed_theme) + '</span><br>' : '';
-      const anchor = e.anchor ? '<p class="plan-day__anchor">&ldquo;' + esc(e.anchor) + '&rdquo;</p>' : '';
-      const yvLink = e.yv ? '<a class="plan-day__yv" href="' + esc(e.yv) + '" target="_blank" rel="noopener">Read in YouVersion &rarr;</a>' : '';
+  var html = [1,2,3,4].map(function(w, wi) {
+    var meta = WEEK_META[w];
+    var delay = (wi * 0.12) + 's';
+    var days = ENTRIES.filter(function(e) { return e.week === w; });
+    var dayRows = days.map(function(e) {
+      var isDbs = !e.yv;
+      var seedTag = e.seed_theme ? '<span class="plan-day__seed">' + esc(e.seed_theme) + '</span> ' : '';
+      var anchor = e.anchor ? '<p class="plan-day__anchor">' + esc(e.anchor) + '</p>' : '';
+      var yvLink = e.yv ? '<a class="plan-day__yv" href="' + esc(e.yv) + '" target="_blank" rel="noopener">Read in YouVersion</a>' : '';
       return '<li class="plan-day' + (isDbs ? ' plan-day--dbs' : '') + '">' +
         '<span class="plan-day__num">D' + e.day + '</span>' +
         '<div class="plan-day__body">' +
@@ -464,13 +574,23 @@ if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
           yvLink +
         '</div></li>';
     }).join('');
-    return '<article class="plan-week" data-week="' + w + '">' +
+    return '<article class="plan-week" data-week="' + w + '" style="--week-delay:' + delay + '">' +
       '<div class="plan-week__header"><h2 class="plan-week__title">' + esc(meta.title) + '</h2><p class="plan-week__focus">Focus: ' + esc(meta.focus) + '</p></div>' +
       '<ul class="plan-days">' + dayRows + '</ul>' +
     '</article>';
   }).join('');
 
+  // Hide skeleton, show content
+  if (skeleton) skeleton.style.display = 'none';
   target.innerHTML = html;
+
+  // Animate the progress bar to full after a short delay
+  requestAnimationFrame(function() {
+    setTimeout(function() {
+      var fill = document.getElementById('plan-progress-fill');
+      if (fill) fill.style.width = '100%';
+    }, 300);
+  });
 })();
 </script>
 <script src="assets/js/profile-settings.js?v=3"></script>

@@ -196,23 +196,34 @@
       </div>
     </article>
 
-    <article class="fc-card" data-title="By the numbers">
+    <article class="fc-card fc-card--final" data-title="By the numbers" data-no-flip="true">
       <div class="fc-face fc-face--front">
-        <p class="fc-kicker">Impact</p>
-        <h2 class="fc-front-title">From Washington to the world</h2>
-        <p class="fc-front-sub">We just shipped our first international order — tap for the live count</p>
-      </div>
-      <div class="fc-face fc-face--back">
-        <p class="fc-back-title">To God be the glory</p>
-        <div class="fc-back-body">
-          <div class="fc-stats">
-            <div class="fc-stat"><div class="fc-stat__num" id="harv-stat-bibles">600+</div><div class="fc-stat__label">Bibles Given</div></div>
-            <div class="fc-stat"><div class="fc-stat__num" id="harv-stat-langs">10+</div><div class="fc-stat__label">Languages</div></div>
-            <div class="fc-stat"><div class="fc-stat__num" id="harv-stat-events">4+</div><div class="fc-stat__label">Outreach Events</div></div>
-            <div class="fc-stat"><div class="fc-stat__num">🌍</div><div class="fc-stat__label">Now International</div></div>
+        <p class="fc-kicker" style="color:var(--fc-gold);">Impact — To God Be the Glory</p>
+
+        <!-- Animated stat grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:0.75rem 0;">
+          <div style="background:linear-gradient(135deg,var(--fc-green-soft),rgba(44,74,62,0.12));border:1px solid rgba(44,74,62,0.2);border-radius:14px;padding:1rem;text-align:center;">
+            <div class="fc-stat-num" id="harv-stat-bibles" style="font-family:var(--font-serif,'Fraunces',Georgia,serif);font-size:2rem;font-weight:700;color:var(--fc-green);line-height:1;display:block;">0</div>
+            <div style="font-family:var(--font-sans,'Inter',system-ui,sans-serif);font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--fc-muted);margin-top:0.3rem;">Bibles Given</div>
           </div>
-          <p style="margin-top:0.85rem;">What started in Washington State just crossed a border — our first international order shipped this week. Every number is a person. To God be the glory.</p>
+          <div style="background:linear-gradient(135deg,var(--fc-gold-soft),rgba(217,119,54,0.12));border:1px solid rgba(217,119,54,0.2);border-radius:14px;padding:1rem;text-align:center;">
+            <div class="fc-stat-num" id="harv-stat-langs" style="font-family:var(--font-serif,'Fraunces',Georgia,serif);font-size:2rem;font-weight:700;color:var(--fc-gold);line-height:1;display:block;">0</div>
+            <div style="font-family:var(--font-sans,'Inter',system-ui,sans-serif);font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--fc-muted);margin-top:0.3rem;">Languages</div>
+          </div>
+          <div style="background:linear-gradient(135deg,var(--fc-green-soft),rgba(44,74,62,0.08));border:1px solid rgba(44,74,62,0.15);border-radius:14px;padding:1rem;text-align:center;">
+            <div class="fc-stat-num" id="harv-stat-events" style="font-family:var(--font-serif,'Fraunces',Georgia,serif);font-size:2rem;font-weight:700;color:var(--fc-green);line-height:1;display:block;">0</div>
+            <div style="font-family:var(--font-sans,'Inter',system-ui,sans-serif);font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--fc-muted);margin-top:0.3rem;">Outreach Events</div>
+          </div>
+          <div style="background:linear-gradient(135deg,rgba(0,136,204,0.08),rgba(0,136,204,0.04));border:1px solid rgba(0,136,204,0.2);border-radius:14px;padding:1rem;text-align:center;">
+            <div style="font-size:1.8rem;line-height:1;margin-bottom:0.3rem;">🌍</div>
+            <div style="font-family:var(--font-sans,'Inter',system-ui,sans-serif);font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--fc-muted);">International</div>
+          </div>
         </div>
+
+        <p style="font-family:var(--font-sans,'Inter',system-ui,sans-serif);font-size:0.82rem;line-height:1.6;color:var(--fc-ink-2);margin:0.5rem 0 0;font-style:italic;">Every number is a person. To God be the glory.</p>
+
+        <!-- Animated olive-gold gradient bar at bottom -->
+        <div style="margin-top:1rem;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--fc-green),var(--fc-gold));animation:fc-bar-grow 1.2s cubic-bezier(.25,.46,.45,.94) both;"></div>
       </div>
     </article>
 
@@ -287,22 +298,72 @@
 <!-- Live impact numbers -->
 <script>
 (function(){
-  function set(id,val){ var el=document.getElementById(id); if(el&&val!=null) el.textContent=val; }
-  fetch('assets/data/site-config.json?t='+Date.now(),{cache:'no-store'})
-    .then(function(r){return r.ok?r.json():{};})
-    .then(function(cfg){
-      if(cfg.biblesGivenAway) set('harv-stat-bibles', cfg.biblesGivenAway+'+');
-      if(cfg.outreachEvents)  set('harv-stat-events', cfg.outreachEvents+'+');
-      if(Array.isArray(cfg.biblesInStock)) set('harv-stat-langs', cfg.biblesInStock.filter(function(b){return b.count>0;}).length+'+');
-      var url=cfg.orderHandlerUrl; if(!url)return;
-      return fetch(url+'?action=getMinistryStats',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).then(function(live){
-        if(live&&live.ok){
-          if(live.total) set('harv-stat-bibles', live.total+'+');
-          if(live.events) set('harv-stat-events', live.events+'+');
-          if(live.inStock) set('harv-stat-langs', live.inStock.filter(function(b){return b.count>0;}).length+'+');
+  function animateCount(el, target, suffix) {
+    var start = 0;
+    var duration = 1200;
+    var startTime = null;
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var ease = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+      el.textContent = Math.floor(ease * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  function set(id, val, suffix) {
+    var el = document.getElementById(id);
+    if (!el || val == null) return;
+    var num = parseInt(String(val).replace(/\D/g, ''), 10);
+    if (!isNaN(num)) animateCount(el, num, suffix || '+');
+    else el.textContent = val;
+  }
+
+  // Observe when stats card enters viewport to trigger animation
+  var observed = false;
+  function tryObserve() {
+    var card = document.querySelector('.fc-card--final');
+    if (!card || observed) return;
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting && !observed) {
+          observed = true;
+          loadStats();
         }
       });
-    }).catch(function(){});
+    }, { threshold: 0.3 });
+    io.observe(card);
+  }
+
+  function loadStats() {
+    // Set defaults first
+    set('harv-stat-bibles', 600, '+');
+    set('harv-stat-langs',  10, '+');
+    set('harv-stat-events', 4, '+');
+
+    fetch('assets/data/site-config.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r) { return r.ok ? r.json() : {}; })
+      .then(function(cfg) {
+        if (cfg.biblesGivenAway) set('harv-stat-bibles', cfg.biblesGivenAway, '+');
+        if (cfg.outreachEvents)  set('harv-stat-events', cfg.outreachEvents, '+');
+        if (Array.isArray(cfg.biblesInStock)) set('harv-stat-langs', cfg.biblesInStock.filter(function(b){return b.count>0;}).length, '+');
+        var url = cfg.orderHandlerUrl; if (!url) return;
+        return fetch(url + '?action=getMinistryStats', { cache: 'no-store' })
+          .then(function(r) { return r.ok ? r.json() : {}; })
+          .then(function(live) {
+            if (live && live.ok) {
+              if (live.total)   set('harv-stat-bibles', live.total, '+');
+              if (live.events)  set('harv-stat-events', live.events, '+');
+              if (live.inStock) set('harv-stat-langs', live.inStock.filter(function(b){return b.count>0;}).length, '+');
+            }
+          });
+      }).catch(function(){});
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tryObserve);
+  else tryObserve();
 })();
 </script>
 <script src="assets/js/main.js?v=10"></script>
@@ -310,3 +371,17 @@
 <script src="assets/js/nav-auth.js?v=5"></script>
 </body>
 </html>
+
+<style>
+  /* Final card — no flip cursor, animated bar */
+  .fc-card--final { cursor: default; }
+  .fc-card--final .fc-face--front {
+    background: linear-gradient(145deg, var(--color-bg-elevated, #fff) 70%, rgba(44,74,62,0.04) 100%);
+  }
+  @keyframes fc-bar-grow {
+    from { transform: scaleX(0); transform-origin: left; }
+    to   { transform: scaleX(1); transform-origin: left; }
+  }
+  /* Animated stat number count-up */
+  .fc-stat-num { transition: all 0.3s ease; }
+</style>

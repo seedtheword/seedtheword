@@ -30,8 +30,6 @@
     head.innerHTML =
       '<span class="fc-deck__progress" data-fc-progress>1 / ' + cards.length + '</span>' +
       '<div class="fc-deck__tools">' +
-        '<button type="button" class="fc-tool" data-fc-shuffle>🔀 Shuffle</button>' +
-        '<button type="button" class="fc-tool" data-fc-restart>↺ Restart</button>' +
         '<button type="button" class="fc-print" data-fc-print>🖨️ Print / Save PDF</button>' +
       '</div>';
 
@@ -93,7 +91,7 @@
     var nextBtn    = nav.querySelector('[data-fc-next]');
 
     function currentCard() { return cards[order[pos]]; }
-    function hasBack(card) { return !!card.querySelector('.fc-face--back'); }
+    function hasBack(card) { return !!card.querySelector('.fc-face--back') && card.getAttribute('data-no-flip') !== 'true'; }
 
     function updateGhosts() {
       var remaining = cards.length - pos - 1;
@@ -239,18 +237,6 @@
     stage.addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
       flip();
-    });
-
-    head.querySelector('[data-fc-shuffle]').addEventListener('click', function () {
-      for (var i = order.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = order[i]; order[i] = order[j]; order[j] = t;
-      }
-      pos = 0; render(false);
-    });
-    head.querySelector('[data-fc-restart]').addEventListener('click', function () {
-      order = cards.map(function (_, i) { return i; });
-      pos = 0; render(false);
     });
 
     var printBtn = head.querySelector('[data-fc-print]');

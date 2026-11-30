@@ -9,13 +9,12 @@
   <meta property="og:site_name" content="Seed the Word Ministry">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Connect — Seed the Word Ministry">
-  <meta property="og:description" content="Submit a prayer request, share thanksgiving, or request a free Bible from Seed the Word Ministry.">
-  <meta property="og:image" content="https://seedtheword.org/assets/images/og-image.jpg">
+  <meta property="og:description" content="Submit a prayer request, share thanksgiving, or request a free Bible.">
+  <meta property="og:image" content="https://seedtheword.org/assets/images/connect-hero.jpg">
   <meta property="og:url" content="https://seedtheword.org/connect.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Connect — Seed the Word Ministry">
-  <meta name="twitter:description" content="Submit a prayer request, share thanksgiving, or request a free Bible.">
-  <meta name="twitter:image" content="https://seedtheword.org/assets/images/og-image.jpg">
+  <meta name="twitter:image" content="https://seedtheword.org/assets/images/connect-hero.jpg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/theme.css?v=1">
   <link rel="stylesheet" href="assets/css/main.css?v=33">
@@ -25,168 +24,211 @@
   <style>
     /* ── DaisyUI brand override ── */
     :root, [data-theme="light"] {
-      --rounded-box: 1rem; --rounded-btn: 0.625rem; --rounded-badge: 1.9rem; --animation-btn: 0.15s;
+      --rounded-box:1rem; --rounded-btn:.625rem; --rounded-badge:1.9rem; --animation-btn:.15s;
     }
-    .btn-primary  { background-color: var(--color-olive) !important; border-color: var(--color-olive) !important; color: #fff !important; }
-    .btn-primary:hover { background-color: var(--color-olive-hover) !important; }
-    .btn-secondary { background-color: var(--color-gold) !important; border-color: var(--color-gold) !important; color: #fff !important; }
-    .btn-secondary:hover { background-color: var(--color-gold-hover) !important; }
+    .btn-primary  { background-color:var(--color-olive)!important; border-color:var(--color-olive)!important; color:#fff!important; }
+    .btn-primary:hover { background-color:var(--color-olive-hover)!important; }
+    .btn-secondary{ background-color:var(--color-gold)!important; border-color:var(--color-gold)!important; color:#fff!important; }
 
     body { background: var(--color-bg); }
 
     /* ═══════════════════════════════════════════
-       HERO
+       FULL-BLEED PHOTO HERO
     ═══════════════════════════════════════════ */
     .connect-hero {
       position: relative;
-      padding: 4rem 1.25rem 2.5rem;
-      text-align: center;
+      height: min(70vw, 520px);
+      min-height: 320px;
       overflow: hidden;
+      display: flex;
+      align-items: flex-end;
     }
-    .connect-hero::before {
-      content: ''; position: absolute; top: -40%; left: -20%;
-      width: 140%; height: 140%;
-      background: radial-gradient(ellipse at 50% 30%, var(--color-gold-soft) 0%, transparent 60%);
-      pointer-events: none;
+    .connect-hero__bg {
+      position: absolute; inset: 0;
+      background: url('assets/images/connect-hero.jpg') center center / cover no-repeat;
+      transform: scale(1.04);
+      animation: hero-ken-burns 18s ease-in-out infinite alternate;
+    }
+    @keyframes hero-ken-burns {
+      from { transform: scale(1.0) translateX(0); }
+      to   { transform: scale(1.08) translateX(-2%); }
+    }
+    /* Bottom fade — text reads over photo */
+    .connect-hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,10,10,0.08) 0%,
+        rgba(10,10,10,0.18) 40%,
+        rgba(10,10,10,0.72) 100%
+      );
+    }
+    .connect-hero__content {
+      position: relative; z-index: 2;
+      padding: 0 1.25rem 2.5rem;
+      width: 100%; max-width: 600px;
     }
     .connect-hero__badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      background: var(--color-bg-elevated); border: 1px solid var(--color-border);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.85rem;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
       border-radius: var(--radius-full);
-      font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; font-weight: 500;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-olive);
-      margin-bottom: 1.1rem;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem;
+      font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.9); margin-bottom: 0.75rem;
     }
     .connect-hero__badge-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--color-gold);
-      animation: badge-pulse 2s ease-in-out infinite;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--color-gold);
+      animation: dot-pulse 2s ease-in-out infinite;
     }
-    @keyframes badge-pulse {
-      0%,100% { box-shadow: 0 0 0 0 rgba(217,119,54,0.4); }
-      50%     { box-shadow: 0 0 0 5px rgba(217,119,54,0); }
+    @keyframes dot-pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(217,119,54,0.5); }
+      50%      { box-shadow: 0 0 0 5px rgba(217,119,54,0); }
     }
     .connect-hero__title {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 6vw, 3rem);
-      font-weight: 400; color: var(--color-text);
-      margin: 0 0 0.75rem;
-      letter-spacing: -0.02em; line-height: 1.1;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 400; line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff; margin: 0 0 0.6rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
     }
     .connect-hero__sub {
       font-family: var(--font-sans);
-      font-size: clamp(0.9rem, 2.5vw, 1rem);
-      color: var(--color-text-muted);
-      max-width: 440px; margin: 0 auto;
-      line-height: 1.75;
+      font-size: clamp(0.88rem, 2.5vw, 1rem);
+      color: rgba(255,255,255,0.82);
+      line-height: 1.65; margin: 0;
     }
 
     /* ═══════════════════════════════════════════
-       QUICK ACTIONS — prayer CTA chips above form
+       SCROLL HINT — animated arrow below hero
     ═══════════════════════════════════════════ */
-    .connect-quick {
-      display: flex; gap: 0.6rem; justify-content: center;
-      flex-wrap: wrap; margin: 1.25rem 0 0;
+    .scroll-hint {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0.3rem;
+      padding: 1rem 0 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--color-text-muted);
     }
-    .connect-quick__chip {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.55rem 1rem;
+    .scroll-hint__arrow {
+      width: 20px; height: 20px;
+      border-right: 2px solid var(--color-gold);
+      border-bottom: 2px solid var(--color-gold);
+      transform: rotate(45deg);
+      animation: bounce-down 1.6s ease-in-out infinite;
+    }
+    @keyframes bounce-down {
+      0%,100% { transform: rotate(45deg) translateY(0); opacity: 0.6; }
+      50%      { transform: rotate(45deg) translateY(5px); opacity: 1; }
+    }
+
+    /* ═══════════════════════════════════════════
+       EXPANDABLE ACTION CARDS
+    ═══════════════════════════════════════════ */
+    .connect-actions {
+      max-width: 560px; margin: 0 auto;
+      padding: 1.5rem 1.25rem 0.5rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    .action-card {
+      background: var(--color-bg-elevated);
       border: 1.5px solid var(--color-border);
-      border-radius: var(--radius-full);
-      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
-      color: var(--color-text); text-decoration: none;
-      background: var(--color-bg-elevated);
-      transition: border-color var(--duration-fast), color var(--duration-fast), transform var(--duration-fast), box-shadow var(--duration-fast);
-      cursor: pointer; border: none;
-    }
-    .connect-quick__chip:hover {
-      border-color: var(--color-gold); color: var(--color-gold);
-      transform: translateY(-1px); box-shadow: 0 4px 12px rgba(217,119,54,0.15);
-    }
-    .connect-quick__chip--active {
-      background: var(--color-olive); color: #fff !important;
-      border-color: var(--color-olive) !important;
-      box-shadow: 0 4px 16px rgba(44,74,62,0.25);
-    }
-
-    /* ═══════════════════════════════════════════
-       CONTENT
-    ═══════════════════════════════════════════ */
-    .connect-content {
-      max-width: 520px; margin: 0 auto;
-      padding: 1.5rem 1.25rem 2rem;
-    }
-
-    /* ═══════════════════════════════════════════
-       TAB ROW — form switcher
-    ═══════════════════════════════════════════ */
-    #connect-tabs { margin-bottom: 1.25rem; }
-    .tab-row {
-      display: flex; gap: 0.4rem;
-      background: var(--color-bg-subtle);
-      border-radius: var(--radius-full);
-      padding: 4px;
-    }
-    .tab-btn {
-      flex: 1; padding: 0.6rem 0.5rem;
-      border: none; border-radius: var(--radius-full);
-      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; background: transparent;
-      color: var(--color-text-muted);
-      transition: background var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast);
-      text-align: center;
-    }
-    .tab-btn.active {
-      background: var(--color-olive); color: #fff;
-      box-shadow: 0 2px 10px rgba(44,74,62,0.25);
-    }
-
-    /* ═══════════════════════════════════════════
-       FORM CARD
-    ═══════════════════════════════════════════ */
-    .connect-card {
-      background: var(--color-bg-elevated);
-      border: 1px solid var(--color-border);
       border-radius: var(--radius-xl);
-      padding: 1.75rem 1.5rem;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
-      /* Staggered entry */
-      animation: form-rise 0.45s cubic-bezier(0,0,.2,1) both;
+      transition: box-shadow var(--duration-normal) var(--ease);
     }
-    @keyframes form-rise {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .action-card:hover { box-shadow: var(--shadow-md); }
+    .action-card.is-open {
+      border-color: var(--color-olive);
+      box-shadow: 0 0 0 3px rgba(44,74,62,0.08), var(--shadow-md);
     }
-    .connect-form { display: none; }
-    .connect-form.active { display: block; }
+    .action-card--gold.is-open { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(217,119,54,0.08), var(--shadow-md); }
+    .action-card--bible.is-open { border-color: var(--color-olive); }
 
-    /* ── Pill slider (prayer / thanksgiving) ── */
-    .pill-track {
-      position: relative; display: flex;
+    /* Header trigger */
+    .action-card__trigger {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      cursor: pointer; background: none; border: none;
+      width: 100%; text-align: left;
+      transition: background var(--duration-fast);
+    }
+    .action-card__trigger:hover { background: var(--color-bg-subtle); }
+    .action-card.is-open .action-card__trigger { background: var(--color-olive-soft); }
+    .action-card--gold.is-open .action-card__trigger { background: var(--color-gold-soft); }
+
+    .action-card__icon {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
       background: var(--color-bg-subtle);
-      border-radius: var(--radius-full); padding: 4px;
-      margin-bottom: 1.5rem;
+      transition: transform var(--duration-normal) var(--ease);
     }
-    .pill-slider {
-      position: absolute; top: 4px; left: 4px;
-      width: calc(50% - 4px); height: calc(100% - 8px);
-      background: var(--color-gold);
-      border-radius: var(--radius-full);
-      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
-      box-shadow: 0 2px 10px rgba(217,119,54,0.3);
-    }
-    .pill-btn {
-      flex: 1; position: relative; z-index: 1;
-      padding: 0.6rem 0.5rem; border: none;
-      border-radius: var(--radius-full);
-      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; background: transparent;
-      color: var(--color-text-muted);
-      transition: color 0.2s;
-    }
-    .pill-btn.active { color: #fff; }
+    .action-card:hover .action-card__icon { transform: scale(1.08); }
+    .action-card--prayer .action-card__icon { background: var(--color-olive-soft); }
+    .action-card--gold    .action-card__icon { background: var(--color-gold-soft); }
+    .action-card--bible   .action-card__icon { background: var(--color-olive-soft); }
 
-    /* ── Fields ── */
+    .action-card__text { flex: 1; min-width: 0; }
+    .action-card__title {
+      font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;
+      color: var(--color-text); margin: 0 0 0.1rem;
+    }
+    .action-card__desc {
+      font-family: var(--font-sans); font-size: 0.78rem;
+      color: var(--color-text-muted); margin: 0;
+    }
+
+    .action-card__chevron {
+      flex-shrink: 0; width: 20px; height: 20px;
+      border-right: 2px solid var(--color-text-muted);
+      border-bottom: 2px solid var(--color-text-muted);
+      transform: rotate(45deg);
+      transition: transform var(--duration-normal) var(--ease), border-color var(--duration-fast);
+      margin-right: 0.25rem; margin-bottom: 0.25rem;
+    }
+    .action-card.is-open .action-card__chevron {
+      transform: rotate(-135deg) translateY(4px);
+      border-color: var(--color-olive);
+    }
+    .action-card--gold.is-open .action-card__chevron { border-color: var(--color-gold); }
+
+    /* "Tap to open" pulse hint — only on first card, fades after interaction */
+    .tap-hint {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--color-olive);
+      animation: tap-fade 3s ease-in-out 1.5s forwards;
+    }
+    @keyframes tap-fade {
+      0%  { opacity: 1; }
+      70% { opacity: 1; }
+      100%{ opacity: 0; height: 0; margin: 0; overflow: hidden; }
+    }
+    .tap-hint__dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--color-olive);
+      animation: tap-dot 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes tap-dot { from { opacity: 0.4; } to { opacity: 1; } }
+
+    /* Collapsible body */
+    .action-card__body {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .action-card.is-open .action-card__body { max-height: 1200px; }
+
+    .action-card__form { padding: 0 1.25rem 1.5rem; }
+
+    /* ── Fields (same as before) ── */
     .field { margin-bottom: 0.9rem; }
     .field label {
       display: block; font-family: var(--font-sans);
@@ -204,14 +246,12 @@
       -webkit-appearance: none;
     }
     .field input:focus, .field textarea:focus, .field select:focus {
-      outline: none;
-      border-color: var(--color-gold);
+      outline: none; border-color: var(--color-gold);
       box-shadow: var(--shadow-glow);
     }
     .field textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
     .field input::placeholder, .field textarea::placeholder { color: var(--color-text-muted); }
 
-    /* ── Anonymous toggle ── */
     .anon-toggle {
       display: flex; align-items: center; gap: 0.5rem;
       padding: 0.6rem 0.75rem;
@@ -225,30 +265,6 @@
     .anon-toggle:hover { background: var(--color-olive-soft); }
     .anon-toggle input { width: auto; margin: 0; accent-color: var(--color-olive); }
 
-    /* ── Notify fieldset ── */
-    .notify-fieldset {
-      border: 1.5px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1rem; margin: 0.75rem 0;
-    }
-    .notify-fieldset legend {
-      font-family: var(--font-sans);
-      font-size: 0.72rem; font-weight: 700;
-      padding: 0 0.4rem; color: var(--color-olive);
-      letter-spacing: 0.03em;
-    }
-    .notify-fieldset label {
-      display: flex; align-items: center; gap: 0.4rem;
-      margin-bottom: 0.4rem; font-family: var(--font-sans);
-      font-size: 0.82rem; cursor: pointer; color: var(--color-text);
-    }
-    .notify-fieldset input[type="radio"],
-    .notify-fieldset input[type="checkbox"] {
-      width: auto; margin: 0; accent-color: var(--color-olive);
-    }
-    .carrier-wrap { display: none; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--color-border); }
-
-    /* ── Share public row ── */
     .share-row {
       display: flex; align-items: flex-start; gap: 0.5rem;
       font-family: var(--font-sans); font-size: 0.82rem;
@@ -256,10 +272,27 @@
     }
     .share-row input { width: auto; margin: 0.2rem 0 0; accent-color: var(--color-olive); flex-shrink: 0; }
 
-    /* ── Submit button ── */
+    .notify-fieldset {
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem; margin: 0.75rem 0;
+    }
+    .notify-fieldset legend {
+      font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
+      padding: 0 0.4rem; color: var(--color-olive); letter-spacing: 0.03em;
+    }
+    .notify-fieldset label {
+      display: flex; align-items: center; gap: 0.4rem;
+      margin-bottom: 0.4rem; font-family: var(--font-sans);
+      font-size: 0.82rem; cursor: pointer; color: var(--color-text);
+    }
+    .notify-fieldset input[type="radio"],
+    .notify-fieldset input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--color-olive); }
+    .carrier-wrap { display: none; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--color-border); }
+
     .btn-submit {
-      width: 100%; padding: 0.95rem;
-      border: none; border-radius: var(--radius-sm);
+      width: 100%; padding: 0.95rem; border: none;
+      border-radius: var(--radius-sm);
       font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;
       cursor: pointer; letter-spacing: 0.01em;
       transition: transform var(--duration-fast), box-shadow var(--duration-fast), opacity var(--duration-fast);
@@ -267,314 +300,373 @@
     .btn-submit:hover:not(:disabled) { transform: translateY(-1px); }
     .btn-submit:active { transform: scale(0.98); }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-submit--gold {
-      background: linear-gradient(135deg, var(--color-gold), #e08a42);
-      color: #fff; box-shadow: 0 4px 16px rgba(217,119,54,0.28);
-    }
-    .btn-submit--olive {
-      background: linear-gradient(135deg, var(--color-olive), #3a5f4e);
-      color: #fff; box-shadow: 0 4px 16px rgba(44,74,62,0.28);
-    }
+    .btn-submit--gold  { background: linear-gradient(135deg,var(--color-gold),#e08a42); color:#fff; box-shadow:0 4px 16px rgba(217,119,54,.28); }
+    .btn-submit--olive { background: linear-gradient(135deg,var(--color-olive),#3a5f4e); color:#fff; box-shadow:0 4px 16px rgba(44,74,62,.28); }
 
-    /* ── Status line ── */
-    .form-status {
-      text-align: center; font-family: var(--font-sans);
-      font-size: 0.82rem; min-height: 1.2rem; margin-bottom: 0.5rem;
-      transition: all 0.2s;
-    }
-    .form-status--error { color: var(--color-danger); }
-    .form-status--ok    { color: var(--color-olive); }
+    .form-status { text-align:center; font-family:var(--font-sans); font-size:.82rem; min-height:1.2rem; margin-bottom:.5rem; }
+    .form-status--error { color:var(--color-danger); }
+    .form-status--ok    { color:var(--color-olive); }
 
-    /* ── Bible note ── */
-    .free-bible-note {
-      text-align: center; font-family: var(--font-sans);
-      font-size: 0.78rem; line-height: 1.5;
-      color: var(--color-text-muted); margin: 0 0 0.75rem;
-    }
-    .free-bible-note strong { color: var(--color-olive); font-weight: 700; }
+    .free-bible-note { text-align:center; font-family:var(--font-sans); font-size:.78rem; line-height:1.5; color:var(--color-text-muted); margin:0 0 .75rem; }
+    .free-bible-note strong { color:var(--color-olive); font-weight:700; }
 
-    /* ── Already-requested notice ── */
-    .bible-already {
-      background: var(--color-olive-soft);
-      border: 1px solid rgba(44,74,62,0.2);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1rem; margin-bottom: 1rem;
-      font-family: var(--font-sans); font-size: 0.85rem;
-      line-height: 1.5; color: var(--color-olive);
-    }
+    .bible-already { background:var(--color-olive-soft); border:1px solid rgba(44,74,62,.2); border-radius:var(--radius-sm); padding:.9rem 1rem; margin-bottom:1rem; font-family:var(--font-sans); font-size:.85rem; line-height:1.5; color:var(--color-olive); }
 
-    /* ═══════════════════════════════════════════
-       SUCCESS STATE
-    ═══════════════════════════════════════════ */
-    .connect-success {
-      display: none; text-align: center;
-      padding: 2.5rem 1.25rem;
-      animation: form-rise 0.4s cubic-bezier(0,0,.2,1) both;
-    }
-    .connect-success.active { display: block; }
-    .connect-success__icon {
-      font-size: 3.5rem; margin-bottom: 0.75rem;
-      animation: icon-pop 0.5s cubic-bezier(.34,1.56,.64,1) both;
-    }
-    @keyframes icon-pop {
-      from { transform: scale(0.5); opacity: 0; }
-      to   { transform: scale(1); opacity: 1; }
-    }
-    .connect-success h2 {
-      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400;
-      color: var(--color-text); margin: 0 0 0.5rem;
-    }
-    .connect-success p {
-      font-family: var(--font-sans); font-size: 0.9rem;
-      color: var(--color-text-muted); line-height: 1.65; margin: 0 0 1.5rem;
-    }
-
-    /* ═══════════════════════════════════════════
-       SOCIAL / SUGGESTION CARDS
-    ═══════════════════════════════════════════ */
-    .connect-suggestions {
-      max-width: 520px; margin: 0 auto;
-      padding: 0 1.25rem 2.5rem;
-    }
-    .connect-suggestions h2 {
-      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400;
-      color: var(--color-text); margin: 0 0 0.85rem;
-    }
-    .suggest-card {
-      background: var(--color-bg-elevated);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 0.9rem 1rem;
-      margin-bottom: 0.6rem;
-      display: flex; align-items: center; gap: 0.85rem;
-      transition: box-shadow var(--duration-fast), transform var(--duration-fast);
-      /* Staggered entry */
-      opacity: 0;
-      animation: form-rise 0.4s cubic-bezier(0,0,.2,1) both;
-    }
-    .suggest-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
-    .suggest-card:nth-child(1) { animation-delay: 0.05s; }
-    .suggest-card:nth-child(2) { animation-delay: 0.10s; }
-    .suggest-card:nth-child(3) { animation-delay: 0.15s; }
-    .suggest-card:nth-child(4) { animation-delay: 0.20s; }
-    .suggest-card:nth-child(5) { animation-delay: 0.25s; }
-    .suggest-card__icon {
-      font-size: 1.4rem; flex-shrink: 0;
-      width: 42px; height: 42px; border-radius: var(--radius-sm);
-      display: flex; align-items: center; justify-content: center;
-      background: var(--color-bg-subtle);
-    }
-    .suggest-card__icon img { width: 42px; height: 42px; border-radius: var(--radius-sm); object-fit: cover; }
-    .suggest-card__text { flex: 1; min-width: 0; }
-    .suggest-card__title {
-      font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700;
-      color: var(--color-text); margin: 0 0 0.1rem;
-    }
-    .suggest-card__desc {
-      font-family: var(--font-sans); font-size: 0.72rem;
-      color: var(--color-text-muted); margin: 0;
-    }
-    .suggest-card__btn {
-      padding: 0.4rem 0.9rem; border-radius: var(--radius-full);
-      font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
-      text-decoration: none; white-space: nowrap; flex-shrink: 0;
-      transition: transform var(--duration-fast), opacity var(--duration-fast);
-      border: none; cursor: pointer;
-    }
-    .suggest-card__btn:hover { opacity: 0.88; transform: scale(1.03); }
-    .suggest-card__btn--gold   { background: var(--color-gold); color: #fff; }
-    .suggest-card__btn--olive  { background: var(--color-olive); color: #fff; }
-    .suggest-card__btn--pink   { background: linear-gradient(135deg,#E4405F,#F56040); color: #fff; }
-    .suggest-card__btn--blue   { background: #1877F2; color: #fff; }
-    .suggest-card__btn--tg     { background: #0088cc; color: #fff; }
+    /* Success */
+    .connect-success { display:none; text-align:center; padding:3rem 1.5rem; max-width:560px; margin:0 auto; }
+    .connect-success.active { display:block; animation:form-rise .4s cubic-bezier(0,0,.2,1) both; }
+    @keyframes form-rise { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .connect-success__icon { font-size:3.5rem; margin-bottom:.75rem; animation:icon-pop .5s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes icon-pop { from{transform:scale(.5);opacity:0} to{transform:scale(1);opacity:1} }
+    .connect-success h2 { font-family:var(--font-serif); font-size:1.5rem; font-weight:400; color:var(--color-text); margin:0 0 .5rem; }
+    .connect-success p { font-family:var(--font-sans); font-size:.9rem; color:var(--color-text-muted); line-height:1.65; margin:0 0 1.5rem; }
 
     /* Honeypot */
-    .hp { position: absolute; left: -9999px; opacity: 0; }
+    .hp { position:absolute; left:-9999px; opacity:0; }
 
-    @media (max-width: 540px) {
-      .connect-card { padding: 1.5rem 1.1rem; }
+    /* ═══════════════════════════════════════════
+       SOCIAL GRID — 2-col platform tiles
+    ═══════════════════════════════════════════ */
+    .connect-social {
+      max-width: 560px; margin: 2rem auto 0;
+      padding: 0 1.25rem 3rem;
+    }
+    .connect-social__header {
+      margin-bottom: 1rem;
+    }
+    .connect-social__title {
+      font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400;
+      color: var(--color-text); margin: 0 0 0.25rem;
+    }
+    .connect-social__sub {
+      font-family: var(--font-sans); font-size: 0.82rem;
+      color: var(--color-text-muted); margin: 0;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .social-tile {
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: flex-start; gap: 0.4rem;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform var(--duration-normal) var(--ease), box-shadow var(--duration-normal) var(--ease);
+      /* Entry animation */
+      opacity: 0;
+      animation: tile-rise 0.4s cubic-bezier(0,0,.2,1) both;
+    }
+    @keyframes tile-rise { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    .social-tile:nth-child(1){animation-delay:.05s}
+    .social-tile:nth-child(2){animation-delay:.10s}
+    .social-tile:nth-child(3){animation-delay:.15s}
+    .social-tile:nth-child(4){animation-delay:.20s}
+    .social-tile:nth-child(5){animation-delay:.25s}
+    .social-tile:nth-child(6){animation-delay:.30s}
+    .social-tile:nth-child(7){animation-delay:.35s}
+
+    .social-tile:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+    .social-tile__icon {
+      font-size: 1.6rem; line-height: 1;
+    }
+    .social-tile__icon img {
+      width: 32px; height: 32px; border-radius: 6px; object-fit: cover;
+    }
+    .social-tile__platform {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0.7;
+    }
+    .social-tile__title {
+      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 700;
+      margin: 0;
+    }
+    .social-tile__desc {
+      font-family: var(--font-sans); font-size: 0.72rem;
+      opacity: 0.75; margin: 0; line-height: 1.4;
+    }
+    .social-tile__cta {
+      margin-top: auto;
+      font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .social-tile__cta::after { content: '→'; }
+
+    /* Platform color themes */
+    .social-tile--instagram { background: linear-gradient(135deg,#f9a825,#e91e63,#9c27b0); color: #fff; }
+    .social-tile--facebook  { background: #1877F2; color: #fff; }
+    .social-tile--telegram  { background: #0088cc; color: #fff; }
+    .social-tile--twitch    { background: #9146FF; color: #fff; }
+    .social-tile--spotify   { background: #1DB954; color: #fff; }
+    .social-tile--event     { background: var(--color-gold); color: #fff; }
+    .social-tile--give      {
+      background: linear-gradient(135deg, var(--color-olive), #3a5f4e);
+      color: #fff;
+      grid-column: span 2; /* Give tile spans full width */
+      flex-direction: row; align-items: center; gap: 1rem;
+    }
+    .social-tile--give .social-tile__text { flex: 1; }
+
+    @media (max-width: 400px) {
+      .social-grid { grid-template-columns: 1fr; }
+      .social-tile--give { grid-column: span 1; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .connect-card, .suggest-card, .connect-success { animation: none; opacity: 1; }
-      .connect-hero__badge-dot { animation: none; }
+      .connect-hero__bg { animation: none; }
+      .scroll-hint__arrow, .tap-hint__dot, .connect-hero__badge-dot { animation: none; }
+      .social-tile, .action-card__body { animation: none; transition: none; }
+      .action-card__body { transition: none; }
+      .action-card.is-open .action-card__body { max-height: 2000px; }
+      .social-tile { opacity: 1; }
+      .tap-hint { animation: none; }
     }
   </style>
 </head>
 <body>
+
 <header class="site-header" id="site-header"><div class="container"><div class="header-left"><a href="index.html" class="site-logo"><img src="assets/images/stw-logo.jpg" alt="Seed the Word" class="site-logo__img">Seed the Word</a></div><nav id="site-nav"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="store.html">Store</a></li><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="community.html">Community</a></li><li><a href="team.html" class="nav-login">Login</a></li></ul></nav><button class="hamburger" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button></div></header>
 
-<!-- Hero -->
-<section class="connect-hero">
-  <div class="connect-hero__badge">
-    <span class="connect-hero__badge-dot"></span>
-    Connect with us
-  </div>
-  <h1 class="connect-hero__title">We'd love to hear from you</h1>
-  <p class="connect-hero__sub">Share a prayer request, celebrate what God has done, or request a free Bible. Our team reads every message.</p>
-
-  <!-- Quick action chips — tap to jump straight to a form -->
-  <div class="connect-quick">
-    <button class="connect-quick__chip" onclick="selectConnectTab('prayer');document.querySelector('.connect-content').scrollIntoView({behavior:'smooth'});">🙏 Prayer Request</button>
-    <button class="connect-quick__chip" onclick="document.getElementById('prayer-kind').value='thanksgiving';document.querySelector('[data-kind=thanksgiving]').click();selectConnectTab('prayer');document.querySelector('.connect-content').scrollIntoView({behavior:'smooth'});">🎉 Thanksgiving</button>
-    <button class="connect-quick__chip" onclick="selectConnectTab('bible');document.querySelector('.connect-content').scrollIntoView({behavior:'smooth'});">📖 Free Bible</button>
+<!-- Full-bleed photo hero -->
+<section class="connect-hero" aria-label="Connect with Seed the Word">
+  <div class="connect-hero__bg" role="img" aria-label="A wrapped Bible package with a Thank You card, tied with twine and stamped Seed the Word"></div>
+  <div class="connect-hero__overlay"></div>
+  <div class="connect-hero__content">
+    <div class="connect-hero__badge">
+      <span class="connect-hero__badge-dot"></span>
+      We read every message
+    </div>
+    <h1 class="connect-hero__title">We'd love to hear from you</h1>
+    <p class="connect-hero__sub">Share a prayer request, celebrate what God has done, or request a free Bible. Our team reads every message.</p>
   </div>
 </section>
 
-<!-- Main content -->
-<div class="connect-content">
-  <!-- Tab switcher -->
-  <div id="connect-tabs">
-    <div class="tab-row">
-      <button class="tab-btn active" data-form="prayer">🙏 Prayer &amp; Thanks</button>
-      <button class="tab-btn" data-form="bible">📖 Free Bible</button>
-    </div>
-  </div>
+<!-- Scroll hint -->
+<div class="scroll-hint" aria-hidden="true">
+  <span>Choose below</span>
+  <div class="scroll-hint__arrow"></div>
+</div>
 
-  <!-- Prayer / Thanksgiving Form -->
-  <form class="connect-form active" id="form-prayer" novalidate>
-    <div class="connect-card">
-      <!-- Prayer / Thanksgiving pill slider -->
-      <div class="pill-track">
-        <div class="pill-slider" id="kind-slider"></div>
-        <button type="button" class="pill-btn active" data-kind="prayer">🙏 Prayer Request</button>
-        <button type="button" class="pill-btn" data-kind="thanksgiving">🎉 Thanksgiving</button>
-      </div>
-      <input type="hidden" name="kind" id="prayer-kind" value="prayer">
+<!-- Expandable action cards -->
+<div class="connect-actions" id="connect-actions">
 
-      <div class="field"><label>Your name <small>(optional)</small></label><input type="text" name="name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
-      <div class="field"><label>Email <small>(so we can follow up)</small></label><input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
-      <div class="field"><label>Phone <small>(optional)</small></label><input type="tel" name="phone" placeholder="(253) 555-1234" autocomplete="tel" maxlength="50"></div>
-      <div class="field"><label id="prayer-body-label">Your prayer request *</label><textarea name="body" id="prayer-body" placeholder="What can we pray for? Share as much or as little as you'd like." required minlength="10" maxlength="2000" rows="4"></textarea></div>
-
-      <label class="anon-toggle"><input type="checkbox" name="anonymous"> Keep me anonymous</label>
-      <label class="share-row"><input type="checkbox" name="share_public"><span id="share-public-text">Share on our community prayer wall so others can pray with you. We'll post it anonymously unless you tell us otherwise.</span></label>
-
-      <fieldset class="notify-fieldset">
-        <legend>How should we follow up?</legend>
-        <label><input type="radio" name="notify_pref" value="email" checked> Email updates</label>
-        <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
-        <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
-        <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
-        <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other</option></select></div></div>
-      </fieldset>
-
-      <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="form-status" id="status-prayer"></div>
-      <button type="submit" class="btn-submit btn-submit--gold" id="prayer-submit-btn">Submit Prayer Request</button>
-    </div>
-  </form>
-
-  <!-- Free Bible Form -->
-  <form class="connect-form" id="form-bible" novalidate>
-    <div class="connect-card">
-      <div class="bible-already" id="bible-already" hidden>
-        📖 It looks like you already requested a free Bible from this device. Free Bibles are one per person — if you need to update your request or have a question, just reply to our email or reach out to us. Thank you!
-      </div>
-
-      <div class="field"><label>First name *</label><input type="text" name="name" required autocomplete="given-name" maxlength="60"></div>
-      <div class="field"><label>Email *</label><input type="email" name="email" required autocomplete="email" maxlength="200"></div>
-      <div class="field"><label>Phone <small>(optional)</small></label><input type="tel" name="phone" autocomplete="tel" maxlength="50"></div>
-      <div class="field"><label>Bible language preference *</label>
-        <select name="language" required>
-          <option value="" disabled selected>Select a language</option>
-          <option value="English">English</option>
-          <option value="Spanish">Spanish</option>
-          <option value="Hindi">Hindi</option>
-          <option value="Mandarin">Mandarin</option>
-          <option value="Urdu">Urdu</option>
-          <option value="Arabic">Arabic</option>
-          <option value="Russian">Russian</option>
-          <option value="Ukrainian">Ukrainian</option>
-          <option value="Other">Other (tell us in your note)</option>
-        </select>
-      </div>
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:0.75rem;">
-        <div class="field"><label>City *</label><input type="text" name="city" required placeholder="Everett" autocomplete="address-level2" maxlength="60"></div>
-        <div class="field"><label>State</label>
-          <select name="state" autocomplete="address-level1">
-            <option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option><option value="CA">CA</option><option value="CO">CO</option><option value="CT">CT</option><option value="DE">DE</option><option value="FL">FL</option><option value="GA">GA</option><option value="HI">HI</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option><option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option><option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option><option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option><option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NY">NY</option><option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option><option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option><option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VT">VT</option><option value="VA">VA</option><option value="WA" selected>WA</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option><option value="DC">DC</option>
-          </select>
-        </div>
-      </div>
-      <div class="field"><label>Why would you like a Bible? *</label><textarea name="story" required minlength="80" maxlength="1500" rows="5" placeholder="A couple of honest sentences — we read every one."></textarea></div>
-
-      <fieldset class="notify-fieldset">
-        <legend>How should we reach you?</legend>
-        <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
-        <label><input type="radio" name="notify_pref" value="sms"> Text</label>
-        <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
-        <label><input type="radio" name="notify_pref" value="none"> No follow-up</label>
-        <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other</option></select></div></div>
-      </fieldset>
-
-      <fieldset class="notify-fieldset">
-        <legend>How would you like to stay connected? <small>(optional)</small></legend>
-        <label><input type="checkbox" name="wantPrayer" value="yes"> Add me to the prayer community</label>
-        <label><input type="checkbox" name="wantStudy" value="yes"> I'm interested in Bible study</label>
-        <label><input type="checkbox" name="wantVolunteer" value="yes"> I'd like to volunteer for outreach</label>
-        <label><input type="checkbox" name="wantSupport" value="yes"> I'd like to support the ministry financially</label>
-      </fieldset>
-
-      <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="free-bible-note">The Bible itself is <strong>free</strong>. We'll quote shipping &amp; any customizations when we follow up.</p>
-      <div class="form-status" id="status-bible"></div>
-      <button type="submit" class="btn-submit btn-submit--olive">Request a Free Bible</button>
-    </div>
-  </form>
-
-  <!-- Success state -->
+  <!-- Success state (shown after any submission) -->
   <div class="connect-success" id="connect-success">
     <div class="connect-success__icon" id="success-icon">✅</div>
     <h2 id="success-title">Sent!</h2>
     <p id="success-text">Thank you. Our team will be in touch.</p>
     <a href="community.html" class="btn btn--primary btn--sm">Visit our community →</a>
   </div>
-</div>
 
-<!-- Social / suggestions -->
-<div class="connect-suggestions">
-  <p class="kicker kicker--muted" style="margin-bottom:0.75rem;">Stay connected</p>
-  <h2>More ways to connect</h2>
+  <!-- 1. Prayer Request -->
+  <div class="action-card action-card--prayer" id="card-prayer">
+    <button class="action-card__trigger" aria-expanded="false" aria-controls="body-prayer" onclick="toggleCard('prayer')">
+      <span class="action-card__icon">🙏</span>
+      <span class="action-card__text">
+        <span class="action-card__title">Prayer Request</span>
+        <span class="action-card__desc">Share what's on your heart — we'll pray with you</span>
+        <span class="tap-hint" id="tap-hint" aria-hidden="true"><span class="tap-hint__dot"></span> Tap to open</span>
+      </span>
+      <span class="action-card__chevron" aria-hidden="true"></span>
+    </button>
+    <div class="action-card__body" id="body-prayer" role="region">
+      <form class="action-card__form" id="form-prayer" novalidate>
+        <input type="hidden" name="kind" value="prayer">
+        <div class="field"><label>Your name <small>(optional)</small></label><input type="text" name="name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
+        <div class="field"><label>Email <small>(so we can follow up)</small></label><input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
+        <div class="field"><label>Phone <small>(optional)</small></label><input type="tel" name="phone" placeholder="(253) 555-1234" autocomplete="tel" maxlength="50"></div>
+        <div class="field"><label>Your prayer request *</label><textarea name="body" id="prayer-body" placeholder="What can we pray for? Share as much or as little as you'd like." required minlength="10" maxlength="2000" rows="4"></textarea></div>
+        <label class="anon-toggle"><input type="checkbox" name="anonymous"> Keep me anonymous</label>
+        <label class="share-row"><input type="checkbox" name="share_public"><span>Share on our community prayer wall so others can pray with you. We'll post it anonymously unless you tell us otherwise.</span></label>
+        <fieldset class="notify-fieldset">
+          <legend>How should we follow up?</legend>
+          <label><input type="radio" name="notify_pref" value="email" checked> Email updates</label>
+          <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
+          <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
+          <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
+          <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option>T-Mobile</option><option>AT&T</option><option>Verizon</option><option>Sprint</option><option>Metro</option><option>Boost</option><option>Cricket</option><option>Mint</option><option>Visible</option><option>Google Fi</option><option>Other</option></select></div></div>
+        </fieldset>
+        <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-status" id="status-prayer"></div>
+        <button type="submit" class="btn-submit btn-submit--olive">Submit Prayer Request</button>
+      </form>
+    </div>
+  </div>
 
-  <div class="suggest-card">
-    <div class="suggest-card__icon">📸</div>
-    <div class="suggest-card__text">
-      <p class="suggest-card__title">Instagram</p>
-      <p class="suggest-card__desc">Outreach, events, and community moments</p>
+  <!-- 2. Thanksgiving -->
+  <div class="action-card action-card--gold" id="card-thanks">
+    <button class="action-card__trigger" aria-expanded="false" aria-controls="body-thanks" onclick="toggleCard('thanks')">
+      <span class="action-card__icon">🎉</span>
+      <span class="action-card__text">
+        <span class="action-card__title">Share Thanksgiving</span>
+        <span class="action-card__desc">Celebrate what God has done — we rejoice with you</span>
+      </span>
+      <span class="action-card__chevron" aria-hidden="true"></span>
+    </button>
+    <div class="action-card__body" id="body-thanks" role="region">
+      <form class="action-card__form" id="form-thanks" novalidate>
+        <input type="hidden" name="kind" value="thanksgiving">
+        <div class="field"><label>Your name <small>(optional)</small></label><input type="text" name="name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
+        <div class="field"><label>Email <small>(optional)</small></label><input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
+        <div class="field"><label>What are you thankful for? *</label><textarea name="body" placeholder="Share what God has done — we celebrate with you!" required minlength="10" maxlength="2000" rows="4"></textarea></div>
+        <label class="anon-toggle"><input type="checkbox" name="anonymous"> Keep me anonymous</label>
+        <label class="share-row"><input type="checkbox" name="share_public"><span>Share this on our community page so others can celebrate with you.</span></label>
+        <fieldset class="notify-fieldset">
+          <legend>How should we follow up?</legend>
+          <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
+          <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
+        </fieldset>
+        <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-status" id="status-thanks"></div>
+        <button type="submit" class="btn-submit btn-submit--gold">Share Thanksgiving</button>
+      </form>
     </div>
-    <a href="https://www.instagram.com/seedtheword/" target="_blank" rel="noopener" class="suggest-card__btn suggest-card__btn--pink">Follow</a>
   </div>
-  <div class="suggest-card">
-    <div class="suggest-card__icon">📘</div>
-    <div class="suggest-card__text">
-      <p class="suggest-card__title">Facebook</p>
-      <p class="suggest-card__desc">Updates, events, and community</p>
+
+  <!-- 3. Free Bible -->
+  <div class="action-card action-card--bible" id="card-bible">
+    <button class="action-card__trigger" aria-expanded="false" aria-controls="body-bible" onclick="toggleCard('bible')">
+      <span class="action-card__icon">📖</span>
+      <span class="action-card__text">
+        <span class="action-card__title">Request a Free Bible</span>
+        <span class="action-card__desc">We'll send one to you — completely free</span>
+      </span>
+      <span class="action-card__chevron" aria-hidden="true"></span>
+    </button>
+    <div class="action-card__body" id="body-bible" role="region">
+      <form class="action-card__form" id="form-bible" novalidate>
+        <div class="bible-already" id="bible-already" hidden>📖 It looks like you already requested a free Bible from this device. Free Bibles are one per person — if you need to update your request, just reply to our email. Thank you!</div>
+        <div class="field"><label>First name *</label><input type="text" name="name" required autocomplete="given-name" maxlength="60"></div>
+        <div class="field"><label>Email *</label><input type="email" name="email" required autocomplete="email" maxlength="200"></div>
+        <div class="field"><label>Phone <small>(optional)</small></label><input type="tel" name="phone" autocomplete="tel" maxlength="50"></div>
+        <div class="field"><label>Bible language *</label>
+          <select name="language" required>
+            <option value="" disabled selected>Select a language</option>
+            <option>English</option><option>Spanish</option><option>Hindi</option>
+            <option>Mandarin</option><option>Urdu</option><option>Arabic</option>
+            <option>Russian</option><option>Ukrainian</option>
+            <option value="Other">Other (tell us in your note)</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:.75rem;">
+          <div class="field"><label>City *</label><input type="text" name="city" required placeholder="Everett" autocomplete="address-level2" maxlength="60"></div>
+          <div class="field"><label>State</label>
+            <select name="state" autocomplete="address-level1">
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option selected>WA</option><option>WV</option><option>WI</option><option>WY</option><option>DC</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Why would you like a Bible? *</label><textarea name="story" required minlength="80" maxlength="1500" rows="5" placeholder="A couple of honest sentences — we read every one."></textarea></div>
+        <fieldset class="notify-fieldset">
+          <legend>How should we reach you?</legend>
+          <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
+          <label><input type="radio" name="notify_pref" value="sms"> Text</label>
+          <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
+          <label><input type="radio" name="notify_pref" value="none"> No follow-up</label>
+          <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option>T-Mobile</option><option>AT&T</option><option>Verizon</option><option>Sprint</option><option>Metro</option><option>Boost</option><option>Cricket</option><option>Mint</option><option>Visible</option><option>Google Fi</option><option>Other</option></select></div></div>
+        </fieldset>
+        <fieldset class="notify-fieldset">
+          <legend>Stay connected <small>(optional)</small></legend>
+          <label><input type="checkbox" name="wantPrayer" value="yes"> Add me to the prayer community</label>
+          <label><input type="checkbox" name="wantStudy" value="yes"> I'm interested in Bible study</label>
+          <label><input type="checkbox" name="wantVolunteer" value="yes"> I'd like to volunteer for outreach</label>
+          <label><input type="checkbox" name="wantSupport" value="yes"> I'd like to support the ministry</label>
+        </fieldset>
+        <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="free-bible-note">The Bible itself is <strong>free</strong>. We'll quote shipping &amp; customizations when we follow up.</p>
+        <div class="form-status" id="status-bible"></div>
+        <button type="submit" class="btn-submit btn-submit--olive">Request a Free Bible</button>
+      </form>
     </div>
-    <a href="https://www.facebook.com/share/1HMLEinrAa/" target="_blank" rel="noopener" class="suggest-card__btn suggest-card__btn--blue">Follow</a>
   </div>
-  <div class="suggest-card">
-    <div class="suggest-card__icon">✈️</div>
-    <div class="suggest-card__text">
-      <p class="suggest-card__title">Telegram</p>
-      <p class="suggest-card__desc">Daily Bible reading, prayer, and fellowship</p>
-    </div>
-    <a href="https://t.me/seedtheword" target="_blank" rel="noopener" class="suggest-card__btn suggest-card__btn--tg">Join</a>
+
+</div><!-- /connect-actions -->
+
+<!-- Social grid -->
+<div class="connect-social">
+  <div class="connect-social__header">
+    <p class="kicker kicker--muted" style="margin-bottom:.4rem;">Stay connected</p>
+    <h2 class="connect-social__title">More ways to find us</h2>
+    <p class="connect-social__sub">Follow along, join the community, or support the work.</p>
   </div>
-  <div class="suggest-card">
-    <div class="suggest-card__icon"><img src="assets/images/backgrounds/maple_park_flyer_universal.jpg" alt="Young Adults"></div>
-    <div class="suggest-card__text">
-      <p class="suggest-card__title">Young Adults Fellowship</p>
-      <p class="suggest-card__desc">Mondays 6:30 PM · Maple Park · Everyone welcome</p>
-    </div>
-    <a href="index.html" class="suggest-card__btn suggest-card__btn--gold">RSVP</a>
-  </div>
-  <div class="suggest-card">
-    <div class="suggest-card__icon">❤️</div>
-    <div class="suggest-card__text">
-      <p class="suggest-card__title">Support the Ministry</p>
-      <p class="suggest-card__desc">Help us keep giving Bibles for free</p>
-    </div>
-    <a href="donate.html#support" class="suggest-card__btn suggest-card__btn--olive">Give</a>
+
+  <div class="social-grid">
+    <a class="social-tile social-tile--instagram" href="https://www.instagram.com/seedtheword/" target="_blank" rel="noopener" aria-label="Follow on Instagram">
+      <span class="social-tile__icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </span>
+      <span class="social-tile__platform">Instagram</span>
+      <span class="social-tile__title">@seedtheword</span>
+      <span class="social-tile__desc">Outreach &amp; community moments</span>
+      <span class="social-tile__cta">Follow</span>
+    </a>
+
+    <a class="social-tile social-tile--facebook" href="https://www.facebook.com/share/1HMLEinrAa/" target="_blank" rel="noopener" aria-label="Follow on Facebook">
+      <span class="social-tile__icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </span>
+      <span class="social-tile__platform">Facebook</span>
+      <span class="social-tile__title">Seed the Word</span>
+      <span class="social-tile__desc">Events &amp; community updates</span>
+      <span class="social-tile__cta">Follow</span>
+    </a>
+
+    <a class="social-tile social-tile--telegram" href="https://t.me/seedtheword" target="_blank" rel="noopener" aria-label="Join Telegram">
+      <span class="social-tile__icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+      </span>
+      <span class="social-tile__platform">Telegram</span>
+      <span class="social-tile__title">@seedtheword</span>
+      <span class="social-tile__desc">Daily Bible reading &amp; prayer</span>
+      <span class="social-tile__cta">Join</span>
+    </a>
+
+    <a class="social-tile social-tile--twitch" href="https://twitch.tv/seedtheword" target="_blank" rel="noopener" aria-label="Follow on Twitch">
+      <span class="social-tile__icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+      </span>
+      <span class="social-tile__platform">Twitch</span>
+      <span class="social-tile__title">Study Saturdays</span>
+      <span class="social-tile__desc">Live 7–10 PM PT every Saturday</span>
+      <span class="social-tile__cta">Watch</span>
+    </a>
+
+    <a class="social-tile social-tile--event" href="news.html" aria-label="Young Adults Fellowship">
+      <span class="social-tile__icon"><img src="assets/images/backgrounds/maple_park_flyer_universal.jpg" alt="Young Adults Fellowship"></span>
+      <span class="social-tile__platform">Fellowship</span>
+      <span class="social-tile__title">Young Adults</span>
+      <span class="social-tile__desc">Mondays 6:30 PM · Maple Park</span>
+      <span class="social-tile__cta">RSVP</span>
+    </a>
+
+    <a class="social-tile social-tile--spotify" href="https://open.spotify.com/show/2rK4fCJuHWp8ji7Cj66EXK" target="_blank" rel="noopener" aria-label="Listen on Spotify">
+      <span class="social-tile__icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12A12 12 0 0 0 12 0zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.36-2.11-10.54-1.16a.75.75 0 1 1-.34-1.46c4.56-1.04 8.48-.59 11.65 1.34.35.22.46.69.26 1.03zm1.47-3.28a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.67 13.5 1.6.44.27.58.85.31 1.29zm.13-3.41c-3.87-2.3-10.25-2.51-13.94-1.39a1.13 1.13 0 1 1-.66-2.17c4.24-1.29 11.28-1.04 15.73 1.6a1.13 1.13 0 0 1-1.13 1.96z"/></svg>
+      </span>
+      <span class="social-tile__platform">Spotify</span>
+      <span class="social-tile__title">Audio Bible</span>
+      <span class="social-tile__desc">Every chapter, every day</span>
+      <span class="social-tile__cta">Listen</span>
+    </a>
+
+    <!-- Give — full-width tile -->
+    <a class="social-tile social-tile--give" href="donate.html#support" aria-label="Support the Ministry">
+      <span class="social-tile__icon" style="font-size:2rem;">❤️</span>
+      <span class="social-tile__text">
+        <span class="social-tile__platform" style="opacity:.7;">Ministry Support</span>
+        <span class="social-tile__title" style="display:block;font-size:1rem;margin:.1rem 0;">Support the Ministry</span>
+        <span class="social-tile__desc" style="display:block;">Help us keep giving Bibles for free</span>
+      </span>
+      <span class="social-tile__cta" style="font-size:.88rem;padding:.5rem 1.1rem;background:rgba(255,255,255,.2);border-radius:var(--radius-full);">Give →</span>
+    </a>
   </div>
 </div>
 
@@ -592,10 +684,8 @@
       <div>
         <h4 class="footer-col__title">Navigate</h4>
         <ul class="footer-nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="store.html">Store</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="news.html">News</a></li>
+          <li><a href="index.html">Home</a></li><li><a href="store.html">Store</a></li>
+          <li><a href="about.html">About</a></li><li><a href="news.html">News</a></li>
           <li><a href="community.html">Community</a></li>
         </ul>
       </div>
@@ -633,94 +723,93 @@
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzrHVlOqNu5skSDkf_rsy8moKvwRlM_mZNQpKSXH7HPBCSNjj1Dffz-IuFSJcWjjQUF/exec';
 
-  // Tab switching (exposed to global so hero chips can call it)
-  window.selectConnectTab = function(which) {
-    var btn = document.querySelector('.tab-btn[data-form="' + which + '"]');
-    var formEl = document.getElementById('form-' + which);
-    if (!btn || !formEl) return;
-    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
-    btn.classList.add('active');
-    document.querySelectorAll('.connect-form').forEach(function(f){f.classList.remove('active');});
-    formEl.classList.add('active');
-    // Re-trigger form card animation
-    var card = formEl.querySelector('.connect-card');
-    if (card) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; }
+  // ── Accordion card toggle ──
+  window.toggleCard = function(id) {
+    var card = document.getElementById('card-' + id);
+    var body = document.getElementById('body-' + id);
+    var trigger = card.querySelector('.action-card__trigger');
+    if (!card) return;
+    var isOpen = card.classList.contains('is-open');
+    // Close all first
+    document.querySelectorAll('.action-card').forEach(function(c) {
+      c.classList.remove('is-open');
+      var t = c.querySelector('.action-card__trigger');
+      if (t) t.setAttribute('aria-expanded', 'false');
+    });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      card.classList.add('is-open');
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+      // Remove tap hint on first interaction
+      var hint = document.getElementById('tap-hint');
+      if (hint) hint.style.display = 'none';
+      // Scroll into view on mobile
+      setTimeout(function() { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
+    }
   };
-  document.querySelectorAll('.tab-btn').forEach(function(t) {
-    t.addEventListener('click', function() { selectConnectTab(this.dataset.form); });
-  });
-  // Deep-link: connect.html#bible
+
+  // Deep-link: connect.html#bible or connect.html#prayer
   (function(){
     var h = (location.hash || '').replace('#','').toLowerCase();
-    if (h === 'bible') selectConnectTab('bible');
+    if (h === 'bible')   { window.toggleCard('bible'); }
+    if (h === 'prayer')  { window.toggleCard('prayer'); }
+    if (h === 'thanks')  { window.toggleCard('thanks'); }
   })();
 
-  // Pill slider (prayer / thanksgiving)
-  document.querySelectorAll('.pill-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var slider = document.getElementById('kind-slider');
-      document.querySelectorAll('.pill-btn').forEach(function(b){b.classList.remove('active');});
-      this.classList.add('active');
-      var kind = this.dataset.kind;
-      slider.style.transform = kind === 'thanksgiving' ? 'translateX(100%)' : 'translateX(0)';
-      document.getElementById('prayer-kind').value = kind;
-      var label = document.getElementById('prayer-body-label');
-      var ta = document.getElementById('prayer-body');
-      var submitBtn = document.getElementById('prayer-submit-btn');
-      if (kind === 'thanksgiving') {
-        label.textContent = 'What are you thankful for? *';
-        ta.placeholder = 'Share what God has done — we celebrate with you!';
-        submitBtn.textContent = 'Share Thanksgiving';
-      } else {
-        label.textContent = 'Your prayer request *';
-        ta.placeholder = "What can we pray for? Share as much or as little as you'd like.";
-        submitBtn.textContent = 'Submit Prayer Request';
-      }
-    });
-  });
-
-  // Carrier show/hide
+  // ── Carrier show/hide ──
   document.querySelectorAll('input[name="notify_pref"]').forEach(function(r) {
     r.addEventListener('change', function() {
-      var wrap = this.closest('fieldset').querySelector('.carrier-wrap');
+      var wrap = this.closest('fieldset') && this.closest('fieldset').querySelector('.carrier-wrap');
       if (wrap) wrap.style.display = this.value === 'sms' ? 'block' : 'none';
     });
   });
 
-  // Submit handlers
-  document.getElementById('form-prayer').addEventListener('submit', function(e) { e.preventDefault(); submitPrayer(this); });
-  document.getElementById('form-bible').addEventListener('submit', function(e) { e.preventDefault(); submitBible(this); });
+  // ── Form submissions ──
+  document.getElementById('form-prayer').addEventListener('submit', function(e) { e.preventDefault(); submitForm(this, 'prayer-intake', 'prayer'); });
+  document.getElementById('form-thanks').addEventListener('submit', function(e) { e.preventDefault(); submitForm(this, 'prayer-intake', 'thanksgiving'); });
+  document.getElementById('form-bible').addEventListener('submit',  function(e) { e.preventDefault(); submitBible(this); });
 
-  async function submitPrayer(form) {
-    var kind = document.getElementById('prayer-kind').value;
+  async function submitForm(form, action, kind) {
     var btn = form.querySelector('.btn-submit');
-    var st = document.getElementById('status-prayer');
+    var statusId = kind === 'thanksgiving' ? 'status-thanks' : 'status-prayer';
+    var st = document.getElementById(statusId);
     st.textContent = ''; st.className = 'form-status';
-    var data = new FormData(form); var payload = { action:'prayer-intake', kind:kind };
-    data.forEach(function(v,k){payload[k]=v;});
+    var data = new FormData(form);
+    var payload = { action: action, kind: kind };
+    data.forEach(function(v,k){ payload[k] = v; });
     if (payload.extra_field_2) return;
-    if (!payload.body || payload.body.trim().length < 10) { st.textContent='Please share at least a few words.'; st.className='form-status form-status--error'; return; }
-    btn.disabled=true; btn.textContent='Sending…';
+    var body = payload.body || '';
+    if (body.trim().length < 10) { st.textContent = 'Please share at least a few words.'; st.className = 'form-status form-status--error'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      var r = await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      var r = await fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
       var res = await r.json();
-      if (res.ok||res.status==='ok') { showSuccess(kind==='prayer'?'🙏':'🎉', kind==='prayer'?'Prayer Request Sent':'Thanksgiving Shared', kind==='prayer'?'Our team will be praying for you.':'Thank you for sharing! We celebrate with you.'); form.reset(); }
-      else { st.textContent=res.error||'Something went wrong.'; st.className='form-status form-status--error'; }
-    } catch(e) { st.textContent='Could not connect. Try again.'; st.className='form-status form-status--error'; }
-    btn.disabled=false; btn.textContent=kind==='prayer'?'Submit Prayer Request':'Share Thanksgiving';
+      if (res.ok || res.status === 'ok') {
+        showSuccess(
+          kind === 'prayer' ? '🙏' : '🎉',
+          kind === 'prayer' ? 'Prayer Request Sent' : 'Thanksgiving Shared',
+          kind === 'prayer' ? 'Our team will be praying for you.' : 'Thank you for sharing! We celebrate with you.'
+        );
+        form.reset();
+      } else {
+        st.textContent = res.error || 'Something went wrong.'; st.className = 'form-status form-status--error';
+      }
+    } catch(e) { st.textContent = 'Could not connect. Try again.'; st.className = 'form-status form-status--error'; }
+    btn.disabled = false;
+    btn.textContent = kind === 'prayer' ? 'Submit Prayer Request' : 'Share Thanksgiving';
   }
 
   var BIBLE_TOKEN_KEY = 'stwm-bible-requested';
   (function checkBibleToken(){
-    try { if (localStorage.getItem(BIBLE_TOKEN_KEY)) { var n=document.getElementById('bible-already'); if(n) n.hidden=false; } } catch(e){}
+    try { if (localStorage.getItem(BIBLE_TOKEN_KEY)) { var n = document.getElementById('bible-already'); if(n) n.hidden = false; } } catch(e){}
   })();
 
   async function submitBible(form) {
     var btn = form.querySelector('.btn-submit');
     var st = document.getElementById('status-bible');
-    st.textContent=''; st.className='form-status';
-    var data = new FormData(form); var payload = {action:'requestBible'};
-    data.forEach(function(v,k){payload[k]=v;});
+    st.textContent = ''; st.className = 'form-status';
+    var data = new FormData(form); var payload = { action: 'requestBible' };
+    data.forEach(function(v,k){ payload[k] = v; });
     if (payload.extra_field_2) return;
     if (!payload.name||!payload.name.trim()){st.textContent='Please share your name.';st.className='form-status form-status--error';return;}
     if (!payload.email||!payload.email.trim()){st.textContent='We need your email.';st.className='form-status form-status--error';return;}
@@ -733,45 +822,43 @@
     if (payload.wantVolunteer) interests.push('volunteer');
     if (payload.wantSupport) interests.push('support');
     payload.interests = interests.join(',');
-    var chose = { prayer: !!payload.wantPrayer, study: !!payload.wantStudy, volunteer: !!payload.wantVolunteer, support: !!payload.wantSupport };
-    btn.disabled=true; btn.textContent='Sending…';
+    var chose = { prayer:!!payload.wantPrayer, study:!!payload.wantStudy, volunteer:!!payload.wantVolunteer, support:!!payload.wantSupport };
+    btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      var r = await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      var r = await fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
       var res = await r.json();
-      if (res.ok||res.status==='ok'){
+      if (res.ok || res.status === 'ok') {
         try { localStorage.setItem(BIBLE_TOKEN_KEY, new Date().toISOString()); } catch(e){}
         showBibleSuccess(chose); form.reset();
-      } else if (res.code==='claim-limit') {
-        st.textContent = res.message || 'It looks like a free Bible was already requested with this email or phone.';
-        st.className='form-status form-status--error';
-      } else { st.textContent=res.error||'Something went wrong.'; st.className='form-status form-status--error'; }
-    } catch(e){ st.textContent='Could not connect. Try again.'; st.className='form-status form-status--error'; }
-    btn.disabled=false; btn.textContent='Request a Free Bible';
+      } else if (res.code === 'claim-limit') {
+        st.textContent = res.message || 'A free Bible was already requested with this email or phone.';
+        st.className = 'form-status form-status--error';
+      } else { st.textContent = res.error || 'Something went wrong.'; st.className = 'form-status form-status--error'; }
+    } catch(e){ st.textContent = 'Could not connect. Try again.'; st.className = 'form-status form-status--error'; }
+    btn.disabled = false; btn.textContent = 'Request a Free Bible';
   }
 
   function showBibleSuccess(chose) {
-    document.querySelectorAll('.connect-form').forEach(function(f){f.classList.remove('active');});
-    var tabs=document.getElementById('connect-tabs'); if(tabs) tabs.style.display='none';
+    document.getElementById('connect-actions').querySelectorAll('.action-card').forEach(function(c){ c.style.display = 'none'; });
     var el = document.getElementById('connect-success');
-    document.getElementById('success-icon').textContent='📖';
-    document.getElementById('success-title').textContent='Bible Request Sent';
+    document.getElementById('success-icon').textContent = '📖';
+    document.getElementById('success-title').textContent = 'Bible Request Sent';
     var links = [];
-    if (chose && chose.prayer) links.push('<a href="community.html#signup" style="color:var(--color-olive);font-weight:600;">Create a free account for prayer community →</a>');
-    if (chose && chose.study) links.push('<a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;">Join our Bible study on Telegram →</a>');
-    if (chose && chose.volunteer) links.push('<a href="about.html#careers" style="color:var(--color-olive);font-weight:600;">See how to volunteer →</a>');
-    if (chose && chose.support) links.push('<a href="donate.html#give" style="color:var(--color-gold);font-weight:600;">Ways to support the ministry →</a>');
-    var extra = links.length ? '<div style="margin-top:1rem;text-align:left;font-size:0.88rem;line-height:1.9;">' + links.join('<br>') + '</div>' : '';
+    if (chose && chose.prayer) links.push('<a href="community.html" style="color:var(--color-olive);font-weight:600;">Join the prayer community →</a>');
+    if (chose && chose.study)  links.push('<a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;">Bible study on Telegram →</a>');
+    if (chose && chose.volunteer) links.push('<a href="about.html#careers" style="color:var(--color-olive);font-weight:600;">Volunteer for outreach →</a>');
+    if (chose && chose.support)   links.push('<a href="donate.html#give" style="color:var(--color-gold);font-weight:600;">Support the ministry →</a>');
+    var extra = links.length ? '<div style="margin-top:1rem;text-align:left;font-size:.88rem;line-height:2;">' + links.join('<br>') + '</div>' : '';
     document.getElementById('success-text').innerHTML = 'We got your request and the team is taking a look. Once approved we\'ll email you to arrange delivery.' + extra;
     el.classList.add('active');
   }
 
-  function showSuccess(icon,title,text) {
-    document.querySelectorAll('.connect-form').forEach(function(f){f.classList.remove('active');});
-    document.getElementById('connect-tabs').style.display='none';
+  function showSuccess(icon, title, text) {
+    document.getElementById('connect-actions').querySelectorAll('.action-card').forEach(function(c){ c.style.display = 'none'; });
     var el = document.getElementById('connect-success');
-    document.getElementById('success-icon').textContent=icon;
-    document.getElementById('success-title').textContent=title;
-    document.getElementById('success-text').textContent=text;
+    document.getElementById('success-icon').textContent = icon;
+    document.getElementById('success-title').textContent = title;
+    document.getElementById('success-text').textContent  = text;
     el.classList.add('active');
   }
 })();

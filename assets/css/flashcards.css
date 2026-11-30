@@ -93,10 +93,10 @@
   position: relative;
   perspective: 1400px;
   perspective-origin: 50% 40%;
-  min-height: 420px;
-  display: flex; align-items: center; justify-content: center;
+  min-height: 320px;
+  display: flex; align-items: flex-start; justify-content: center;
   touch-action: pan-y;
-  padding-bottom: 1.5rem;
+  padding-bottom: 2rem; /* room for ghost cards */
 }
 
 /* ── Deck stack: ghost cards peek behind the active one ── */
@@ -104,7 +104,7 @@
   position: absolute;
   top: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 620px;
-  min-height: 420px;
+  min-height: 280px;
   border-radius: var(--fc-radius);
   border: 1px solid var(--fc-glass-border);
   background: var(--fc-glass-strong);
@@ -112,13 +112,13 @@
   transform-origin: center bottom;
 }
 .fc-deck-ghost--1 {
-  transform: translateX(-50%) translateY(10px) scale(0.96);
+  transform: translateX(-50%) translateY(8px) scale(0.97);
   opacity: 0.55;
   box-shadow: var(--fc-shadow-deck);
   z-index: 0;
 }
 .fc-deck-ghost--2 {
-  transform: translateX(-50%) translateY(20px) scale(0.92);
+  transform: translateX(-50%) translateY(16px) scale(0.94);
   opacity: 0.3;
   box-shadow: var(--fc-shadow-deck);
   z-index: -1;
@@ -132,7 +132,7 @@
   --fc-tilt-y: 0deg;
   transform: translateX(-50%) rotateX(var(--fc-tilt-x)) rotateY(var(--fc-tilt-y));
   width: 100%; max-width: 620px;
-  min-height: 380px;
+  min-height: 280px;
   transform-style: preserve-3d;
   cursor: pointer;
   z-index: 1;
@@ -167,12 +167,11 @@
   position: absolute; inset: 0;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
   display: flex; flex-direction: column; justify-content: center;
-  padding: 2.5rem 2rem;
+  padding: 2rem 1.75rem;
   border-radius: var(--fc-radius);
   border: 1px solid var(--fc-glass-border);
   box-shadow: var(--fc-shadow);
   background: var(--fc-glass-strong);
-  /* overflow: visible so buttons/QR at the bottom aren't clipped */
   overflow: visible;
 }
 /* Sheen overlay on front face */
@@ -377,13 +376,13 @@
 
 /* ── Desktop overview strip ── */
 @media (min-width: 900px) {
-  .fc-stage { min-height: 460px; }
-  .fc-card, .fc-face, .fc-deck-ghost { min-height: 460px; }
-  .fc-face { padding: 3rem; }
+  .fc-stage { min-height: 400px; }
+  .fc-card, .fc-face, .fc-deck-ghost { min-height: 400px; }
+  .fc-face { padding: 2.75rem 3rem; }
   .fc-overview { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
 }
 /* Make the stage take at least the card height so it doesn't collapse */
-.fc-stage { min-height: 420px; }
+.fc-stage { min-height: 320px; }
 .fc-overview { display: none; }
 .fc-mini {
   padding: 0.55rem 0.95rem; border-radius: 12px; cursor: pointer; max-width: 180px;

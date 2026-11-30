@@ -321,20 +321,20 @@
     else el.textContent = val;
   }
 
-  // Observe when stats card enters viewport to trigger animation
-  var observed = false;
+  // Trigger counter animation when this card is shown by the deck
+  // The deck sets display:'' on the active card — we watch for that
   function tryObserve() {
     var card = document.querySelector('.fc-card--final');
-    if (!card || observed) return;
-    var io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting && !observed) {
-          observed = true;
-          loadStats();
-        }
-      });
-    }, { threshold: 0.3 });
-    io.observe(card);
+    if (!card) return;
+    var mo = new MutationObserver(function() {
+      if (card.style.display !== 'none' && !observed) {
+        observed = true;
+        loadStats();
+      }
+    });
+    mo.observe(card, { attributes: true, attributeFilter: ['style'] });
+    // Also fire if it's already visible on load
+    if (card.style.display !== 'none') { observed = true; loadStats(); }
   }
 
   function loadStats() {

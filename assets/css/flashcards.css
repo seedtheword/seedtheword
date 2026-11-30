@@ -218,6 +218,36 @@
   background: linear-gradient(90deg, var(--fc-gold), var(--fc-green));
 }
 
+/* ── Flip burst: golden ripple that fires when card flips to back ── */
+/* JS adds .fc-card--flipping momentarily on flip; we use it to trigger */
+.fc-card--flipping .fc-face--back::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: var(--fc-radius);
+  background: radial-gradient(circle at 50% 50%,
+    rgba(217,119,54,0.35) 0%,
+    rgba(217,119,54,0.0) 70%
+  );
+  animation: fc-flip-burst 0.5s ease-out forwards;
+  pointer-events: none;
+  z-index: 2;
+}
+@keyframes fc-flip-burst {
+  0%   { opacity: 1; transform: scale(0.4); }
+  60%  { opacity: 0.6; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+/* Gold shimmer sweep across back face on reveal */
+.fc-card.is-flipped .fc-face--back {
+  animation: fc-back-reveal 0.55s var(--fc-flip-ease) both;
+}
+@keyframes fc-back-reveal {
+  0%   { box-shadow: 0 0 0 rgba(217,119,54,0); }
+  40%  { box-shadow: 0 0 32px rgba(217,119,54,0.25), var(--fc-shadow); }
+  100% { box-shadow: 0 8px 32px rgba(217,119,54,0.12), var(--fc-shadow); }
+}
+
 /* ── Typography ── */
 .fc-kicker {
   font-family: var(--font-sans, 'Inter', system-ui, sans-serif);

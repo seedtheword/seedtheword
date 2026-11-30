@@ -195,6 +195,11 @@
       var flipped = card.classList.toggle('is-flipped');
       dots.children[order[pos]].classList.toggle('is-flipped', flipped);
       flipBtn.textContent = flipped ? 'Flip back' : 'Flip';
+      // Fire the burst animation on flip to back
+      if (flipped && !reduceMotion) {
+        card.classList.add('fc-card--flipping');
+        setTimeout(function () { card.classList.remove('fc-card--flipping'); }, 550);
+      }
       // Resize stage after flip transition completes
       setTimeout(function () {
         var h = card.offsetHeight;

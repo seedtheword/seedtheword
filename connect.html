@@ -469,32 +469,39 @@
   <div class="action-card action-card--prayer" id="card-prayer">
     <button class="action-card__trigger" aria-expanded="false" aria-controls="body-prayer" onclick="toggleCard('prayer')">
       <span class="action-card__icon">
-        <!-- Animated praying hands -->
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="overflow:visible;">
-          <!-- Pulsing glow -->
-          <circle cx="15" cy="15" r="12" fill="rgba(44,74,62,0.07)">
-            <animate attributeName="r" values="10;13;10" dur="2.4s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.4s" repeatCount="indefinite"/>
+        <!-- Cross with radiant glow — Prayer -->
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Radiant glow rings -->
+          <circle cx="22" cy="22" r="10" stroke="rgba(44,74,62,0.15)" stroke-width="1">
+            <animate attributeName="r" values="8;13;8" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="3s" repeatCount="indefinite"/>
           </circle>
-          <!-- Left hand/arm -->
-          <path d="M11 20 C10 18 9 15.5 9.5 12 C10 9 11.5 7.5 12.5 7.5 C13 7.5 13.5 8 13.5 8.5 L13.5 15" stroke="#2C4A3E" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-          <!-- Right hand/arm -->
-          <path d="M19 20 C20 18 21 15.5 20.5 12 C20 9 18.5 7.5 17.5 7.5 C17 7.5 16.5 8 16.5 8.5 L16.5 15" stroke="#2C4A3E" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-          <!-- Clasped center -->
-          <ellipse cx="15" cy="17.5" rx="2.5" ry="3" fill="#D97736" opacity="0.95"/>
-          <ellipse cx="15" cy="17.5" rx="1.5" ry="2" fill="#e89050"/>
-          <!-- Ray 1 - top -->
-          <line x1="15" y1="4.5" x2="15" y2="2" stroke="#D97736" stroke-width="1.5" stroke-linecap="round">
-            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
-            <animate attributeName="y2" values="2;1;2" dur="2s" repeatCount="indefinite"/>
+          <circle cx="22" cy="22" r="6" stroke="rgba(44,74,62,0.2)" stroke-width="1.5">
+            <animate attributeName="r" values="5;9;5" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Cross vertical bar -->
+          <rect x="20" y="10" width="4" height="24" rx="2" fill="#2C4A3E"/>
+          <!-- Cross horizontal bar -->
+          <rect x="12" y="17" width="20" height="4" rx="2" fill="#2C4A3E"/>
+          <!-- Gold highlight on cross -->
+          <rect x="21" y="10" width="2" height="24" rx="1" fill="rgba(217,119,54,0.35)"/>
+          <rect x="12" y="18" width="20" height="2" rx="1" fill="rgba(217,119,54,0.35)"/>
+          <!-- Light rays -->
+          <line x1="22" y1="4" x2="22" y2="2" stroke="#D97736" stroke-width="1.5" stroke-linecap="round">
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
           </line>
-          <!-- Ray 2 - top right -->
-          <line x1="19" y1="6" x2="21" y2="4" stroke="#D97736" stroke-width="1.2" stroke-linecap="round">
-            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" begin="0.3s" repeatCount="indefinite"/>
+          <line x1="30" y1="6.5" x2="31.5" y2="5" stroke="#D97736" stroke-width="1.2" stroke-linecap="round">
+            <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2s" begin="0.25s" repeatCount="indefinite"/>
           </line>
-          <!-- Ray 3 - top left -->
-          <line x1="11" y1="6" x2="9" y2="4" stroke="#D97736" stroke-width="1.2" stroke-linecap="round">
-            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+          <line x1="14" y1="6.5" x2="12.5" y2="5" stroke="#D97736" stroke-width="1.2" stroke-linecap="round">
+            <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+          </line>
+          <line x1="38" y1="22" x2="40" y2="22" stroke="#D97736" stroke-width="1.2" stroke-linecap="round">
+            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" begin="0.75s" repeatCount="indefinite"/>
+          </line>
+          <line x1="6" y1="22" x2="4" y2="22" stroke="#D97736" stroke-width="1.2" stroke-linecap="round">
+            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" begin="1s" repeatCount="indefinite"/>
           </line>
         </svg>
       </span>
@@ -533,40 +540,55 @@
   <div class="action-card action-card--gold" id="card-thanks">
     <button class="action-card__trigger" aria-expanded="false" aria-controls="body-thanks" onclick="toggleCard('thanks')">
       <span class="action-card__icon">
-        <!-- Animated confetti burst -->
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="overflow:visible;">
-          <!-- Gold burst circle -->
-          <circle cx="15" cy="15" r="10" fill="rgba(217,119,54,0.1)">
-            <animate attributeName="r" values="8;11;8" dur="2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.4;0.1;0.4" dur="2s" repeatCount="indefinite"/>
+        <!-- Dove in flight — Thanksgiving / Holy Spirit -->
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Olive branch below -->
+          <path d="M14 34 Q18 30 22 32 Q26 34 30 30" stroke="#2C4A3E" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.5"/>
+          <circle cx="20" cy="31" r="1.5" fill="#2C4A3E" opacity="0.4"/>
+          <circle cx="25" cy="31.5" r="1.5" fill="#2C4A3E" opacity="0.4"/>
+          <!-- Dove body -->
+          <ellipse cx="22" cy="22" rx="7" ry="5" fill="#2C4A3E">
+            <animate attributeName="cy" values="22;20;22" dur="2s" repeatCount="indefinite"/>
+          </ellipse>
+          <!-- Dove head -->
+          <circle cx="29" cy="19" r="3.5" fill="#2C4A3E">
+            <animate attributeName="cy" values="19;17;19" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="29;30;29" dur="2s" repeatCount="indefinite"/>
           </circle>
-          <!-- Confetti dot 1 -->
-          <circle cx="15" cy="8" r="1.8" fill="#D97736">
-            <animate attributeName="cy" values="8;5;8" dur="1.4s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>
+          <!-- Beak -->
+          <path d="M32 18.5 L35 18 L32 19.5" fill="#D97736">
+            <animate attributeName="d" values="M32 18.5 L35 18 L32 19.5;M33 17.5 L36 17 L33 18.5;M32 18.5 L35 18 L32 19.5" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Eye -->
+          <circle cx="30.5" cy="18" r="1" fill="#fff">
+            <animate attributeName="cy" values="18;16;18" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="30.5;31.5;30.5" dur="2s" repeatCount="indefinite"/>
           </circle>
-          <!-- Confetti dot 2 -->
-          <circle cx="20" cy="11" r="1.4" fill="#2C4A3E">
-            <animate attributeName="cx" values="20;23;20" dur="1.6s" begin="0.2s" repeatCount="indefinite"/>
-            <animate attributeName="cy" values="11;8;11" dur="1.6s" begin="0.2s" repeatCount="indefinite"/>
+          <circle cx="30.8" cy="18" r="0.4" fill="#2C4A3E">
+            <animate attributeName="cy" values="18;16;18" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="30.8;31.8;30.8" dur="2s" repeatCount="indefinite"/>
           </circle>
-          <!-- Confetti dot 3 -->
-          <circle cx="10" cy="11" r="1.4" fill="#D97736">
-            <animate attributeName="cx" values="10;7;10" dur="1.5s" begin="0.4s" repeatCount="indefinite"/>
-            <animate attributeName="cy" values="11;8;11" dur="1.5s" begin="0.4s" repeatCount="indefinite"/>
+          <!-- Left wing (flapping) -->
+          <path d="M22 20 C18 15 12 12 10 15 C14 16 18 18 22 22">
+            <animate attributeName="d" values="M22 20 C18 15 12 12 10 15 C14 16 18 18 22 22;M22 20 C17 11 10 8 8 12 C13 14 18 17 22 22;M22 20 C18 15 12 12 10 15 C14 16 18 18 22 22" dur="1.2s" repeatCount="indefinite"/>
+            <animate attributeName="fill" values="#2C4A3E;#3a6a56;#2C4A3E" dur="1.2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Right wing suggestion -->
+          <path d="M22 20 C24 17 26 15 28 17" stroke="#2C4A3E" stroke-width="2" stroke-linecap="round" fill="none">
+            <animate attributeName="d" values="M22 20 C24 17 26 15 28 17;M22 20 C25 15 28 13 30 16;M22 20 C24 17 26 15 28 17" dur="1.2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Tail -->
+          <path d="M15 24 C13 26 11 27 10 29" stroke="#2C4A3E" stroke-width="2" stroke-linecap="round" fill="none">
+            <animate attributeName="d" values="M15 24 C13 26 11 27 10 29;M15 25 C13 27 11 28 10 30;M15 24 C13 26 11 27 10 29" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Gold trail dots -->
+          <circle cx="12" cy="20" r="1" fill="#D97736" opacity="0.6">
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="1.5s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="12;10;12" dur="1.5s" repeatCount="indefinite"/>
           </circle>
-          <!-- Confetti rect 1 -->
-          <rect x="22" y="14" width="3" height="1.5" rx="0.75" fill="#D97736" transform="rotate(30 22 14)">
-            <animate attributeName="x" values="22;25;22" dur="1.8s" begin="0.1s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="1;0;1" dur="1.8s" begin="0.1s" repeatCount="indefinite"/>
-          </rect>
-          <!-- Confetti rect 2 -->
-          <rect x="5" y="14" width="3" height="1.5" rx="0.75" fill="#2C4A3E" transform="rotate(-30 5 14)">
-            <animate attributeName="x" values="5;2;5" dur="1.9s" begin="0.5s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="1;0;1" dur="1.9s" begin="0.5s" repeatCount="indefinite"/>
-          </rect>
-          <!-- Star center -->
-          <text x="15" y="19" text-anchor="middle" font-size="10" fill="#D97736">★</text>
+          <circle cx="9" cy="22" r="0.7" fill="#D97736" opacity="0.3">
+            <animate attributeName="opacity" values="0.3;0;0.3" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
+          </circle>
         </svg>
       </span>
       <span class="action-card__text">
@@ -599,42 +621,48 @@
   <div class="action-card action-card--bible" id="card-bible">
     <button class="action-card__trigger" aria-expanded="false" aria-controls="body-bible" onclick="toggleCard('bible')">
       <span class="action-card__icon">
-        <!-- Animated open Bible -->
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="overflow:visible;">
-          <!-- Book glow -->
-          <ellipse cx="15" cy="20" rx="11" ry="3" fill="rgba(44,74,62,0.08)">
-            <animate attributeName="rx" values="9;12;9" dur="2.5s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.4;0.1;0.4" dur="2.5s" repeatCount="indefinite"/>
-          </ellipse>
-          <!-- Left page -->
-          <path d="M15 8 C13 7 10 7.5 8 8.5 L8 21 C10 20 13 19.5 15 20.5 Z" fill="rgba(44,74,62,0.08)" stroke="#2C4A3E" stroke-width="1.3" stroke-linejoin="round"/>
-          <!-- Right page -->
-          <path d="M15 8 C17 7 20 7.5 22 8.5 L22 21 C20 20 17 19.5 15 20.5 Z" fill="rgba(217,119,54,0.08)" stroke="#2C4A3E" stroke-width="1.3" stroke-linejoin="round"/>
+        <!-- Open Bible with cross — Free Bible request -->
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Book shadow -->
+          <ellipse cx="22" cy="36" rx="12" ry="2.5" fill="rgba(44,74,62,0.1)"/>
+          <!-- Left cover -->
+          <path d="M22 10 L8 12 L8 34 L22 32 Z" fill="#2C4A3E" rx="2"/>
+          <!-- Right cover -->
+          <path d="M22 10 L36 12 L36 34 L22 32 Z" fill="#3a5f4e" rx="2"/>
+          <!-- Left pages -->
+          <path d="M22 11 L9 13 L9 33 L22 31 Z" fill="#FDFBF7"/>
+          <!-- Right pages -->
+          <path d="M22 11 L35 13 L35 33 L22 31 Z" fill="#FDFBF7"/>
           <!-- Spine -->
-          <line x1="15" y1="8" x2="15" y2="20.5" stroke="#2C4A3E" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="21" y="10" width="2" height="22" fill="#D97736"/>
           <!-- Left page lines -->
-          <line x1="10" y1="12" x2="13.5" y2="11.5" stroke="#2C4A3E" stroke-width="0.9" stroke-linecap="round" opacity="0.5">
-            <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2s" repeatCount="indefinite"/>
+          <line x1="12" y1="17" x2="20" y2="16.5" stroke="#E8E4DF" stroke-width="1">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite"/>
           </line>
-          <line x1="10" y1="14.5" x2="13.5" y2="14" stroke="#2C4A3E" stroke-width="0.9" stroke-linecap="round" opacity="0.4">
-            <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" begin="0.3s" repeatCount="indefinite"/>
+          <line x1="12" y1="20" x2="20" y2="19.5" stroke="#E8E4DF" stroke-width="1">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" begin="0.3s" repeatCount="indefinite"/>
           </line>
-          <line x1="10" y1="17" x2="13.5" y2="16.5" stroke="#2C4A3E" stroke-width="0.9" stroke-linecap="round" opacity="0.3">
-            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+          <line x1="12" y1="23" x2="20" y2="22.5" stroke="#E8E4DF" stroke-width="1">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" begin="0.6s" repeatCount="indefinite"/>
           </line>
-          <!-- Right page lines -->
-          <line x1="16.5" y1="11.5" x2="20" y2="12" stroke="#D97736" stroke-width="0.9" stroke-linecap="round" opacity="0.5">
-            <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2s" begin="0.15s" repeatCount="indefinite"/>
+          <line x1="12" y1="26" x2="20" y2="25.5" stroke="#E8E4DF" stroke-width="1">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" begin="0.9s" repeatCount="indefinite"/>
           </line>
-          <line x1="16.5" y1="14" x2="20" y2="14.5" stroke="#D97736" stroke-width="0.9" stroke-linecap="round" opacity="0.4">
-            <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" begin="0.45s" repeatCount="indefinite"/>
-          </line>
-          <line x1="16.5" y1="16.5" x2="20" y2="17" stroke="#D97736" stroke-width="0.9" stroke-linecap="round" opacity="0.3">
-            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" begin="0.75s" repeatCount="indefinite"/>
-          </line>
-          <!-- Gold cross on right page -->
-          <line x1="19" y1="9.5" x2="19" y2="11" stroke="#D97736" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-          <line x1="18.2" y1="10.2" x2="19.8" y2="10.2" stroke="#D97736" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <!-- Cross on right page (animated glow) -->
+          <rect x="27" y="16" width="3" height="12" rx="1.5" fill="#D97736">
+            <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="23" y="20" width="11" height="3" rx="1.5" fill="#D97736">
+            <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+          </rect>
+          <!-- Cross glow -->
+          <rect x="27.5" y="16.5" width="2" height="11" rx="1" fill="rgba(255,255,255,0.4)">
+            <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
+          </rect>
+          <!-- Page turn hint — small curled corner -->
+          <path d="M35 30 Q33 32 31 30 Q33 29 35 30" fill="#E8E4DF" opacity="0.8">
+            <animate attributeName="d" values="M35 30 Q33 32 31 30 Q33 29 35 30;M35 29 Q32 32 30 29 Q32 28 35 29;M35 30 Q33 32 31 30 Q33 29 35 30" dur="3s" repeatCount="indefinite"/>
+          </path>
         </svg>
       </span>
       <span class="action-card__text">

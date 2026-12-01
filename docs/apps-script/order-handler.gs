@@ -141,7 +141,8 @@ const TELEGRAM_MAX_CHARS = 4090;
 // Prayers tab column order — also the schema for the operator who creates
 // the tab manually (see admin-help.html "Prayer Request Intake" → setup).
 const PRAYERS_HEADERS = [
-  'submission_id', 'received_at', 'kind', 'submitter_name', 'submitter_email', 'anonymous',
+  'submission_id', 'received_at', 'kind', 'submitter_name', 'submitter_email', 'submitter_phone',
+  'anonymous', 'notify_pref', 'carrier',
   'body', 'telegram_status', 'telegram_message_id', 'telegram_error',
   'drip_status', 'unsubscribe_token', 'client_ip_hash', 'verses_json', 'public_consent',
 ];
@@ -8894,6 +8895,9 @@ function validatePrayerIntake_(p, cfg) {
   var anon  = p.anonymous === true;
   var name  = String(p.name || '').trim();
   var email = String(p.email || '').trim();
+  var phone = String(p.phone || '').trim();
+  var notifyPref = String(p.notify_pref || 'email').trim();
+  var carrier = String(p.carrier || '').trim();
   var body  = stripHtmlAndNormalize_(String(p.body || ''));
 
   if (!anon && !name) return { ok: false, reason: 'name-required' };
@@ -8907,6 +8911,9 @@ function validatePrayerIntake_(p, cfg) {
     anonymous: anon,
     name: name,
     email: email,
+    phone: phone,
+    notifyPref: notifyPref,
+    carrier: carrier,
     body: body,
   };
 }
@@ -8962,7 +8969,10 @@ function appendPrayersRow_(fields) {
     String(fields.kind || ''),
     String(fields.submitterName || ''),
     String(fields.submitterEmail || ''),
+    String(fields.submitterPhone || ''),
     fields.anonymous === true ? 'TRUE' : 'FALSE',
+    String(fields.notifyPref || 'email'),
+    String(fields.carrier || ''),
     String(fields.body || ''),
     String(fields.telegramStatus || 'failed'),
     fields.telegramMessageId === '' || fields.telegramMessageId == null
@@ -9687,7 +9697,10 @@ function handlePrayerIntake_(payload, _route) {
       kind: v.kind,
       submitterName: v.name,
       submitterEmail: v.email,
+      submitterPhone: v.phone,
       anonymous: v.anonymous,
+      notifyPref: v.notifyPref,
+      carrier: v.carrier,
       body: v.body,
       telegramStatus: 'failed',
       telegramMessageId: '',
@@ -9696,7 +9709,6 @@ function handlePrayerIntake_(payload, _route) {
       unsubscribeToken: unsubscribeToken,
       clientIpHash: ipHash,
       versesJson: JSON.stringify(verses),
-      // Did the submitter opt in to sharing on the public community prayer wall?
       publicConsent: (payload && (payload.share_public === true || payload.share_public === 'true' || payload.share_public === 'on' || payload.share_public === '1')) === true,
     });
   } catch (err) {
@@ -9737,7 +9749,28 @@ function handlePrayerIntake_(payload, _route) {
     }
   }
 
-  // 10b. Publish to the community feed as a REAL post — consent-gated.
+  // 10b. SMS confirmation — fires when notify_pref='sms' and phone+carrier provided (US only).
+  // Best-effort: a failure here must never fail the intake.
+  try {
+    if (v.notifyPref === 'sms' && v.phone && v.carrier) {
+      var smsAddr = buildSmsGateway_(v.phone, v.carrier);
+      if (smsAddr) {
+        var kindLabel = v.kind === 'thanksgiving' ? 'thanksgiving' : 'prayer request';
+        var smsText = 'Seed the Word: We received your ' + kindLabel + '. Our team will be in touch. seedtheword.org';
+        MailApp.sendEmail({
+          to: smsAddr, subject: '', body: smsText,
+          name: 'Seed the Word Ministry', noReply: true
+        });
+        console.log('prayer-intake: SMS confirmation sent to ' + v.phone.slice(0,6) + '...');
+      } else {
+        console.log('prayer-intake: SMS skipped — non-US number or unknown carrier');
+      }
+    }
+  } catch (smsErr) {
+    console.log('prayer-intake: SMS confirmation failed (non-fatal): ' + smsErr);
+  }
+
+  // 10c. Publish to the community feed as a REAL post — consent-gated.
   // When the submitter opted in to public sharing, mirror this intake into the
   // Posts tab (channel = prayer|thanksgiving) so it shows on community.html AND
   // becomes a first-class post the team/community can comment on (admin replies
@@ -9821,7 +9854,7 @@ const BIBLES_HEADERS = [
   'sign_id', 'client_ip_hash',
   'telegram_status', 'telegram_message_id', 'telegram_error',
   'approve_token', 'decline_token', 'handoff_token',
-  'reminder_sent_at',
+  'reminder_sent_at', 'notify_pref', 'carrier', 'interests',
 ];
 
 // Script Property keys.
@@ -9928,6 +9961,8 @@ function validateBibleRequest_(p) {
   var signId = String(p.signId || '').trim().slice(0, BIBLE_SIGN_ID_MAX_CHARS);
   var language = String(p.language || '').trim().slice(0, 40);
   var interests = String(p.interests || '').trim().slice(0, 200);
+  var notifyPref = String(p.notify_pref || 'email').trim();
+  var carrier = String(p.carrier || '').trim();
 
   if (!name) return { ok: false, reason: 'name-required' };
   if (!email) return { ok: false, reason: 'email-required' };
@@ -9940,6 +9975,7 @@ function validateBibleRequest_(p) {
     ok: true,
     name: name, email: email, phone: phone, city: city, state: state,
     story: story, signId: signId, language: language, interests: interests,
+    notifyPref: notifyPref, carrier: carrier,
   };
 }
 
@@ -9990,6 +10026,9 @@ function appendBiblesRow_(fields) {
     String(fields.declineToken || ''),
     String(fields.handoffToken || ''),
     '',     // reminder_sent_at
+    String(fields.notifyPref || 'email'),
+    String(fields.carrier || ''),
+    String(fields.interests || ''),
   ];
   sheet.appendRow(row);
 }
@@ -10435,6 +10474,9 @@ function handleBibleRequest_(payload, _route) {
       approveToken: approveToken,
       declineToken: declineToken,
       handoffToken: handoffToken,
+      notifyPref: v.notifyPref,
+      carrier: v.carrier,
+      interests: v.interests,
     });
   } catch (err) {
     console.log('handleBibleRequest_: append failed: ' + err);
@@ -10483,6 +10525,8 @@ function handleBibleRequest_(payload, _route) {
           '<tr><td><strong>Location</strong></td><td>' + escapeHtml(v.city) + (v.state ? ', ' + escapeHtml(v.state) : '') + '</td></tr>' +
           (v.language ? '<tr><td><strong>Language</strong></td><td>' + escapeHtml(v.language) + '</td></tr>' : '') +
           (orderId ? '<tr><td><strong>Queue order</strong></td><td><code>' + escapeHtml(orderId) + '</code></td></tr>' : '') +
+          (v.notifyPref && v.notifyPref !== 'email' ? '<tr><td><strong>Follow-up pref</strong></td><td>' + escapeHtml(v.notifyPref) + (v.carrier ? ' · ' + escapeHtml(v.carrier) : '') + '</td></tr>' : '') +
+          (v.interests ? '<tr><td><strong>Interested in</strong></td><td>' + escapeHtml(v.interests.split(',').join(', ')) + '</td></tr>' : '') +
         '</table>' +
         '<p style="margin-top:1rem;"><strong>Their story:</strong></p>' +
         '<blockquote style="margin:0.5rem 1rem;padding:0.75rem 1rem;border-left:4px solid #2C5F2E;background:#f7f3ec;font-style:italic;line-height:1.6;">' +
@@ -10522,6 +10566,20 @@ function handleBibleRequest_(payload, _route) {
     }
   } catch (err) {
     console.log('handleBibleRequest_: requester confirmation failed (non-fatal): ' + err);
+  }
+
+  // 10b. SMS confirmation — fires when notify_pref='sms' and US phone+carrier provided.
+  try {
+    if (v.notifyPref === 'sms' && v.phone && v.carrier) {
+      var smsAddr = buildSmsGateway_(v.phone, v.carrier);
+      if (smsAddr) {
+        var smsMsg = 'Seed the Word: We got your Bible request! The team is reviewing it. Once approved we\'ll email you. seedtheword.org';
+        MailApp.sendEmail({ to: smsAddr, subject: '', body: smsMsg, name: 'Seed the Word Ministry', noReply: true });
+        console.log('handleBibleRequest_: SMS confirmation sent');
+      }
+    }
+  } catch (smsErr) {
+    console.log('handleBibleRequest_: SMS confirmation failed (non-fatal): ' + smsErr);
   }
 
   return jsonResponse({

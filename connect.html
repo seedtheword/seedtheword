@@ -524,10 +524,10 @@
         <fieldset class="notify-fieldset">
           <legend>How should we follow up?</legend>
           <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
-          <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
-          <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
+          <label><input type="radio" name="notify_pref" value="sms"> Text message <small style="color:var(--color-text-muted);font-weight:400;">(US numbers only)</small></label>
+          <label style="align-items:flex-start;"><input type="radio" name="notify_pref" value="telegram" style="margin-top:0.2rem;"> Telegram — <a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;font-size:0.82rem;">join our group</a> <small style="color:var(--color-text-muted);font-weight:400;display:block;margin-left:1.4rem;line-height:1.4;">We can't DM you, but you can message us there directly after joining.</small></label>
           <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
-          <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option>T-Mobile</option><option>AT&T</option><option>Verizon</option><option>Sprint</option><option>Metro</option><option>Boost</option><option>Cricket</option><option>Mint</option><option>Visible</option><option>Google Fi</option><option>Other</option></select></div></div>
+          <div class="carrier-wrap"><div class="field" style="margin-top:0.5rem;"><label>US phone carrier <small>(required for text message)</small></label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other US carrier</option></select></div></div>
         </fieldset>
         <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-status" id="status-prayer"></div>
@@ -639,10 +639,10 @@
         <fieldset class="notify-fieldset">
           <legend>How should we follow up?</legend>
           <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
-          <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
-          <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
+          <label><input type="radio" name="notify_pref" value="sms"> Text message <small style="color:var(--color-text-muted);font-weight:400;">(US numbers only)</small></label>
+          <label style="align-items:flex-start;"><input type="radio" name="notify_pref" value="telegram" style="margin-top:0.2rem;"> Telegram — <a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;font-size:0.82rem;">join our group</a> <small style="color:var(--color-text-muted);font-weight:400;display:block;margin-left:1.4rem;line-height:1.4;">We can't DM you, but you can message us there directly after joining.</small></label>
           <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
-          <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option>T-Mobile</option><option>AT&T</option><option>Verizon</option><option>Sprint</option><option>Metro</option><option>Boost</option><option>Cricket</option><option>Mint</option><option>Visible</option><option>Google Fi</option><option>Other</option></select></div></div>
+          <div class="carrier-wrap"><div class="field" style="margin-top:0.5rem;"><label>US phone carrier <small>(required for text message)</small></label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other US carrier</option></select></div></div>
         </fieldset>
         <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-status" id="status-thanks"></div>
@@ -730,19 +730,21 @@
         </div>
         <div class="field"><label>Why would you like a Bible? *</label><textarea name="story" required minlength="80" maxlength="1500" rows="5" placeholder="A couple of honest sentences — we read every one."></textarea></div>
         <fieldset class="notify-fieldset">
-          <legend>How should we follow up?</legend>
-          <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
-          <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
-          <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
-          <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
-          <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option>T-Mobile</option><option>AT&T</option><option>Verizon</option><option>Sprint</option><option>Metro</option><option>Boost</option><option>Cricket</option><option>Mint</option><option>Visible</option><option>Google Fi</option><option>Other</option></select></div></div>
-        </fieldset>
         <fieldset class="notify-fieldset">
-          <legend>Stay connected <small>(optional)</small></legend>
-          <label><input type="checkbox" name="wantPrayer" value="yes"> Add me to the prayer community</label>
-          <label><input type="checkbox" name="wantStudy" value="yes"> I'm interested in Bible study</label>
-          <label><input type="checkbox" name="wantVolunteer" value="yes"> I'd like to volunteer for outreach</label>
-          <label><input type="checkbox" name="wantSupport" value="yes"> I'd like to support the ministry</label>
+          <legend>How would you like updates?</legend>
+          <label><input type="radio" name="notify_pref" value="email" checked> Email <small style="color:var(--color-text-muted);font-weight:400;">(we'll confirm once approved)</small></label>
+          <label><input type="radio" name="notify_pref" value="sms"> Text message <small style="color:var(--color-text-muted);font-weight:400;">(US numbers only)</small></label>
+          <label style="align-items:flex-start;"><input type="radio" name="notify_pref" value="telegram" style="margin-top:0.2rem;"> Telegram — <a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;font-size:0.82rem;">join our group</a> <small style="color:var(--color-text-muted);font-weight:400;display:block;margin-left:1.4rem;line-height:1.4;">We can't DM you, but you can message us there directly after joining.</small></label>
+          <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
+          <div class="carrier-wrap"><div class="field" style="margin-top:0.5rem;"><label>US phone carrier <small>(required for text message)</small></label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other US carrier</option></select></div></div>
+          <!-- Stay connected interests — merged here, one unified section -->
+          <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--color-border);">
+            <div style="font-family:var(--font-sans);font-size:0.72rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-olive);margin-bottom:0.5rem;">Also let us know <small style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--color-text-muted);">(optional)</small></div>
+            <label><input type="checkbox" name="wantPrayer" value="yes"> Add me to the prayer community</label>
+            <label><input type="checkbox" name="wantStudy" value="yes"> I'm interested in Bible study</label>
+            <label><input type="checkbox" name="wantVolunteer" value="yes"> I'd like to volunteer for outreach</label>
+            <label><input type="checkbox" name="wantSupport" value="yes"> I'd like to support the ministry</label>
+          </div>
         </fieldset>
         <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="free-bible-note">The Bible itself is <strong>free</strong>. We'll quote shipping &amp; customizations when we follow up.</p>

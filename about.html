@@ -1385,5 +1385,43 @@
 </script>
 <script src="assets/js/profile-settings.js?v=3"></script>
 <script src="assets/js/nav-auth.js?v=5"></script>
+<script>
+// ── Contact form prefill via URL param ──────────────────────────────
+// Usage: about.html#contact?subject=Volunteer
+// or:    about.html?subject=Volunteer#contact
+(function() {
+  function prefillContact() {
+    var search = window.location.search || '';
+    // Also handle hash-embedded params: #contact?subject=Volunteer
+    var hash = window.location.hash || '';
+    var paramStr = search || (hash.indexOf('?') !== -1 ? hash.slice(hash.indexOf('?')) : '');
+    if (!paramStr) return;
+    try {
+      var params = new URLSearchParams(paramStr);
+      var subject = params.get('subject');
+      if (subject) {
+        var sel = document.getElementById('cf-subject');
+        if (sel) {
+          // Find matching option (case-insensitive)
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value.toLowerCase() === subject.toLowerCase() ||
+                sel.options[i].text.toLowerCase()  === subject.toLowerCase()) {
+              sel.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+      // Pre-fill name/email if passed (from Bible success screen)
+      var name  = params.get('name');
+      var email = params.get('email');
+      if (name)  { var n = document.getElementById('cf-name');  if (n) n.value = decodeURIComponent(name); }
+      if (email) { var e = document.getElementById('cf-email'); if (e) e.value = decodeURIComponent(email); }
+    } catch (err) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prefillContact);
+  else prefillContact();
+})();
+</script>
 </body>
 </html>

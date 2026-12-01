@@ -1009,14 +1009,73 @@
     var el = document.getElementById('connect-success');
     document.getElementById('success-icon').textContent = '📖';
     document.getElementById('success-title').textContent = 'Bible Request Sent';
-    var links = [];
-    if (chose && chose.prayer) links.push('<a href="community.html" style="color:var(--color-olive);font-weight:600;">Join the prayer community →</a>');
-    if (chose && chose.study)  links.push('<a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;">Bible study on Telegram →</a>');
-    if (chose && chose.volunteer) links.push('<a href="about.html#careers" style="color:var(--color-olive);font-weight:600;">Volunteer for outreach →</a>');
-    if (chose && chose.support)   links.push('<a href="donate.html#give" style="color:var(--color-gold);font-weight:600;">Support the ministry →</a>');
-    var extra = links.length ? '<div style="margin-top:1rem;text-align:left;font-size:.88rem;line-height:2;">' + links.join('<br>') + '</div>' : '';
-    document.getElementById('success-text').innerHTML = 'We got your request and the team is taking a look. Once approved we\'ll email you to arrange delivery.' + extra;
+    document.getElementById('success-text').innerHTML =
+      'We got your request and the team is taking a look. Once approved we\'ll email you to arrange delivery.';
     el.classList.add('active');
+
+    // ── Interest-based next steps ──────────────────────────────────
+    var nextSteps = document.createElement('div');
+    nextSteps.style.cssText = 'margin-top:1.25rem;display:flex;flex-direction:column;gap:0.75rem;';
+
+    // 1. Prayer community → Telegram group
+    if (chose && chose.prayer) {
+      var prayerBox = document.createElement('div');
+      prayerBox.style.cssText = 'background:var(--color-olive-soft);border:1px solid rgba(44,74,62,0.2);border-radius:var(--radius-sm);padding:1rem;';
+      prayerBox.innerHTML =
+        '<p style="font-family:var(--font-sans);font-size:0.82rem;font-weight:700;color:var(--color-olive);margin:0 0 0.4rem;">🙏 Join the prayer community</p>' +
+        '<p style="font-family:var(--font-sans);font-size:0.78rem;color:var(--color-text-secondary);margin:0 0 0.6rem;line-height:1.5;">Our Telegram group is where the community gathers for daily prayer, discussion, and fellowship.</p>' +
+        '<a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="display:inline-block;padding:0.5rem 1rem;background:var(--color-olive);color:#fff;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.8rem;font-weight:700;text-decoration:none;">Join @seedtheword on Telegram →</a>';
+      nextSteps.appendChild(prayerBox);
+    }
+
+    // 2. Bible study → Telegram + community page + 20-day plan
+    if (chose && chose.study) {
+      var studyBox = document.createElement('div');
+      studyBox.style.cssText = 'background:var(--color-gold-soft);border:1px solid rgba(217,119,54,0.2);border-radius:var(--radius-sm);padding:1rem;';
+      studyBox.innerHTML =
+        '<p style="font-family:var(--font-sans);font-size:0.82rem;font-weight:700;color:var(--color-gold);margin:0 0 0.4rem;">📖 Get started with Bible study</p>' +
+        '<p style="font-family:var(--font-sans);font-size:0.78rem;color:var(--color-text-secondary);margin:0 0 0.6rem;line-height:1.5;">Start with our 20-day reading plan, then join our Saturday Bible Study on Twitch at 7 PM PT.</p>' +
+        '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;">' +
+          '<a href="start-here.html" style="padding:0.5rem 0.9rem;background:var(--color-gold);color:#fff;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.78rem;font-weight:700;text-decoration:none;">20-Day Plan →</a>' +
+          '<a href="community.html" style="padding:0.5rem 0.9rem;background:transparent;border:1.5px solid var(--color-gold);color:var(--color-gold);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.78rem;font-weight:700;text-decoration:none;">Community Page →</a>' +
+          '<a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="padding:0.5rem 0.9rem;background:transparent;border:1.5px solid var(--color-border);color:var(--color-text);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.78rem;font-weight:700;text-decoration:none;">Telegram Group →</a>' +
+        '</div>';
+      nextSteps.appendChild(studyBox);
+    }
+
+    // 3. Volunteer → modal: now or later
+    if (chose && chose.volunteer) {
+      var volBox = document.createElement('div');
+      volBox.style.cssText = 'background:var(--color-bg-elevated);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:1rem;';
+      volBox.innerHTML =
+        '<p style="font-family:var(--font-sans);font-size:0.82rem;font-weight:700;color:var(--color-text);margin:0 0 0.4rem;">🌱 Volunteer for outreach</p>' +
+        '<p style="font-family:var(--font-sans);font-size:0.78rem;color:var(--color-text-secondary);margin:0 0 0.6rem;line-height:1.5;">Would you like to reach out about volunteering now or would you prefer we send a reminder?</p>' +
+        '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;">' +
+          '<a id="vol-now-btn" href="about.html#contact?subject=Volunteer" style="padding:0.5rem 1rem;background:var(--color-olive);color:#fff;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.8rem;font-weight:700;text-decoration:none;">Connect now →</a>' +
+          '<button onclick="document.getElementById(\'vol-later-msg\').style.display=\'block\';this.style.display=\'none\';" style="padding:0.5rem 1rem;background:transparent;border:1.5px solid var(--color-border);color:var(--color-text-muted);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.8rem;font-weight:600;cursor:pointer;">Remind me later</button>' +
+        '</div>' +
+        '<p id="vol-later-msg" style="display:none;margin:0.5rem 0 0;font-family:var(--font-sans);font-size:0.75rem;color:var(--color-olive);">✅ We\'ll include volunteer info in your follow-up email.</p>';
+      nextSteps.appendChild(volBox);
+    }
+
+    // 4. Support → modal: now or later
+    if (chose && chose.support) {
+      var supBox = document.createElement('div');
+      supBox.style.cssText = 'background:var(--color-bg-elevated);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:1rem;';
+      supBox.innerHTML =
+        '<p style="font-family:var(--font-sans);font-size:0.82rem;font-weight:700;color:var(--color-text);margin:0 0 0.4rem;">❤️ Support the ministry</p>' +
+        '<p style="font-family:var(--font-sans);font-size:0.78rem;color:var(--color-text-secondary);margin:0 0 0.6rem;line-height:1.5;">Help us keep giving Bibles for free. Would you like to give now or receive a reminder?</p>' +
+        '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;">' +
+          '<a href="donate.html#give" style="padding:0.5rem 1rem;background:var(--color-gold);color:#fff;border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.8rem;font-weight:700;text-decoration:none;">Give now →</a>' +
+          '<button onclick="document.getElementById(\'sup-later-msg\').style.display=\'block\';this.style.display=\'none\';" style="padding:0.5rem 1rem;background:transparent;border:1.5px solid var(--color-border);color:var(--color-text-muted);border-radius:var(--radius-sm);font-family:var(--font-sans);font-size:0.8rem;font-weight:600;cursor:pointer;">Remind me later</button>' +
+        '</div>' +
+        '<p id="sup-later-msg" style="display:none;margin:0.5rem 0 0;font-family:var(--font-sans);font-size:0.75rem;color:var(--color-gold);">✅ We\'ll include giving info in your follow-up email.</p>';
+      nextSteps.appendChild(supBox);
+    }
+
+    if (nextSteps.children.length) {
+      el.appendChild(nextSteps);
+    }
   }
 
   function showSuccess(icon, title, text) {

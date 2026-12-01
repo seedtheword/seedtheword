@@ -10582,6 +10582,98 @@ function handleBibleRequest_(payload, _route) {
     console.log('handleBibleRequest_: SMS confirmation failed (non-fatal): ' + smsErr);
   }
 
+  // 10c. Interest-based follow-up emails — one per checked interest, non-fatal.
+  if (v.email && v.interests) {
+    var interestList = v.interests.split(',').map(function(s){ return s.trim(); });
+    var siteUrl = SITE_URL || 'https://seedtheword.org/';
+
+    // Prayer community → Telegram invite
+    if (interestList.indexOf('prayer') !== -1) {
+      try {
+        MailApp.sendEmail({
+          to: v.email, name: 'Seed the Word Ministry', replyTo: TEAM_INBOX,
+          subject: '🙏 Join our prayer community on Telegram',
+          htmlBody: emailShell({
+            headerTitle: 'Join us in prayer',
+            headerSubtitle: '🙏',
+            bodyHtml: '<p>Hi ' + escapeHtml(v.name) + ',</p>' +
+              '<p>You mentioned you\'d love to be part of our prayer community — here\'s how to join right now.</p>' +
+              '<p style="text-align:center;margin:1.5rem 0;"><a href="https://t.me/seedtheword" style="display:inline-block;padding:12px 24px;background:#2C4A3E;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;">Join @seedtheword on Telegram →</a></p>' +
+              '<p>Our Telegram group is where the community gathers for daily prayer, Bible reading, and fellowship. Once you\'re in, you can post prayer requests, respond to others, and join our Monday through Friday reading.</p>' +
+              '<p>Sincerely,<br>The Seed the Word team</p>',
+            footerHtml: '<p>— Seed the Word Ministry · <a href="' + siteUrl + 'community.html">seedtheword.org/community</a></p>'
+          }),
+          body: 'Hi ' + v.name + ', join our prayer community on Telegram: https://t.me/seedtheword — The Seed the Word team'
+        });
+      } catch (e) { console.log('handleBibleRequest_: prayer interest email failed: ' + e); }
+    }
+
+    // Bible study → 20-day plan + Saturday Study
+    if (interestList.indexOf('study') !== -1) {
+      try {
+        MailApp.sendEmail({
+          to: v.email, name: 'Seed the Word Ministry', replyTo: TEAM_INBOX,
+          subject: '📖 Get started with Bible study — your next steps',
+          htmlBody: emailShell({
+            headerTitle: 'Start reading with us',
+            headerSubtitle: '📖',
+            bodyHtml: '<p>Hi ' + escapeHtml(v.name) + ',</p>' +
+              '<p>You mentioned you\'re interested in Bible study — here are the best ways to get started with us.</p>' +
+              '<p><strong>1. Start with our 20-Day Reading Plan</strong><br>Four themes: who Jesus is, trusting God, what salvation means, and the Christian walk — one passage a day, Monday through Friday.<br><a href="' + siteUrl + 'start-here.html">Begin the 20-Day Plan →</a></p>' +
+              '<p><strong>2. Join Saturday Bible Study</strong><br>Every Saturday 7–10 PM PT on Twitch. We study any passage using five lenses (historical, linguistic, interpretive, personal, external).<br><a href="https://twitch.tv/seedtheword">Watch on Twitch →</a></p>' +
+              '<p><strong>3. Walk the path</strong><br>After the 20-day plan, explore <a href="' + siteUrl + 'how-to-seed.html">How to Seed</a>, <a href="' + siteUrl + 'how-to-grow.html">How to Grow</a>, and <a href="' + siteUrl + 'how-to-harvest.html">How to Harvest</a> to understand the full evangelism journey.</p>' +
+              '<p><strong>4. Join the community</strong><br>Our <a href="' + siteUrl + 'community.html">community page</a> and <a href="https://t.me/seedtheword">Telegram group</a> follow the daily reading together.</p>' +
+              '<p>Sincerely,<br>The Seed the Word team</p>',
+            footerHtml: '<p>— Seed the Word Ministry · <a href="' + siteUrl + 'start-here.html">Start the 20-Day Plan</a></p>'
+          }),
+          body: 'Hi ' + v.name + ', start with our 20-day reading plan: ' + siteUrl + 'start-here.html — The Seed the Word team'
+        });
+      } catch (e) { console.log('handleBibleRequest_: study interest email failed: ' + e); }
+    }
+
+    // Volunteer → about.html#contact prefilled with Volunteer
+    if (interestList.indexOf('volunteer') !== -1) {
+      try {
+        MailApp.sendEmail({
+          to: v.email, name: 'Seed the Word Ministry', replyTo: TEAM_INBOX,
+          subject: '🌱 Volunteer with Seed the Word — here\'s how',
+          htmlBody: emailShell({
+            headerTitle: 'Ready to volunteer?',
+            headerSubtitle: '🌱',
+            bodyHtml: '<p>Hi ' + escapeHtml(v.name) + ',</p>' +
+              '<p>You mentioned you\'d like to volunteer for outreach — we\'d love to have you. When you\'re ready, fill out the contact form below and select <strong>Volunteer</strong> as the subject. We\'ll connect you with the right person on the team.</p>' +
+              '<p style="text-align:center;margin:1.5rem 0;"><a href="' + siteUrl + 'about.html#contact?subject=Volunteer&name=' + encodeURIComponent(v.name) + '&email=' + encodeURIComponent(v.email) + '" style="display:inline-block;padding:12px 24px;background:#2C4A3E;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;">Fill out the volunteer form →</a></p>' +
+              '<p>Outreach happens wherever there are people — parks, campuses, cookouts, bus stops. All roles are unpaid ministry service. No minimum commitment required — just show up when you can.</p>' +
+              '<p>Sincerely,<br>The Seed the Word team</p>',
+            footerHtml: '<p>— Seed the Word Ministry · <a href="' + siteUrl + 'how-to-seed.html">How to Seed</a></p>'
+          }),
+          body: 'Hi ' + v.name + ', we\'d love to have you volunteer. Fill out the form at: ' + siteUrl + 'about.html#contact — The Seed the Word team'
+        });
+      } catch (e) { console.log('handleBibleRequest_: volunteer interest email failed: ' + e); }
+    }
+
+    // Support → donate page
+    if (interestList.indexOf('support') !== -1) {
+      try {
+        MailApp.sendEmail({
+          to: v.email, name: 'Seed the Word Ministry', replyTo: TEAM_INBOX,
+          subject: '❤️ Ways to support Seed the Word Ministry',
+          htmlBody: emailShell({
+            headerTitle: 'Thank you for wanting to give',
+            headerSubtitle: '❤️',
+            bodyHtml: '<p>Hi ' + escapeHtml(v.name) + ',</p>' +
+              '<p>You mentioned you\'d like to support the ministry financially — this means everything. Every dollar we receive goes directly toward giving Bibles for free.</p>' +
+              '<p style="text-align:center;margin:1.5rem 0;"><a href="' + siteUrl + 'donate.html#give" style="display:inline-block;padding:12px 24px;background:#D97736;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;">Give to the ministry →</a></p>' +
+              '<p>We\'re a Washington State registered nonprofit (UBI 606 261 509). Your generosity keeps Bibles free and outreach happening across Washington State and beyond.</p>' +
+              '<p>Sincerely,<br>The Seed the Word team</p>',
+            footerHtml: '<p>— Seed the Word Ministry · <a href="' + siteUrl + 'donate.html">seedtheword.org/donate</a></p>'
+          }),
+          body: 'Hi ' + v.name + ', thank you for wanting to support the ministry. Give here: ' + siteUrl + 'donate.html#give — The Seed the Word team'
+        });
+      } catch (e) { console.log('handleBibleRequest_: support interest email failed: ' + e); }
+    }
+  }
+
   return jsonResponse({
     ok: true,
     submissionId: submissionId,

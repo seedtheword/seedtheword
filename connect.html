@@ -517,7 +517,6 @@
         <input type="hidden" name="kind" value="prayer">
         <div class="field" id="prayer-name-field"><label>Your name <small>(optional)</small></label><input type="text" name="name" id="prayer-name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
         <div class="field" id="prayer-email-field"><label>Email <small>(optional — so we can follow up)</small></label><input type="email" name="email" id="prayer-email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
-        <div class="field"><label>Phone <small>(optional)</small></label><input type="tel" name="phone" placeholder="(253) 555-1234" autocomplete="tel" maxlength="50"></div>
         <div class="field"><label>Your prayer request *</label><textarea name="body" id="prayer-body" placeholder="What can we pray for? Share as much or as little as you'd like." required minlength="10" maxlength="2000" rows="4"></textarea></div>
         <label class="anon-toggle"><input type="checkbox" name="anonymous" id="prayer-anon" onchange="handleAnon('prayer',this.checked)"> Keep me anonymous</label>
         <label class="share-row"><input type="checkbox" name="share_public"><span>Share on our community prayer wall so others can pray with you. We'll post it anonymously unless you tell us otherwise.</span></label>
@@ -525,9 +524,16 @@
           <legend>How should we follow up?</legend>
           <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
           <label><input type="radio" name="notify_pref" value="sms"> Text message <small style="color:var(--color-text-muted);font-weight:400;">(US numbers only)</small></label>
-          <label style="align-items:flex-start;"><input type="radio" name="notify_pref" value="telegram" style="margin-top:0.2rem;"> <span>Telegram — <a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;">join our group</a><br><small style="color:var(--color-text-muted);font-weight:400;line-height:1.4;">We can't DM you, but you can message us there directly after joining.</small></span></label>
           <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
-          <div class="carrier-wrap"><div class="field" style="margin-top:0.5rem;"><label>US phone carrier <small>(required for text message)</small></label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other US carrier</option></select></div></div>
+          <div class="carrier-wrap">
+            <div class="field" style="margin-top:0.5rem;"><label>US phone carrier <small>(required for text message)</small></label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other US carrier</option></select></div>
+            <div class="field" style="margin-top:0.4rem;"><label>Phone number <small>(for text message)</small></label><input type="tel" name="phone" placeholder="(253) 555-1234" autocomplete="tel" maxlength="50"></div>
+          </div>
+          <!-- Telegram suggestion — not a follow-up option, just a way to connect -->
+          <div style="margin-top:0.75rem;padding:0.75rem;background:var(--color-gold-soft);border:1px solid rgba(217,119,54,0.25);border-radius:var(--radius-sm);display:flex;align-items:center;gap:0.6rem;">
+            <span style="font-size:1.1rem;flex-shrink:0;">✈️</span>
+            <span style="font-family:var(--font-sans);font-size:0.78rem;color:var(--color-text-secondary);line-height:1.5;">Want community support? <a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-gold);font-weight:700;">Join our Telegram group</a> — post prayer requests and others will pray with you directly.</span>
+          </div>
         </fieldset>
         <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-status" id="status-prayer"></div>
@@ -640,9 +646,15 @@
           <legend>How should we follow up?</legend>
           <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
           <label><input type="radio" name="notify_pref" value="sms"> Text message <small style="color:var(--color-text-muted);font-weight:400;">(US numbers only)</small></label>
-          <label style="align-items:flex-start;"><input type="radio" name="notify_pref" value="telegram" style="margin-top:0.2rem;"> <span>Telegram — <a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-olive);font-weight:600;">join our group</a><br><small style="color:var(--color-text-muted);font-weight:400;line-height:1.4;">We can't DM you, but you can message us there directly after joining.</small></span></label>
           <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
-          <div class="carrier-wrap"><div class="field" style="margin-top:0.5rem;"><label>US phone carrier <small>(required for text message)</small></label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other US carrier</option></select></div></div>
+          <div class="carrier-wrap">
+            <div class="field" style="margin-top:0.5rem;"><label>US phone carrier <small>(required for text message)</small></label><select name="carrier"><option value="">Select...</option><option value="tmobile">T-Mobile</option><option value="att">AT&T</option><option value="verizon">Verizon</option><option value="sprint">Sprint</option><option value="metro">Metro</option><option value="boost">Boost</option><option value="cricket">Cricket</option><option value="mint">Mint</option><option value="visible">Visible</option><option value="fi">Google Fi</option><option value="other">Other US carrier</option></select></div>
+            <div class="field" style="margin-top:0.4rem;"><label>Phone number <small>(for text message)</small></label><input type="tel" name="phone" placeholder="(253) 555-1234" autocomplete="tel" maxlength="50"></div>
+          </div>
+          <div style="margin-top:0.75rem;padding:0.75rem;background:var(--color-gold-soft);border:1px solid rgba(217,119,54,0.25);border-radius:var(--radius-sm);display:flex;align-items:center;gap:0.6rem;">
+            <span style="font-size:1.1rem;flex-shrink:0;">✈️</span>
+            <span style="font-family:var(--font-sans);font-size:0.78rem;color:var(--color-text-secondary);line-height:1.5;">Want to share with the community? <a href="https://t.me/seedtheword" target="_blank" rel="noopener" style="color:var(--color-gold);font-weight:700;">Join our Telegram group</a> — celebrate together in real time.</span>
+          </div>
         </fieldset>
         <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-status" id="status-thanks"></div>
@@ -922,7 +934,7 @@
     if (h === 'thanks')  { window.toggleCard('thanks'); }
   })();
 
-  // ── Carrier show/hide ──
+  // ── Carrier + phone show/hide when SMS selected ──
   document.querySelectorAll('input[name="notify_pref"]').forEach(function(r) {
     r.addEventListener('change', function() {
       var wrap = this.closest('fieldset') && this.closest('fieldset').querySelector('.carrier-wrap');

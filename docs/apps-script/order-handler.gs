@@ -9811,6 +9811,69 @@ function handlePrayerIntake_(payload, _route) {
     }
   } catch (err) { console.log('prayer-intake team notify failed (non-fatal): ' + err); }
 
+  // 10d. Full admin email with the actual request content (non-fatal).
+  // This gives admins a proper email preview with the request text, not just
+  // a "new activity" nudge that shows nothing.
+  try {
+    var kindEmoji = v.kind === 'thanksgiving' ? '🎉' : '🙏';
+    var kindLabel2 = v.kind === 'thanksgiving' ? 'Thanksgiving' : 'Prayer Request';
+    var submitterLabel = v.anonymous ? 'Anonymous' : (v.name || 'Unknown');
+    var adminEmailHtml = emailShell({
+      headerTitle: 'New ' + kindLabel2,
+      headerSubtitle: kindEmoji + ' from ' + submitterLabel,
+      bodyHtml:
+        '<p>A new ' + kindLabel2.toLowerCase() + ' just came in from the Connect page.</p>' +
+        '<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-size:14px;margin-bottom:1rem;">' +
+          '<tr><td><strong>From</strong></td><td>' + escapeHtml(submitterLabel) + '</td></tr>' +
+          (v.email && !v.anonymous ? '<tr><td><strong>Email</strong></td><td>' + escapeHtml(v.email) + '</td></tr>' : '') +
+          (v.phone && !v.anonymous ? '<tr><td><strong>Phone</strong></td><td>' + escapeHtml(v.phone) + '</td></tr>' : '') +
+          '<tr><td><strong>Follow-up pref</strong></td><td>' + escapeHtml(v.notifyPref || 'email') + '</td></tr>' +
+          '<tr><td><strong>Telegram sent</strong></td><td>' + (sendResult && sendResult.ok ? '✅ Yes' : '❌ No') + '</td></tr>' +
+        '</table>' +
+        '<p><strong>Message:</strong></p>' +
+        '<blockquote style="margin:0.5rem 1rem;padding:0.75rem 1rem;border-left:4px solid #2C4A3E;background:#f7f3ec;font-style:italic;line-height:1.6;">' +
+          escapeHtml(v.body).replace(/\n/g, '<br>') +
+        '</blockquote>' +
+        '<p style="margin-top:1.25rem;">Open the <strong>Team Portal → Activity</strong> tab to review and respond.</p>',
+      footerHtml: '<p>— The Seed the Word team</p>'
+    });
+    emailAllAdmins_(kindEmoji + ' New ' + kindLabel2 + ' from ' + submitterLabel, adminEmailHtml,
+      kindLabel2 + ' from ' + submitterLabel + ': ' + v.body.slice(0, 160) + (v.body.length > 160 ? '…' : ''));
+  } catch (err) { console.log('prayer-intake admin email failed (non-fatal): ' + err); }
+
+  // 10e. Submitter confirmation email — sent when email provided and not anonymous
+  // (or anonymous but email given for follow-up). Non-fatal.
+  try {
+    if (v.email) {
+      var confirmSubject = v.kind === 'thanksgiving'
+        ? 'Your thanksgiving was received 🎉'
+        : 'We received your prayer request 🙏';
+      var confirmBody = v.kind === 'thanksgiving'
+        ? '<p>Hi ' + escapeHtml(v.anonymous ? 'friend' : (v.name || 'friend')) + ',</p>' +
+          '<p>Thank you for sharing what God has done — we celebrate with you! Our team has received your message.</p>' +
+          '<p>If you shared it on the community page, others will be able to celebrate alongside you.</p>'
+        : '<p>Hi ' + escapeHtml(v.anonymous ? 'friend' : (v.name || 'friend')) + ',</p>' +
+          '<p>We received your prayer request. Our team is praying for you.</p>' +
+          '<p>You\'re not alone in this — our community lifts each other up daily. If you\'d like others to pray with you, you can join us on <a href="https://t.me/seedtheword">Telegram</a> or visit the <a href="' + (SITE_URL || 'https://seedtheword.org/') + 'community.html">community page</a>.</p>';
+      MailApp.sendEmail({
+        to: v.email,
+        subject: confirmSubject,
+        htmlBody: emailShell({
+          headerTitle: v.kind === 'thanksgiving' ? 'Celebrating with you' : 'We\'re praying for you',
+          headerSubtitle: v.kind === 'thanksgiving' ? '🎉' : '🙏',
+          bodyHtml: confirmBody + '<p>Sincerely,<br>The Seed the Word team</p>',
+          footerHtml: '<p>— Seed the Word Ministry · <a href="' + (SITE_URL || 'https://seedtheword.org/') + 'connect.html">Connect with us</a></p>'
+        }),
+        body: v.kind === 'thanksgiving'
+          ? 'Thank you for sharing what God has done! Our team has received your message. — The Seed the Word team'
+          : 'We received your prayer request. Our team is praying for you. — The Seed the Word team',
+        name: 'Seed the Word Ministry',
+        replyTo: TEAM_INBOX,
+        noReply: true
+      });
+    }
+  } catch (err) { console.log('prayer-intake submitter confirmation failed (non-fatal): ' + err); }
+
   // 11. Response.
   return jsonResponse({
     ok: true,

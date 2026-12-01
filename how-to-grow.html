@@ -96,6 +96,55 @@
       .page-hero { padding: 3.5rem 1.25rem 3rem; }
       .page-cta  { padding: 2.5rem 1.5rem; }
     }
+
+    /* ═══════════════════════════════════════════
+       LENS ILLUSTRATIONS — animated CSS/SVG art
+    ═══════════════════════════════════════════ */
+    .lens-art {
+      display: flex; align-items: center; justify-content: center;
+      height: 72px; margin-bottom: 0.75rem;
+    }
+    /* Historical: scroll unrolling */
+    @keyframes scroll-unroll { from { transform: scaleX(0.4); opacity:0.4; } to { transform: scaleX(1); opacity:1; } }
+    @keyframes dot-march { 0%,100%{opacity:.3;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
+    .lens-art--historical .scroll-body { animation: scroll-unroll 1.1s cubic-bezier(.25,.46,.45,.94) both; transform-origin: left center; }
+    .lens-art--historical .tl-dot:nth-child(1){animation:dot-march 1.5s 0s infinite}
+    .lens-art--historical .tl-dot:nth-child(2){animation:dot-march 1.5s .3s infinite}
+    .lens-art--historical .tl-dot:nth-child(3){animation:dot-march 1.5s .6s infinite}
+    /* Linguistic: letter cycling */
+    @keyframes letter-out { 0%,30%{opacity:1;transform:translateY(0)} 45%,100%{opacity:0;transform:translateY(-8px)} }
+    @keyframes letter-in  { 0%,30%{opacity:0;transform:translateY(8px)} 45%,70%{opacity:1;transform:translateY(0)} 85%,100%{opacity:0;transform:translateY(-8px)} }
+    @keyframes arr-pulse  { 0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)} }
+    .lens-art--linguistic .letter-orig { animation: letter-out 2.4s ease-in-out infinite; }
+    .lens-art--linguistic .letter-trans { animation: letter-in 2.4s ease-in-out infinite; }
+    .lens-art--linguistic .arrow { animation: arr-pulse 1.2s ease-in-out infinite; }
+    /* Interpretive: bubble pop + thinking dots */
+    @keyframes bubble-pop { from{transform:scale(.85);opacity:.6} 60%{transform:scale(1.05)} to{transform:scale(1);opacity:1} }
+    @keyframes dot-think  { 0%,100%{opacity:.3} 33%{opacity:1} }
+    .lens-art--interpretive .bubble { animation: bubble-pop 0.9s cubic-bezier(.34,1.56,.64,1) both; transform-origin: 50% 100%; }
+    .lens-art--interpretive .think-1{animation:dot-think 1.5s 0s infinite}
+    .lens-art--interpretive .think-2{animation:dot-think 1.5s .3s infinite}
+    .lens-art--interpretive .think-3{animation:dot-think 1.5s .6s infinite}
+    /* Personal: heartbeat + pulse line */
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 14%{transform:scale(1.18)} 28%{transform:scale(1)} 42%{transform:scale(1.12)} 56%{transform:scale(1)} }
+    @keyframes pulse-line { from{stroke-dashoffset:100} to{stroke-dashoffset:0} }
+    .lens-art--personal .heart { animation: heartbeat 1.8s ease-in-out infinite; transform-origin: center; }
+    .lens-art--personal .pulse { stroke-dasharray:100; animation: pulse-line 1.8s ease-in-out infinite; }
+    /* External: nodes appearing + lines drawing */
+    @keyframes node-appear { from{opacity:0;transform:scale(0)} to{opacity:1;transform:scale(1)} }
+    @keyframes line-draw   { from{stroke-dashoffset:60} to{stroke-dashoffset:0} }
+    .lens-art--external .node-1{animation:node-appear .4s .0s both}
+    .lens-art--external .node-2{animation:node-appear .4s .3s both}
+    .lens-art--external .node-3{animation:node-appear .4s .6s both}
+    .lens-art--external .node-4{animation:node-appear .4s .9s both}
+    .lens-art--external .conn{stroke-dasharray:60}
+    .lens-art--external .conn-1{animation:line-draw .5s .4s both}
+    .lens-art--external .conn-2{animation:line-draw .5s .6s both}
+    .lens-art--external .conn-3{animation:line-draw .5s .8s both}
+    .lens-art--external .conn-4{animation:line-draw .5s 1.0s both}
+    @media (prefers-reduced-motion: reduce) {
+      .lens-art * { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -178,54 +227,136 @@
 
     <article class="fc-card" data-title="Lens 1 — Historical">
       <div class="fc-face fc-face--front">
+        <div class="lens-art lens-art--historical" aria-hidden="true">
+          <svg width="140" height="60" viewBox="0 0 140 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Scroll -->
+            <rect class="scroll-body" x="10" y="15" width="120" height="30" rx="4" fill="var(--color-gold-soft)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <ellipse cx="10" cy="30" rx="6" ry="15" fill="var(--color-bg-elevated)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <ellipse cx="130" cy="30" rx="6" ry="15" fill="var(--color-bg-elevated)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <!-- Timeline line -->
+            <line x1="25" y1="30" x2="115" y2="30" stroke="var(--color-olive)" stroke-width="1.5"/>
+            <!-- Dots on timeline -->
+            <circle class="tl-dot" cx="45" cy="30" r="4" fill="var(--color-olive)"/>
+            <circle class="tl-dot" cx="70" cy="30" r="4" fill="var(--color-gold)"/>
+            <circle class="tl-dot" cx="95" cy="30" r="4" fill="var(--color-olive)"/>
+            <!-- Year labels -->
+            <text x="45" y="23" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--color-text-muted)">BC</text>
+            <text x="70" y="23" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--color-gold)">AD</text>
+            <text x="95" y="23" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--color-text-muted)">NOW</text>
+          </svg>
+        </div>
         <p class="fc-kicker">Lens 1 of 5</p>
         <h2 class="fc-front-title">Historical</h2>
         <p class="fc-front-sub">What question does this lens ask? Tap to check.</p>
       </div>
       <div class="fc-face fc-face--back">
         <p class="fc-back-title">Historical</p>
-        <div class="fc-back-body"><p>What was happening when this was written?</p></div>
+        <div class="fc-back-body"><p>What was happening when this was written?</p><p>Knowing the culture, the audience, the political climate, and the author's situation unlocks layers that a surface read misses entirely.</p></div>
       </div>
     </article>
 
     <article class="fc-card" data-title="Lens 2 — Linguistic">
       <div class="fc-face fc-face--front">
+        <div class="lens-art lens-art--linguistic" aria-hidden="true">
+          <svg width="140" height="60" viewBox="0 0 140 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left: Greek/Hebrew character cycling -->
+            <rect x="8" y="10" width="44" height="40" rx="6" fill="var(--color-olive-soft)" stroke="var(--color-olive)" stroke-width="1.5"/>
+            <text class="letter-orig" x="30" y="37" text-anchor="middle" font-family="serif" font-size="22" fill="var(--color-olive)" font-weight="600">λ</text>
+            <text class="letter-trans" x="30" y="37" text-anchor="middle" font-family="serif" font-size="22" fill="var(--color-gold)" font-weight="600">ל</text>
+            <!-- Arrow -->
+            <g class="arrow">
+              <line x1="58" y1="30" x2="82" y2="30" stroke="var(--color-text-muted)" stroke-width="1.5"/>
+              <polyline points="78,25 84,30 78,35" fill="none" stroke="var(--color-text-muted)" stroke-width="1.5"/>
+            </g>
+            <!-- Right: English meaning -->
+            <rect x="88" y="10" width="44" height="40" rx="6" fill="var(--color-gold-soft)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <text x="110" y="28" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--color-gold)" font-weight="600">LOGOS</text>
+            <text x="110" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" fill="var(--color-text-muted)">WORD</text>
+          </svg>
+        </div>
         <p class="fc-kicker">Lens 2 of 5</p>
         <h2 class="fc-front-title">Linguistic</h2>
         <p class="fc-front-sub">Tap to check</p>
       </div>
       <div class="fc-face fc-face--back">
         <p class="fc-back-title">Linguistic</p>
-        <div class="fc-back-body"><p>What do the original Greek / Hebrew words mean?</p></div>
+        <div class="fc-back-body"><p>What do the original Greek / Hebrew words mean?</p><p>English translations make choices. The original word often carries a richer, more specific meaning — like <em>agape</em> vs <em>philia</em> both translating as "love."</p></div>
       </div>
     </article>
 
     <article class="fc-card" data-title="Lens 3 — Interpretive">
       <div class="fc-face fc-face--front">
+        <div class="lens-art lens-art--interpretive" aria-hidden="true">
+          <svg width="140" height="68" viewBox="0 0 140 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Person silhouette (author) -->
+            <circle cx="30" cy="22" r="10" fill="var(--color-olive-soft)" stroke="var(--color-olive)" stroke-width="1.5"/>
+            <path d="M15 48 Q15 36 30 36 Q45 36 45 48" fill="var(--color-olive-soft)" stroke="var(--color-olive)" stroke-width="1.5"/>
+            <!-- Speech bubble -->
+            <g class="bubble">
+              <rect x="52" y="8" width="78" height="40" rx="10" fill="var(--color-gold-soft)" stroke="var(--color-gold)" stroke-width="1.5"/>
+              <polygon points="62,48 55,58 72,48" fill="var(--color-gold-soft)" stroke="var(--color-gold)" stroke-width="1.5"/>
+              <!-- Thinking dots inside bubble -->
+              <circle class="think-1" cx="78" cy="28" r="4" fill="var(--color-gold)"/>
+              <circle class="think-2" cx="91" cy="28" r="4" fill="var(--color-gold)"/>
+              <circle class="think-3" cx="104" cy="28" r="4" fill="var(--color-gold)"/>
+            </g>
+            <!-- Label -->
+            <text x="91" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="var(--color-text-muted)">INTENT</text>
+          </svg>
+        </div>
         <p class="fc-kicker">Lens 3 of 5</p>
         <h2 class="fc-front-title">Interpretive</h2>
         <p class="fc-front-sub">Tap to check</p>
       </div>
       <div class="fc-face fc-face--back">
         <p class="fc-back-title">Interpretive</p>
-        <div class="fc-back-body"><p>What is the author's intent?</p></div>
+        <div class="fc-back-body"><p>What is the author's intent?</p><p>What was the writer trying to communicate to their original audience? This keeps us from reading our modern assumptions into an ancient text.</p></div>
       </div>
     </article>
 
     <article class="fc-card" data-title="Lens 4 — Personal">
       <div class="fc-face fc-face--front">
+        <div class="lens-art lens-art--personal" aria-hidden="true">
+          <svg width="140" height="60" viewBox="0 0 140 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Heart -->
+            <path class="heart" d="M70 48 C70 48 38 32 38 18 C38 10 44 6 52 8 C58 10 64 14 70 20 C76 14 82 10 88 8 C96 6 102 10 102 18 C102 32 70 48 70 48Z" fill="var(--color-gold-soft)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <!-- Pulse line across bottom -->
+            <polyline class="pulse" points="10,52 30,52 36,42 42,58 50,36 56,52 70,52 80,52 86,44 92,56 100,52 130,52" fill="none" stroke="var(--color-olive)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <p class="fc-kicker">Lens 4 of 5</p>
         <h2 class="fc-front-title">Personal</h2>
         <p class="fc-front-sub">Tap to check</p>
       </div>
       <div class="fc-face fc-face--back">
         <p class="fc-back-title">Personal</p>
-        <div class="fc-back-body"><p>What is God saying to me today?</p></div>
+        <div class="fc-back-body"><p>What is God saying to <em>me</em> today?</p><p>After understanding the text in its context, we ask how it speaks to our specific life, season, and situation right now.</p></div>
       </div>
     </article>
 
     <article class="fc-card" data-title="Lens 5 — External">
       <div class="fc-face fc-face--front">
+        <div class="lens-art lens-art--external" aria-hidden="true">
+          <svg width="140" height="60" viewBox="0 0 140 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Connection lines first (behind nodes) -->
+            <line class="conn conn-1" x1="70" y1="30" x2="30" y2="12" stroke="var(--color-olive)" stroke-width="1.2"/>
+            <line class="conn conn-2" x1="70" y1="30" x2="110" y2="12" stroke="var(--color-olive)" stroke-width="1.2"/>
+            <line class="conn conn-3" x1="70" y1="30" x2="25" y2="50" stroke="var(--color-gold)" stroke-width="1.2"/>
+            <line class="conn conn-4" x1="70" y1="30" x2="115" y2="50" stroke="var(--color-gold)" stroke-width="1.2"/>
+            <!-- Center node (this passage) -->
+            <circle class="node node-1" cx="70" cy="30" r="10" fill="var(--color-olive)" />
+            <text x="70" y="34" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#fff" font-weight="700">THIS</text>
+            <!-- Outer nodes (other scriptures) -->
+            <circle class="node node-2" cx="30" cy="12" r="8" fill="var(--color-gold-soft)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <text x="30" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" fill="var(--color-gold)">OT</text>
+            <circle class="node node-3" cx="110" cy="12" r="8" fill="var(--color-gold-soft)" stroke="var(--color-gold)" stroke-width="1.5"/>
+            <text x="110" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" fill="var(--color-gold)">NT</text>
+            <circle class="node node-4" cx="25" cy="50" r="7" fill="var(--color-olive-soft)" stroke="var(--color-olive)" stroke-width="1.2"/>
+            <text x="25" y="53" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="5.5" fill="var(--color-olive)">PS</text>
+            <circle class="node node-4" cx="115" cy="50" r="7" fill="var(--color-olive-soft)" stroke="var(--color-olive)" stroke-width="1.2"/>
+            <text x="115" y="53" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="5.5" fill="var(--color-olive)">PR</text>
+          </svg>
+        </div>
         <p class="fc-kicker">Lens 5 of 5</p>
         <h2 class="fc-front-title">External</h2>
         <p class="fc-front-sub">Tap to check</p>
@@ -234,6 +365,7 @@
         <p class="fc-back-title">External</p>
         <div class="fc-back-body">
           <p>How does this connect to the rest of Scripture?</p>
+          <p>The Bible is one story. Finding how a passage echoes earlier promises and points forward to their fulfillment reveals the depth of God's design.</p>
           <a class="fc-card-btn" href="https://twitch.tv/seedtheword" target="_blank" rel="noopener">Watch Study Saturday →</a>
         </div>
       </div>

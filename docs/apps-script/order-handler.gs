@@ -8892,7 +8892,7 @@ function validatePrayerIntake_(p, cfg) {
   if (p.kind !== 'prayer' && p.kind !== 'thanksgiving') {
     return { ok: false, reason: 'bad-kind' };
   }
-  var anon  = p.anonymous === true;
+  var anon  = p.anonymous === true || p.anonymous === 'on' || p.anonymous === 'true';
   var name  = String(p.name || '').trim();
   var email = String(p.email || '').trim();
   var phone = String(p.phone || '').trim();

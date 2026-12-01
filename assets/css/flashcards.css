@@ -93,10 +93,10 @@
   position: relative;
   perspective: 1400px;
   perspective-origin: 50% 40%;
-  min-height: 320px;
+  min-height: 360px;
   display: flex; align-items: flex-start; justify-content: center;
   touch-action: pan-y;
-  padding-bottom: 2rem; /* room for ghost cards */
+  padding-bottom: 1.75rem; /* room for ghost cards */
 }
 
 /* ── Deck stack: ghost cards peek behind the active one ── */
@@ -166,13 +166,15 @@
 .fc-face {
   position: absolute; inset: 0;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 2rem 1.75rem;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 1.5rem 1.25rem;
   border-radius: var(--fc-radius);
   border: 1px solid var(--fc-glass-border);
   box-shadow: var(--fc-shadow);
   background: var(--fc-glass-strong);
-  overflow: visible;
+  /* Scroll when back face content overflows on small screens */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 /* Sheen overlay on front face */
 .fc-face--front::after {
@@ -382,7 +384,7 @@
   .fc-overview { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
 }
 /* Make the stage take at least the card height so it doesn't collapse */
-.fc-stage { min-height: 320px; }
+.fc-stage { min-height: 360px; }
 .fc-overview { display: none; }
 .fc-mini {
   padding: 0.55rem 0.95rem; border-radius: 12px; cursor: pointer; max-width: 180px;

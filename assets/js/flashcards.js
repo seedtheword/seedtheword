@@ -101,13 +101,23 @@
       ghost2.style.visibility = remaining >= 2 ? 'visible' : 'hidden';
     }
 
+    function updateStageHeight(card) {
+      // Measure after a rAF so the DOM has settled
+      requestAnimationFrame(function () {
+        // The card is absolute so we measure its scrollHeight via the face
+        var face = card.classList.contains('is-flipped')
+          ? card.querySelector('.fc-face--back')
+          : card.querySelector('.fc-face--front');
+        if (!face) return;
+        // Temporarily make face auto to measure true height
+        var natural = face.scrollHeight + 40; // 40px = ghost card bleed
+        if (natural > 100) stage.style.minHeight = natural + 'px';
+      });
+    }
+
     function showCard(card, animate) {
       card.style.display = '';
-      // Update stage height to match this card's natural height
-      requestAnimationFrame(function () {
-        var h = card.offsetHeight;
-        if (h > 10) stage.style.minHeight = h + 'px';
-      });
+      updateStageHeight(card);
       if (animate && !reduceMotion) {
         // Force reflow so animation restarts
         void card.offsetWidth;
@@ -195,16 +205,12 @@
       var flipped = card.classList.toggle('is-flipped');
       dots.children[order[pos]].classList.toggle('is-flipped', flipped);
       flipBtn.textContent = flipped ? 'Flip back' : 'Flip';
-      // Fire the burst animation on flip to back
       if (flipped && !reduceMotion) {
         card.classList.add('fc-card--flipping');
         setTimeout(function () { card.classList.remove('fc-card--flipping'); }, 550);
       }
-      // Resize stage after flip transition completes
-      setTimeout(function () {
-        var h = card.offsetHeight;
-        if (h > 10) stage.style.minHeight = h + 'px';
-      }, 680);
+      // Update stage height after flip transition (back face may be taller)
+      setTimeout(function () { updateStageHeight(card); }, 680);
     }
 
     // ── Mouse tilt via CSS custom props (never touches transform) ──

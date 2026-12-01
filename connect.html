@@ -515,11 +515,11 @@
     <div class="action-card__body" id="body-prayer" role="region">
       <form class="action-card__form" id="form-prayer" novalidate>
         <input type="hidden" name="kind" value="prayer">
-        <div class="field"><label>Your name <small>(optional)</small></label><input type="text" name="name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
-        <div class="field"><label>Email <small>(so we can follow up)</small></label><input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
+        <div class="field" id="prayer-name-field"><label>Your name <small>(optional)</small></label><input type="text" name="name" id="prayer-name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
+        <div class="field" id="prayer-email-field"><label>Email <small>(optional — so we can follow up)</small></label><input type="email" name="email" id="prayer-email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
         <div class="field"><label>Phone <small>(optional)</small></label><input type="tel" name="phone" placeholder="(253) 555-1234" autocomplete="tel" maxlength="50"></div>
         <div class="field"><label>Your prayer request *</label><textarea name="body" id="prayer-body" placeholder="What can we pray for? Share as much or as little as you'd like." required minlength="10" maxlength="2000" rows="4"></textarea></div>
-        <label class="anon-toggle"><input type="checkbox" name="anonymous"> Keep me anonymous</label>
+        <label class="anon-toggle"><input type="checkbox" name="anonymous" id="prayer-anon" onchange="handleAnon('prayer',this.checked)"> Keep me anonymous</label>
         <label class="share-row"><input type="checkbox" name="share_public"><span>Share on our community prayer wall so others can pray with you. We'll post it anonymously unless you tell us otherwise.</span></label>
         <fieldset class="notify-fieldset">
           <legend>How should we follow up?</legend>
@@ -631,10 +631,10 @@
     <div class="action-card__body" id="body-thanks" role="region">
       <form class="action-card__form" id="form-thanks" novalidate>
         <input type="hidden" name="kind" value="thanksgiving">
-        <div class="field"><label>Your name <small>(optional)</small></label><input type="text" name="name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
-        <div class="field"><label>Email <small>(optional)</small></label><input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
+        <div class="field" id="thanks-name-field"><label>Your name <small>(optional)</small></label><input type="text" name="name" id="thanks-name" placeholder="First name" autocomplete="given-name" maxlength="60"></div>
+        <div class="field" id="thanks-email-field"><label>Email <small>(optional — so we can follow up)</small></label><input type="email" name="email" id="thanks-email" placeholder="you@example.com" autocomplete="email" maxlength="200"></div>
         <div class="field"><label>What are you thankful for? *</label><textarea name="body" placeholder="Share what God has done — we celebrate with you!" required minlength="10" maxlength="2000" rows="4"></textarea></div>
-        <label class="anon-toggle"><input type="checkbox" name="anonymous"> Keep me anonymous</label>
+        <label class="anon-toggle"><input type="checkbox" name="anonymous" id="thanks-anon" onchange="handleAnon('thanks',this.checked)"> Keep me anonymous</label>
         <label class="share-row"><input type="checkbox" name="share_public"><span>Share this on our community page so others can celebrate with you.</span></label>
         <fieldset class="notify-fieldset">
           <legend>How should we follow up?</legend>
@@ -1025,6 +1025,31 @@
     document.getElementById('success-text').textContent  = text;
     el.classList.add('active');
   }
+
+  // ── Anonymous toggle — fades name/email, disables them ──
+  window.handleAnon = function(prefix, isAnon) {
+    var nameField  = document.getElementById(prefix + '-name-field');
+    var emailField = document.getElementById(prefix + '-email-field');
+    var nameInput  = document.getElementById(prefix + '-name');
+    var emailInput = document.getElementById(prefix + '-email');
+    if (!nameField) return;
+    if (isAnon) {
+      nameField.style.opacity       = '0.35';
+      nameField.style.pointerEvents = 'none';
+      emailField.style.opacity      = '0.35';
+      emailField.style.pointerEvents= 'none';
+      if (nameInput)  { nameInput.value  = ''; nameInput.disabled  = true; }
+      if (emailInput) { emailInput.value = ''; emailInput.disabled = true; }
+    } else {
+      nameField.style.opacity        = '1';
+      nameField.style.pointerEvents  = '';
+      emailField.style.opacity       = '1';
+      emailField.style.pointerEvents = '';
+      if (nameInput)  nameInput.disabled  = false;
+      if (emailInput) emailInput.disabled = false;
+    }
+  };
+
 })();
 </script>
 </body>

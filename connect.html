@@ -523,7 +523,7 @@
         <label class="share-row"><input type="checkbox" name="share_public"><span>Share on our community prayer wall so others can pray with you. We'll post it anonymously unless you tell us otherwise.</span></label>
         <fieldset class="notify-fieldset">
           <legend>How should we follow up?</legend>
-          <label><input type="radio" name="notify_pref" value="email" checked> Email updates</label>
+          <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
           <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
           <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
           <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
@@ -639,7 +639,10 @@
         <fieldset class="notify-fieldset">
           <legend>How should we follow up?</legend>
           <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
+          <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
+          <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
           <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
+          <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option>T-Mobile</option><option>AT&T</option><option>Verizon</option><option>Sprint</option><option>Metro</option><option>Boost</option><option>Cricket</option><option>Mint</option><option>Visible</option><option>Google Fi</option><option>Other</option></select></div></div>
         </fieldset>
         <input type="text" name="extra_field_2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-status" id="status-thanks"></div>
@@ -727,11 +730,11 @@
         </div>
         <div class="field"><label>Why would you like a Bible? *</label><textarea name="story" required minlength="80" maxlength="1500" rows="5" placeholder="A couple of honest sentences — we read every one."></textarea></div>
         <fieldset class="notify-fieldset">
-          <legend>How should we reach you?</legend>
+          <legend>How should we follow up?</legend>
           <label><input type="radio" name="notify_pref" value="email" checked> Email</label>
-          <label><input type="radio" name="notify_pref" value="sms"> Text</label>
+          <label><input type="radio" name="notify_pref" value="sms"> Text message</label>
           <label><input type="radio" name="notify_pref" value="telegram"> Telegram</label>
-          <label><input type="radio" name="notify_pref" value="none"> No follow-up</label>
+          <label><input type="radio" name="notify_pref" value="none"> No follow-up needed</label>
           <div class="carrier-wrap"><div class="field"><label>Phone carrier</label><select name="carrier"><option value="">Select...</option><option>T-Mobile</option><option>AT&T</option><option>Verizon</option><option>Sprint</option><option>Metro</option><option>Boost</option><option>Cricket</option><option>Mint</option><option>Visible</option><option>Google Fi</option><option>Other</option></select></div></div>
         </fieldset>
         <fieldset class="notify-fieldset">

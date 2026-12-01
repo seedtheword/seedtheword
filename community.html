@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Oswald:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Pacifico&display=swap">
   <link rel="stylesheet" href="assets/css/theme.css?v=1">
   <link rel="stylesheet" href="assets/css/main.css?v=33">
+  <link rel="stylesheet" href="assets/css/components.css?v=1">
   <link rel="stylesheet" href="assets/css/lms.css?v=2">
   <link rel="stylesheet" href="assets/css/store-catalog.css?v=10">
   <!-- Friends section styles (topic pills, search, listen/partner cards).
@@ -87,8 +88,8 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
 .event-item__category::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--color-gold);}
 
 /* CTA */
-.cta-card{background:linear-gradient(135deg,#1a1a1a,#2a2a2a);border-radius:var(--radius-lg);padding:1.5rem 1.75rem;margin-bottom:1.25rem;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(184,134,11,0.2);}
-.cta-card::before{content:'';position:absolute;top:-40%;right:-20%;width:200px;height:200px;background:rgba(184,134,11,0.06);border-radius:50%;}
+.cta-card{background:linear-gradient(135deg,var(--color-olive),#3a5f4e);border-radius:var(--radius-lg);padding:1.5rem 1.75rem;margin-bottom:1.25rem;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(217,119,54,0.25);}
+.cta-card::before{content:'';position:absolute;top:-40%;right:-20%;width:200px;height:200px;background:rgba(217,119,54,0.12);border-radius:50%;}
 .cta-card__title{font-family:var(--font-serif);font-size:1.2rem;font-weight:600;margin:0 0 0.4rem;letter-spacing:-0.01em;}
 .cta-card__text{font-size:0.84rem;opacity:0.8;line-height:1.6;margin:0 0 1rem;font-family:var(--font-sans);}
 .cta-card__buttons{display:flex;gap:0.5rem;flex-wrap:wrap;}
@@ -279,7 +280,7 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
 .sidebar-cta__btn:hover{transform:translateY(-1px);}
 
 /* Dark mode — full coverage */
-[data-theme="dark"] .cta-card{background:linear-gradient(135deg,#0f1218,#1a2030);border-color:rgba(184,134,11,0.25);}
+[data-theme="dark"] .cta-card{background:linear-gradient(135deg,#1d3a2e,#234639);border-color:rgba(217,119,54,0.3);}
 [data-theme="dark"] .sidebar-cta{background:linear-gradient(135deg,var(--color-olive-soft),var(--color-gold-soft));border-color:var(--color-border);}
 [data-theme="dark"] .site-header{background:rgba(15,18,24,0.92)!important;border-bottom-color:var(--color-border)!important;box-shadow:0 4px 30px rgba(0,0,0,0.3)!important;}
 [data-theme="dark"] .site-header.scrolled{background:rgba(15,18,24,0.95)!important;}
@@ -305,8 +306,25 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
 .empty-state__text{font-size:0.85rem;line-height:1.6;max-width:320px;margin:0 auto;}
   </style>
   <!-- Forkful warm theme layer — loaded LAST so it refines the inline styles above -->
-  <link rel="stylesheet" href="assets/css/community-forkful.css?v=25">
+  <link rel="stylesheet" href="assets/css/community-forkful.css?v=26">
   <link rel="stylesheet" href="assets/css/verse-studio.css?v=9">
+  <!-- DaisyUI v5 (class-based only) — must be the LAST stylesheet so base
+       layout and codex tokens always win. Brand colors forced to codex below. -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+  <style>
+    /* DaisyUI brand overrides — force exact codex colors (OKLCH drift fix) */
+    :root, [data-theme="light"], [data-theme="dark"] {
+      --rounded-box: 1rem;
+      --rounded-btn: 0.625rem;
+      --rounded-badge: 1.9rem;
+      --animation-btn: 0.15s;
+    }
+    .btn-primary { background-color: var(--color-olive) !important; border-color: var(--color-olive) !important; color: #fff !important; }
+    .btn-primary:hover { background-color: var(--color-olive-hover) !important; border-color: var(--color-olive-hover) !important; }
+    .btn-secondary { background-color: var(--color-gold) !important; border-color: var(--color-gold) !important; color: #fff !important; }
+    .btn-secondary:hover { background-color: var(--color-gold-hover) !important; border-color: var(--color-gold-hover) !important; }
+    .btn-outline { border-color: var(--color-border) !important; color: var(--color-text) !important; }
+  </style>
 </head>
 <body class="community-body">
 
@@ -351,7 +369,7 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
       <div class="fk-hero fk-hero--reading">
         <span class="fk-hero__eyebrow">📖 Today's Reading</span>
         <button type="button" class="hero-reading__ref-btn" onclick="switchChannel('scripture')" title="Read &amp; discuss in Scripture">
-          <span class="hero-reading__ref" id="hero-reading-ref">Loading…</span>
+          <span class="hero-reading__ref" id="hero-reading-ref"><span class="skeleton skeleton--title" style="width:14ch;height:2.1rem;display:inline-block;"></span></span>
           <span class="hero-reading__go">Read &amp; discuss in Scripture →</span>
         </button>
         <p class="fk-hero__sub">Walk through today's chapter together — read it, highlight verses, keep your notes, and talk it over with the community.</p>
@@ -396,7 +414,16 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
       </div>
       <div class="compose-box" id="compose-box" style="display:none;"><div class="compose-box__header"><div class="compose-box__avatar" id="compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="compose-input" placeholder="Share something with the community... use @ to mention someone" rows="2"></textarea><div class="mention-menu" id="compose-mention-menu" hidden></div></div></div><div class="compose-attach" id="compose-attach-preview" hidden><img id="compose-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="compose-attach-remove" title="Remove photo">×</button></div><div class="compose-ref" id="compose-ref-row" hidden><span class="compose-ref__label">📖 Passage</span><select class="compose-ref__mine" id="compose-ref-mine"><option value="">From my highlights &amp; notes…</option></select><select class="compose-ref__book" id="compose-ref-book"></select><select class="compose-ref__ch" id="compose-ref-ch"></select><input class="compose-ref__v" id="compose-ref-v" placeholder="v. (opt)" inputmode="numeric"></div><div class="compose-box__actions"><input type="file" id="compose-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="compose-photo-btn" title="Add photo">📷 Photo</button><select class="compose-box__select" id="compose-type"><option value="message">💬 Discussion</option><option value="prayer">🙏 Prayer Request</option><option value="thanksgiving">🎉 Thanksgiving</option><option value="bible">📖 Scripture Note</option></select><button class="compose-box__post-btn" id="compose-post-btn">Post</button></div></div>
       <div class="login-prompt" id="login-prompt"><p class="login-prompt__text">Join the conversation — post prayers, testimonies, and Bible discussions.</p><div class="login-prompt__buttons"><a href="team.html" class="login-prompt__btn login-prompt__btn--primary">Sign up →</a><a href="https://t.me/seedtheword" target="_blank" rel="noopener" class="login-prompt__btn login-prompt__btn--telegram">Join Telegram →</a></div></div>
-      <div id="posts-feed"><div class="post-card" style="padding:2rem;text-align:center;color:var(--color-text-muted);">Loading community feed...</div></div>
+      <div id="posts-feed"><div class="post-card" style="padding:1.5rem;">
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span class="skeleton skeleton--avatar" style="width:42px;height:42px;flex-shrink:0;border-radius:50%;"></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:0.5rem;">
+            <span class="skeleton skeleton--text" style="width:30%;height:0.85rem;"></span>
+            <span class="skeleton skeleton--text" style="width:85%;height:0.85rem;"></span>
+            <span class="skeleton skeleton--text" style="width:70%;height:0.85rem;"></span>
+          </div>
+        </div>
+      </div></div>
     </section>
 
     <section class="channel-section" id="channel-scripture">
@@ -409,7 +436,7 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
       <div class="reading-band" id="reading-band">
         <button class="reading-band__head" id="reading-band-toggle" aria-expanded="false" aria-controls="reading-band-body">
           <span class="reading-band__eyebrow">📖 Today's Reading</span>
-          <span class="reading-band__today" id="reading-today-text">Loading…</span>
+          <span class="reading-band__today" id="reading-today-text"><span class="skeleton skeleton--text" style="width:16ch;height:1em;display:inline-block;"></span></span>
           <span class="reading-band__chev" aria-hidden="true">▾</span>
         </button>
         <div class="reading-band__body" id="reading-band-body">
@@ -428,7 +455,11 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
           <button type="button" class="groups-block__new" id="groups-new-btn">＋ New group</button>
         </div>
         <p class="groups-block__hint">Create a group chat for any topic — a book, a sermon, a question — and name it whatever you like. Everyone in the community can join the conversation.</p>
-        <div class="groups-list" id="groups-list"><div class="groups-list__loading">Loading groups…</div></div>
+        <div class="groups-list" id="groups-list"><div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <span class="skeleton" style="height:3.5rem;border-radius:12px;"></span>
+          <span class="skeleton" style="height:3.5rem;border-radius:12px;"></span>
+          <span class="skeleton" style="height:3.5rem;border-radius:12px;"></span>
+        </div></div>
       </div>
 
       <!-- Verse Studio: make an animated, shareable KJV verse clip for social media -->
@@ -701,50 +732,6 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
         </div>
       </div>
 
-              <div class="vs-row2">
-                <div class="vs-field">
-                  <label for="si-style">Animation</label>
-                  <select id="si-style">
-                    <option value="cinematic">Cinematic reveal</option>
-                    <option value="titledrop">Title drop</option>
-                    <option value="glowrise">Glow rise</option>
-                    <option value="typewriter">Typewriter</option>
-                  </select>
-                </div>
-                <div class="vs-field">
-                  <label for="si-font">Font</label>
-                  <select id="si-font">
-                    <option value="'Fraunces', Georgia, serif">Fraunces (display)</option>
-                    <option value="'Playfair Display', Georgia, serif">Playfair (elegant)</option>
-                    <option value="Georgia, serif">Georgia (classic)</option>
-                    <option value="'Montserrat', system-ui, sans-serif">Montserrat (bold)</option>
-                    <option value="'Oswald', system-ui, sans-serif">Oswald (condensed)</option>
-                    <option value="'Dancing Script', cursive">Dancing Script</option>
-                  </select>
-                </div>
-              </div>
-              <div class="vs-field">
-                <label>Title color</label>
-                <div class="vs-swatches vs-swatches--sm" id="si-titlecolors"></div>
-                <label class="vs-hex"><span>Custom:</span> <input type="color" id="si-title-hex" value="#E4CB86"></label>
-              </div>
-              <div class="vs-field">
-                <label>Background</label>
-                <div class="vs-swatches" id="si-swatches"></div>
-                <label class="vs-hex"><span>Custom color:</span> <input type="color" id="si-bg-hex" value="#0f2417"></label>
-                <label class="vs-upload-btn" for="si-bg-upload">🖼 Upload your own background</label>
-                <input type="file" id="si-bg-upload" accept="image/*" hidden>
-              </div>
-              <div class="vs-field">
-                <label for="si-soundtrack">Soundtrack (optional)</label>
-                <select id="si-soundtrack"></select>
-                <label class="vs-upload-btn" for="si-audio-upload">🎵 …or upload your own audio</label>
-                <input type="file" id="si-audio-upload" accept="audio/*" hidden>
-                <span class="vs-audio-name" id="si-audio-name"></span>
-              </div>
-            </div>
-      </div>
-
       <!-- Group chat room (shown when a group is open; hides the reader/discussion) -->
       <div class="group-room" id="group-room" hidden>
         <div class="group-room__bar">
@@ -752,7 +739,11 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
           <div class="group-room__titles"><h3 class="group-room__name" id="group-room-name"></h3><span class="group-room__desc" id="group-room-desc"></span></div>
           <button type="button" class="group-room__menu" id="group-room-menu" title="Group options" hidden>⋯</button>
         </div>
-        <div id="group-room-feed" class="group-room__feed"><div style="text-align:center;color:var(--color-text-muted);font-size:0.84rem;padding:2rem;">Loading messages…</div></div>
+        <div id="group-room-feed" class="group-room__feed"><div style="display:flex;flex-direction:column;gap:0.5rem;padding:1rem;">
+          <span class="skeleton" style="height:2.5rem;border-radius:14px;width:70%;align-self:flex-start;"></span>
+          <span class="skeleton" style="height:2.5rem;border-radius:14px;width:55%;align-self:flex-end;"></span>
+          <span class="skeleton" style="height:2.5rem;border-radius:14px;width:65%;align-self:flex-start;"></span>
+        </div></div>
         <div id="group-compose" class="compose-box" style="display:none;">
           <div class="compose-box__header"><div class="compose-box__avatar" id="group-compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="group-input" placeholder="Message this group… use @ to mention" rows="2"></textarea><div class="mention-menu" id="group-mention-menu" hidden></div></div></div>
           <div class="compose-attach" id="group-attach-preview" hidden><img id="group-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="group-attach-remove" title="Remove photo">×</button></div>
@@ -765,7 +756,7 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
       <!-- Study reader: today's chapter text (WEB via bible-api.com) -->
       <div class="reader-card" id="reader-card">
         <div class="reader-card__head">
-          <div><span class="reader-card__eyebrow" id="reader-eyebrow">Today's Reading</span><h3 class="reader-card__ref" id="reader-ref">Loading…</h3></div>
+          <div><span class="reader-card__eyebrow" id="reader-eyebrow">Today's Reading</span><h3 class="reader-card__ref" id="reader-ref"><span class="skeleton skeleton--text" style="width:12ch;height:1.5rem;display:inline-block;"></span></h3></div>
           <a class="reader-card__yv" id="reader-yv" href="https://www.bible.com/" target="_blank" rel="noopener">Open in YouVersion →</a>
         </div>
         <div class="reader-nav">
@@ -775,7 +766,12 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
           <button class="reader-nav__btn" id="reader-next" title="Next chapter">›</button>
           <button class="reader-nav__today" id="reader-today-btn" title="Jump to today's reading">📖 Today</button>
         </div>
-        <div class="reader-card__verses" id="reader-verses"><p class="reader-loading">Loading today's chapter…</p></div>
+        <div class="reader-card__verses" id="reader-verses"><div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <span class="skeleton skeleton--text" style="width:95%;"></span>
+          <span class="skeleton skeleton--text" style="width:88%;"></span>
+          <span class="skeleton skeleton--text" style="width:92%;"></span>
+          <span class="skeleton skeleton--text" style="width:75%;"></span>
+        </div></div>
         <p class="reader-card__trans">World English Bible (public domain). Tap a verse to highlight or add a <em>private</em> note (just for you). To share with the community, use the discussion below.</p>
       </div>
 
@@ -808,7 +804,16 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
         <div class="compose-box__header"><div class="compose-box__avatar" id="scripture-compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="scripture-input" placeholder="Share a thought on today's chapter… use @ to mention" rows="2"></textarea><div class="mention-menu" id="scripture-mention-menu" hidden></div></div></div>
         <div class="compose-box__actions"><button class="compose-box__post-btn" id="scripture-post-btn" style="margin-left:auto;">Post to discussion</button></div>
       </div>
-      <div id="scripture-posts-feed"><div style="text-align:center;color:var(--color-text-muted);font-size:0.84rem;padding:2rem;">Loading discussions...</div></div>
+      <div id="scripture-posts-feed"><div class="post-card" style="padding:1.5rem;">
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span class="skeleton skeleton--avatar" style="width:38px;height:38px;flex-shrink:0;border-radius:50%;"></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:0.5rem;">
+            <span class="skeleton skeleton--text" style="width:28%;height:0.85rem;"></span>
+            <span class="skeleton skeleton--text" style="width:90%;height:0.85rem;"></span>
+            <span class="skeleton skeleton--text" style="width:65%;height:0.85rem;"></span>
+          </div>
+        </div>
+      </div></div>
       </div><!-- /#scripture-main -->
     </section>
 
@@ -819,7 +824,16 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
       </div>
       <div class="prayer-filter" id="prayer-filter"><span class="prayer-filter__slider" id="prayer-filter-slider"></span><button type="button" class="prayer-filter__btn is-active" data-filter="all">All</button><button type="button" class="prayer-filter__btn" data-filter="prayer">🙏 Prayer</button><button type="button" class="prayer-filter__btn" data-filter="thanksgiving">🎉 Thanks</button></div>
       <div id="prayer-compose" style="display:none;margin-bottom:1rem;"><div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1rem;"><div style="display:flex;gap:0.6rem;align-items:flex-start;"><div id="prayer-compose-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--color-olive-soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.7rem;color:var(--color-olive);flex-shrink:0;"></div><div style="flex:1;min-width:0;"><div style="position:relative;"><textarea id="prayer-compose-input" placeholder="Share a prayer request or thanksgiving... use @ to mention" rows="3" style="width:100%;padding:0.65rem 0.85rem;border:1.5px solid var(--color-border);border-radius:var(--radius-sm);font-size:0.88rem;font-family:var(--font-sans);background:var(--color-bg-subtle);color:var(--color-text);resize:vertical;min-height:60px;"></textarea><div class="mention-menu" id="prayer-mention-menu" hidden></div></div><div class="compose-attach" id="prayer-attach-preview" hidden><img id="prayer-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="prayer-attach-remove" title="Remove photo">×</button></div><div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;"><input type="file" id="prayer-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="prayer-photo-btn" title="Add photo">📷</button><select id="prayer-type-select" style="border:1.5px solid var(--color-border);border-radius:var(--radius-full);padding:0.4rem 0.75rem;font-size:0.75rem;font-family:var(--font-sans);background:var(--color-bg-subtle);color:var(--color-text);cursor:pointer;"><option value="prayer">🙏 Prayer</option><option value="thanksgiving">🎉 Thanksgiving</option></select><label style="display:flex;align-items:center;gap:0.3rem;font-size:0.72rem;color:var(--color-text-muted);cursor:pointer;"><input type="checkbox" id="prayer-share-telegram" style="width:auto;margin:0;"> Share to Telegram</label><label style="display:flex;align-items:center;gap:0.3rem;font-size:0.72rem;color:var(--color-text-muted);cursor:pointer;"><input type="checkbox" id="prayer-anon" style="width:auto;margin:0;"> Anonymous</label><button id="prayer-send-btn" style="margin-left:auto;padding:0.5rem 1.1rem;background:var(--color-gold);color:#fff;border:none;border-radius:var(--radius-full);font-size:0.78rem;font-weight:700;font-family:var(--font-sans);cursor:pointer;min-height:44px;">Post</button></div></div></div></div></div>
-      <div id="prayer-posts-feed"><div style="text-align:center;color:var(--color-text-muted);font-size:0.84rem;padding:2rem;">Loading prayer feed...</div></div>
+      <div id="prayer-posts-feed"><div class="post-card" style="padding:1.5rem;">
+        <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+          <span class="skeleton skeleton--avatar" style="width:36px;height:36px;flex-shrink:0;border-radius:50%;"></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:0.5rem;">
+            <span class="skeleton skeleton--text" style="width:25%;height:0.8rem;"></span>
+            <span class="skeleton skeleton--text" style="width:80%;height:0.8rem;"></span>
+            <span class="skeleton skeleton--text" style="width:60%;height:0.8rem;"></span>
+          </div>
+        </div>
+      </div></div>
     </section>
 
     <section class="channel-section" id="channel-library">
@@ -890,7 +904,22 @@ body.community-body{background:var(--color-bg);color:var(--color-text);font-fami
       <button class="msg-drawer__close" id="msg-close" aria-label="Close">×</button>
     </div>
     <div class="msg-drawer__body">
-      <div id="msg-contacts"><p class="msg-empty">Loading…</p></div>
+      <div id="msg-contacts"><div style="display:flex;flex-direction:column;gap:0.6rem;padding:0.5rem;">
+        <div style="display:flex;gap:0.7rem;align-items:center;">
+          <span class="skeleton skeleton--avatar" style="width:42px;height:42px;flex-shrink:0;border-radius:50%;"></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:0.4rem;">
+            <span class="skeleton skeleton--text" style="width:50%;height:0.8rem;"></span>
+            <span class="skeleton skeleton--text" style="width:70%;height:0.75rem;"></span>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.7rem;align-items:center;">
+          <span class="skeleton skeleton--avatar" style="width:42px;height:42px;flex-shrink:0;border-radius:50%;"></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:0.4rem;">
+            <span class="skeleton skeleton--text" style="width:45%;height:0.8rem;"></span>
+            <span class="skeleton skeleton--text" style="width:65%;height:0.75rem;"></span>
+          </div>
+        </div>
+      </div></div>
       <div id="msg-thread" hidden>
         <div class="msg-thread__scroll" id="msg-thread-scroll"></div>
         <div class="msg-thread__compose"><input type="text" id="msg-input" placeholder="Message…" autocomplete="off"><button id="msg-send">Send</button></div>

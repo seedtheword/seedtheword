@@ -888,8 +888,18 @@
 @media (min-width: 1024px) {
 
   /* ── Every channel section is box-constrained ───────────── */
+  /* overflow:hidden clips any child that tries to bleed left */
   .community-body .channel-section,
-  .community-body .channel-section * { max-width: 100%; box-sizing: border-box; }
+  .community-body .channel-section > * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  /* Section containers that render via JS and can bleed */
+  .community-body #channel-prayer,
+  .community-body #channel-library,
+  .community-body #channel-friends {
+    overflow: hidden;
+  }
 
   /* ── eLibrary tab: grid fills column, no overflow ─────────── */
   .community-body .elibrary-grid {

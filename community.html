@@ -206,7 +206,7 @@ body.community-body {
   }
 
   /* Every channel section inherits social-main width — ensure no overflow */
-  .channel-section { width: 100%; box-sizing: border-box; }
+  .channel-section { width: 100%; box-sizing: border-box; overflow: hidden; }
 
   /* Left nav — fixed, full-height sticky */
   .left-nav {
@@ -223,7 +223,7 @@ body.community-body {
   }
   .left-nav::-webkit-scrollbar { display: none; }
 
-  /* Right sidebar — fixed, full-height */
+  /* Right sidebar — fixed, full-height, stops before the footer */
   .social-sidebar {
     display: block !important;
     position: fixed; top: 132px; right: 0; z-index: 10;
@@ -239,12 +239,33 @@ body.community-body {
   .social-sidebar::-webkit-scrollbar { width: 4px; }
   .social-sidebar::-webkit-scrollbar-thumb { background: var(--comm-border); border-radius: 2px; }
 
-  /* Footer: add margin so it clears both fixed sidebars */
+  /* Footer: padding (not margin) so it clears both fixed sidebars visually */
   .site-footer {
-    margin-left: 190px !important;
-    margin-right: 240px !important;
-    width: calc(100% - 190px - 240px) !important;
+    padding-left: calc(190px + 1.5rem) !important;
+    padding-right: calc(240px + 1.5rem) !important;
     box-sizing: border-box !important;
+    width: 100% !important;
+  }
+  /* Also pad the bottom-bar inside footer that holds copyright/links */
+  .site-footer .footer-bottom,
+  .site-footer .footer-bottom-row {
+    box-sizing: border-box;
+  }
+
+  /* Inner content that must stay inside the center column */
+  .community-body #prayer-compose > div,
+  .community-body .prayer-filter,
+  .community-body .friends-search,
+  .community-body .community-nav,
+  .community-body .friends-section .listen-layout,
+  .community-body .friends-section .store-layout,
+  .community-body .friends-section .friends-topics,
+  .community-body .friends-section .friends-cat-header,
+  .community-body #community-grid,
+  .community-body #community-sidebar {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   /* eLibrary grid: constrain to available column width */
@@ -261,20 +282,22 @@ body.community-body {
     box-sizing: border-box;
   }
   .friends-section { max-width: 100%; overflow-x: hidden; }
+  .friends-section * { max-width: 100%; }
 }
 
 @media(min-width:1280px) {
   .left-nav { width: 220px; }
   .social-main { padding: 1rem calc(270px + 1.5rem) 1rem calc(220px + 1.5rem) !important; }
   .social-sidebar { width: 270px; }
-  .site-footer { margin-left: 220px !important; margin-right: 270px !important; width: calc(100% - 220px - 270px) !important; }
+  .site-footer { padding-left: calc(220px + 1.5rem) !important; padding-right: calc(270px + 1.5rem) !important; }
 }
 @media(min-width:1440px) {
   .left-nav { width: 240px; }
   .social-main { padding: 1rem calc(300px + 1.5rem) 1rem calc(240px + 1.5rem) !important; }
   .social-sidebar { width: 300px; }
-  .site-footer { margin-left: 240px !important; margin-right: 300px !important; width: calc(100% - 240px - 300px) !important; }
+  .site-footer { padding-left: calc(240px + 1.5rem) !important; padding-right: calc(300px + 1.5rem) !important; }
 }
+@media(min-width:1440px) {
 /* Profile card */
 .left-nav__profile {
   display: flex; flex-direction: column; align-items: center;

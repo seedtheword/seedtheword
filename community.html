@@ -189,7 +189,8 @@ body.community-body {
 
 /* ── Desktop 3-col: fixed sidebars, padded center ───────── */
 @media(min-width:1024px) {
-  body.community-body { overflow-x: hidden; }
+  /* Clip at wrapper, not body — avoids BFC issues with fixed sidebars */
+  .social-wrapper { overflow-x: clip; }
 
   /* Wrapper is just a full-width block — sidebars are fixed */
   .social-wrapper { display: block; width: 100%; box-sizing: border-box; margin: 0; }

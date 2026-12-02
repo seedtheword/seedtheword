@@ -888,17 +888,33 @@
 @media (min-width: 1024px) {
 
   /* ── Every channel section is box-constrained ───────────── */
-  /* overflow:hidden clips any child that tries to bleed left */
   .community-body .channel-section,
   .community-body .channel-section > * {
     max-width: 100%;
     box-sizing: border-box;
   }
-  /* Section containers that render via JS and can bleed */
-  .community-body #channel-prayer,
-  .community-body #channel-library,
-  .community-body #channel-friends {
-    overflow: hidden;
+  /* Prayer, eLibrary, Friends: force content to start after left nav.
+     These sections render JS content that ignores social-main padding. */
+  .community-body #channel-prayer > *,
+  .community-body #channel-library > *,
+  .community-body #channel-friends > * {
+    position: relative;
+  }
+  /* The prayer compose has an inline style wrapper — target its inner div */
+  .community-body #prayer-compose > div {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  /* Ensure the prayer filter and feed don't start at x=0 */
+  .community-body #channel-prayer .prayer-filter,
+  .community-body #channel-prayer #prayer-compose,
+  .community-body #channel-prayer #prayer-posts-feed,
+  .community-body #channel-library .elibrary-grid,
+  .community-body #channel-library #elibrary-grid,
+  .community-body #channel-friends .friends-section {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   /* ── eLibrary tab: grid fills column, no overflow ─────────── */

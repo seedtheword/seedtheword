@@ -191,17 +191,26 @@ body.community-body {
 }
 
 @media(min-width:1024px) {
-  /* Reset mobile social-main constraints — desktop uses margins instead */
-  .social-main { max-width: none !important; margin: 0 !important; }
+  /* social-main takes full width, then padding creates space for fixed sidebars */
+  .social-main {
+    max-width: none !important;
+    margin: 0 !important;
+    /* Pad inward so content clears both fixed sidebars */
+    padding-left: calc(190px + 1.5rem) !important;
+    padding-right: calc(240px + 1.5rem) !important;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
   .social-wrapper { margin: 0; }
-  /* Prevent body-level overflow that could misalign fixed sidebars */
   body.community-body { overflow-x: hidden; }
 }
 
 @media(min-width:1024px) {
   /* 3-col: fixed sidebars + fluid center */
   .social-wrapper {
-    display: block; /* flex/grid not needed — sidebars are fixed */
+    display: block;
     width: 100%;
     box-sizing: border-box;
   }
@@ -220,14 +229,15 @@ body.community-body {
     background: var(--comm-bg, #F0F8FF);
   }
   .left-nav::-webkit-scrollbar { display: none; }
+  /* social-main: full viewport width, padding clears the fixed sidebars */
   .social-main {
-    /* Fill exactly the space between both fixed sidebars */
-    margin-left: 190px;
-    margin-right: 240px;
-    width: calc(100% - 190px - 240px);
-    min-width: 0;
-    padding: 1rem 1.5rem 1rem 1.5rem;
+    display: block;
+    width: 100%;
     box-sizing: border-box;
+    padding-left: calc(190px + 1.5rem) !important;
+    padding-right: calc(240px + 1.5rem) !important;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
     overflow-x: hidden;
   }
   .social-sidebar {
@@ -249,16 +259,14 @@ body.community-body {
 }
 @media(min-width:1280px) {
   .left-nav  { width: 220px; }
-  .social-main { margin-left: 220px; margin-right: 270px; width: calc(100% - 220px - 270px); }
+  .social-main { padding-left: calc(220px + 1.5rem) !important; padding-right: calc(270px + 1.5rem) !important; }
   .social-sidebar { width: 270px; }
 }
 @media(min-width:1440px) {
   .left-nav  { width: 240px; }
-  .social-main { margin-left: 240px; margin-right: 300px; width: calc(100% - 240px - 300px); }
+  .social-main { padding-left: calc(240px + 1.5rem) !important; padding-right: calc(300px + 1.5rem) !important; }
   .social-sidebar { width: 300px; }
 }
-
-/* ── Left nav — desktop only ─────────────────────────────── */
 /* Profile card */
 .left-nav__profile {
   display: flex; flex-direction: column; align-items: center;

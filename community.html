@@ -95,7 +95,7 @@ body.community-body {
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--comm-border);
   padding: 0.5rem 0.75rem;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: flex-start;
   gap: 0.3rem; overflow-x: auto; scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   box-shadow: 0 1px 0 rgba(26,30,36,0.04);
@@ -181,13 +181,19 @@ body.community-body {
 .channel-tab__badge:empty { display: none; }
 @keyframes badgePop { from{transform:scale(0);} to{transform:scale(1);} }
 
-/* ── Layout grid — mobile single-col, desktop 3-col ─────── */
-.social-wrapper { max-width: 1100px; margin: 0 auto; }
+/* ── Layout — mobile base, desktop overridden below ─────── */
+.social-wrapper { width: 100%; } /* no max-width — fixed sidebars go edge-to-edge */
 .social-main { max-width: 680px; margin: 0 auto; padding: 1.25rem 1rem; }
-.left-nav { display: none; } /* hidden on mobile, shown in desktop @media below */
-/* sidebar hidden on mobile only — desktop @media overrides this */
+.left-nav { display: none; }
+/* sidebar hidden on mobile only */
 @media(max-width:1023px) {
   .social-sidebar { display: none; }
+}
+
+@media(min-width:1024px) {
+  /* Reset mobile social-main constraints — desktop uses margins instead */
+  .social-main { max-width: none !important; margin: 0 !important; }
+  .social-wrapper { margin: 0; }
 }
 
 @media(min-width:1024px) {

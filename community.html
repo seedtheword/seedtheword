@@ -189,25 +189,33 @@ body.community-body {
 
 /* ── Desktop 3-col: fixed sidebars, padded center ───────── */
 @media(min-width:1024px) {
-  /* Clip at wrapper, not body — avoids BFC issues with fixed sidebars */
+  /* Clip at wrapper level */
   .social-wrapper { overflow-x: clip; }
 
   /* Wrapper is just a full-width block — sidebars are fixed */
   .social-wrapper { display: block; width: 100%; box-sizing: border-box; margin: 0; }
 
-  /* Center feed: full width with inset padding that clears both sidebars */
+  /* Center feed: use margin-left/right to create space for the fixed sidebars.
+     This is more reliable than padding when child elements have width:100%. */
   .social-main {
     display: block !important;
-    width: 100% !important;
+    /* Don't use padding — use explicit margin offsets instead */
+    margin-left: 190px !important;
+    margin-right: 240px !important;
     max-width: none !important;
-    margin: 0 !important;
+    width: auto !important;
+    padding: 1rem 1.5rem !important;
     box-sizing: border-box !important;
-    padding: 1rem calc(240px + 1.5rem) 1rem calc(190px + 1.5rem) !important;
     overflow-x: hidden;
   }
 
-  /* Every channel section inherits social-main width — ensure no overflow */
-  .channel-section { width: 100%; box-sizing: border-box; overflow: hidden; }
+  /* Every channel section: full width of social-main content area */
+  .channel-section { width: 100%; box-sizing: border-box; }
+  /* Remove overflow:hidden — it creates BFCs that break fixed positioning */
+  .community-body .channel-section,
+  .community-body #channel-prayer,
+  .community-body #channel-library,
+  .community-body #channel-friends { overflow: visible; }
 
   /* Left nav — fixed, full-height sticky */
   .left-nav {
@@ -240,7 +248,7 @@ body.community-body {
   .social-sidebar::-webkit-scrollbar { width: 4px; }
   .social-sidebar::-webkit-scrollbar-thumb { background: var(--comm-border); border-radius: 2px; }
 
-  /* Footer: padding (not margin) so it clears both fixed sidebars visually */
+  /* Footer: padding clears both fixed sidebars */
   .site-footer {
     padding-left: calc(190px + 1.5rem) !important;
     padding-right: calc(240px + 1.5rem) !important;
@@ -288,13 +296,13 @@ body.community-body {
 
 @media(min-width:1280px) {
   .left-nav { width: 220px; }
-  .social-main { padding: 1rem calc(270px + 1.5rem) 1rem calc(220px + 1.5rem) !important; }
+  .social-main { margin-left: 220px !important; margin-right: 270px !important; }
   .social-sidebar { width: 270px; }
   .site-footer { padding-left: calc(220px + 1.5rem) !important; padding-right: calc(270px + 1.5rem) !important; }
 }
 @media(min-width:1440px) {
   .left-nav { width: 240px; }
-  .social-main { padding: 1rem calc(300px + 1.5rem) 1rem calc(240px + 1.5rem) !important; }
+  .social-main { margin-left: 240px !important; margin-right: 300px !important; }
   .social-sidebar { width: 300px; }
   .site-footer { padding-left: calc(240px + 1.5rem) !important; padding-right: calc(300px + 1.5rem) !important; }
 }

@@ -184,38 +184,52 @@ body.community-body {
 .left-nav { display: none; } /* hidden on mobile */
 
 @media(min-width:1024px) {
-  /* 3-column: left-nav | feed | right-sidebar */
+  /* 3-column: left-nav | feed | right-sidebar
+     Use auto columns so they flex at smaller desktop widths */
   .social-wrapper {
     display: grid;
-    grid-template-columns: 200px minmax(0,1fr) 260px;
-    gap: 0; max-width: 1240px; align-items: start;
-    margin: 0 auto; padding: 0 1rem;
+    grid-template-columns: 190px minmax(0,1fr) 240px;
+    gap: 0;
+    max-width: 100%;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    /* Stretch full-width, not constrained by a wrapper max-width */
+    width: 100%;
   }
   .left-nav {
     display: flex; flex-direction: column; gap: 0;
     position: sticky; top: 56px;
     height: calc(100vh - 56px);
-    overflow-y: auto; padding: 1.25rem 0.5rem 1.25rem 0;
+    overflow-y: auto; padding: 1rem 0.5rem 1rem 1rem;
     scrollbar-width: none;
+    min-width: 0;
+    border-right: 1px solid var(--comm-border);
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    max-width: 620px; margin: 0 auto;
+    max-width: none; margin: 0;
     padding: 1.25rem 0.75rem;
     min-height: calc(100vh - 56px);
+    min-width: 0;
   }
   .social-sidebar {
     display: block !important;
     position: sticky; top: 56px;
     height: calc(100vh - 56px);
     overflow-y: auto;
-    padding: 1.25rem 0 1.25rem 0.6rem;
+    padding: 1rem 1rem 1rem 0.5rem;
     scrollbar-width: thin;
+    min-width: 0;
+    border-left: 1px solid var(--comm-border);
+    background: var(--comm-bg);
   }
 }
 @media(min-width:1280px) {
-  .social-wrapper { max-width: 1400px; grid-template-columns: 240px minmax(0,1fr) 300px; padding: 0 2rem; }
-  .social-main { max-width: 720px; }
+  .social-wrapper { grid-template-columns: 220px minmax(0,1fr) 280px; }
+}
+@media(min-width:1440px) {
+  .social-wrapper { grid-template-columns: 240px minmax(0,1fr) 300px; }
 }
 
 /* ── Left nav — desktop only ─────────────────────────────── */
@@ -3060,25 +3074,28 @@ document.addEventListener('click',function(ev){
     /* Show settings, hide sign-in */
     if (signin)   signin.style.display   = 'none';
     if (settings) settings.style.display = 'inline-flex';
-    /* Avatar */
-    var initials = (s.name || '?').split(' ').map(function(w){ return w.charAt(0).toUpperCase(); }).slice(0,2).join('');
+    /* Initials */
+    var parts    = (s.name || '?').trim().split(/\s+/);
+    var initials = parts.map(function(w){ return w.charAt(0).toUpperCase(); }).slice(0,2).join('');
     if (init) init.textContent = initials;
-    var pic = s.profilePicUrl || s.profilePic || '';
-    if (img && pic) {
-      img.src = pic; img.style.display = 'block';
+    /* Avatar photo — use the already-rendered nav badge img if present
+       (nav-auth already ran avatarUrl() normalization on it) */
+    var navImg = document.querySelector('#nav-auth-btn img.nav-auth-avatar');
+    var picSrc = navImg ? navImg.src : '';
+    /* Fallback to raw session field */
+    if (!picSrc) picSrc = s.profilePicUrl || s.profilePic || '';
+    if (img && picSrc) {
+      img.src = picSrc;
+      img.style.display = 'block';
       if (init) init.style.display = 'none';
     }
-    if (nm) nm.textContent = (s.name || 'Member').split(' ')[0]; /* first name only */
+    if (nm) nm.textContent = parts[0]; /* first name */
     var roleMap = { admin: 'Admin', super_admin: 'Super Admin', super: 'Super Admin' };
     if (sb) sb.textContent = roleMap[(s.role||'').toLowerCase()] || 'Community Member';
   }
-  /* Run once nav-auth has had a chance to init (it runs synchronously in DOMContentLoaded) */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', populateLeftNav);
-  } else {
-    populateLeftNav();
-  }
-  /* Also re-run after any rehydration */
+  /* Run — nav-auth init() fires synchronously in DOMContentLoaded, so by the
+     time our deferred script runs the session badge is already rendered */
+  populateLeftNav();
   window.addEventListener('stwSessionRefreshed', populateLeftNav);
 
   /* 9. Sidebar: Today's Reading — read the bible-plan container directly */
@@ -3158,12 +3175,18 @@ document.addEventListener('click',function(ev){
       }).catch(function(){ if (memberEl) memberEl.textContent = '500+'; });
   })();
 
-  /* 11. Desktop: on page load, if viewport ≥ 1024px switch to Scripture channel
-     so the center feed shows the discuss-scripture content (the hero + reader).
-     Users can still navigate back to Home via the left nav. */
-  if (window.innerWidth >= 1024 && typeof switchChannel === 'function') {
-    // slight delay to let the page JS initialise first
-    setTimeout(function() { switchChannel('scripture'); }, 50);
+  /* 11. Desktop: auto-switch to Scripture so center feed shows the reader.
+     Wait until switchChannel is available (community.js may load after us). */
+  if (window.innerWidth >= 1024) {
+    var switchTries = 0;
+    var switchInterval = setInterval(function() {
+      switchTries++;
+      if (typeof switchChannel === 'function') {
+        clearInterval(switchInterval);
+        switchChannel('scripture');
+      }
+      if (switchTries > 30) clearInterval(switchInterval); /* give up after 3s */
+    }, 100);
   }
 
   /* 12. Populate sidebar What's Happening from Google Calendar data

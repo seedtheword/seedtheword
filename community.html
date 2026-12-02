@@ -187,48 +187,62 @@ body.community-body {
 }
 
 @media(min-width:1024px) {
+  /* 3-col: use a full-width wrapper with explicit positioned columns */
   .social-wrapper {
-    display: grid;
-    grid-template-columns: 190px 1fr 240px;
-    gap: 0;
+    display: flex;
+    align-items: flex-start;
     width: 100%;
-    max-width: 100%;
     box-sizing: border-box;
-    align-items: start;
-    overflow: visible;
+    position: relative;
   }
   .left-nav {
     display: flex; flex-direction: column; gap: 0;
-    position: sticky; top: 132px; /* 80px header + 52px channel bar */
+    position: fixed;
+    top: 132px; left: 0;
+    width: 190px;
     max-height: calc(100vh - 132px);
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.5rem 1rem 0.75rem;
     scrollbar-width: none;
     border-right: 1px solid var(--comm-border);
-    min-width: 0; box-sizing: border-box;
+    box-sizing: border-box;
+    z-index: 10;
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    max-width: none; width: 100%; margin: 0;
-    padding: 1rem 0.75rem;
-    min-width: 0; box-sizing: border-box; overflow-x: hidden;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 190px;
+    margin-right: 240px;
+    padding: 1rem 1rem;
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
   .social-sidebar {
     display: block !important;
-    position: sticky; top: 132px;
+    position: fixed;
+    top: 132px; right: 0;
+    width: 240px;
     max-height: calc(100vh - 132px);
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.75rem 1rem 0.5rem;
     scrollbar-width: thin;
     border-left: 1px solid var(--comm-border);
-    min-width: 0; box-sizing: border-box;
+    box-sizing: border-box;
+    z-index: 10;
+    background: var(--comm-bg, #F0F8FF);
+    min-height: 100px;
   }
 }
 @media(min-width:1280px) {
-  .social-wrapper { grid-template-columns: 220px 1fr 270px; }
+  .left-nav { width: 220px; }
+  .social-main { margin-left: 220px; margin-right: 270px; }
+  .social-sidebar { width: 270px; }
 }
 @media(min-width:1440px) {
-  .social-wrapper { grid-template-columns: 240px 1fr 300px; }
+  .left-nav { width: 240px; }
+  .social-main { margin-left: 240px; margin-right: 300px; }
+  .social-sidebar { width: 300px; }
 }
 
 /* ── Left nav — desktop only ─────────────────────────────── */

@@ -195,12 +195,12 @@ body.community-body {
     max-width: 100%;
     box-sizing: border-box;
     align-items: start;
-    overflow: hidden;
+    overflow: visible;
   }
   .left-nav {
     display: flex; flex-direction: column; gap: 0;
-    position: sticky; top: 56px;
-    height: calc(100vh - 56px);
+    position: sticky; top: 132px; /* 80px header + 52px channel bar */
+    max-height: calc(100vh - 132px);
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.5rem 1rem 0.75rem;
     scrollbar-width: none;
@@ -211,13 +211,12 @@ body.community-body {
   .social-main {
     max-width: none; width: 100%; margin: 0;
     padding: 1rem 0.75rem;
-    min-height: calc(100vh - 56px);
     min-width: 0; box-sizing: border-box; overflow-x: hidden;
   }
   .social-sidebar {
     display: block !important;
-    position: sticky; top: 56px;
-    height: calc(100vh - 56px);
+    position: sticky; top: 132px;
+    max-height: calc(100vh - 132px);
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.75rem 1rem 0.5rem;
     scrollbar-width: thin;
@@ -1945,6 +1944,13 @@ if(ann&&ann.ok&&ann.announcements)ann.announcements.forEach(function(a){allPosts
 // Consented prayers/thanksgivings from the Connect page (read-only, from the prayer wall).
 if(pub&&pub.ok&&pub.prayers)pub.prayers.forEach(function(pr){allPosts.push({id:pr.id,from:pr.author||'A community member',role:'',text:pr.text,timestamp:pr.timestamp||0,msg_type:pr.channel==='thanksgiving'?'thanksgiving':'prayer',_channel:pr.channel==='thanksgiving'?'thanksgiving':'prayer',_isPost:false,_readonly:true,_fromConnect:true});});
 posts=allPosts.sort(function(a,b){if(!!a.pinned!==!!b.pinned)return a.pinned?-1:1;return b.timestamp-a.timestamp;});
+// Expose prayer total and distinct member count for the left-nav stats
+if(feedRes&&feedRes.ok){
+  window.communityPrayerCount=(feedRes.total_prayers||feedRes.prayer_count||null);
+  /* Distinct authors in the feed ≈ active community members visible here */
+  var authors={};posts.forEach(function(p){if(p.from)authors[p.from]=1;});
+  window.communityMemberCount=feedRes.total_members||feedRes.member_count||(Object.keys(authors).length)||null;
+}
 lastFeedLoad=Date.now();
 try{localStorage.setItem(FEED_CACHE_KEY,JSON.stringify(posts.slice(0,40)));}catch(e){}
 updateBadges(posts);renderHomeFeed();renderScriptureFeed();renderPrayerFeed();updateHeroStats();
@@ -3175,41 +3181,58 @@ document.addEventListener('click',function(ev){
     if (sidebarReadingTries > 20) clearInterval(sidebarReadingInterval);
   }, 400);
 
-  /* 10. Prayer + member count — use the page's own postAction */
+  /* 10. Prayer + member count — read from the page's own data, no extra API calls */
   (function loadCommunityStats() {
     var prayerEl = document.getElementById('lnav-stat-prayers');
     var memberEl = document.getElementById('lnav-stat-members');
-    /* Wait for postAction to be available (community script loads defer) */
+
+    function updateStats() {
+      /* Prayer count: prefer server total, fall back to counting from loaded posts */
+      if (prayerEl) {
+        var pCount = window.communityPrayerCount;
+        if (!pCount) {
+          if (typeof posts !== 'undefined') {
+            pCount = posts.filter(function(p) {
+              return p.msg_type === 'prayer' || p.msg_type === 'thanksgiving';
+            }).length;
+          }
+        }
+        if (pCount && pCount > 0) {
+          prayerEl.textContent = pCount > 999 ? (pCount/1000).toFixed(1)+'k' : pCount;
+        }
+      }
+      /* Member count: prefer server total, fall back to distinct authors */
+      if (memberEl) {
+        var mc = window.communityMemberCount;
+        if (mc && mc > 0) {
+          memberEl.textContent = mc > 999 ? (mc/1000).toFixed(1)+'k' : mc;
+        }
+      }
+    }
+
+    /* Poll until posts array is populated (feed loads async) */
     var statTries = 0;
     var statInterval = setInterval(function() {
       statTries++;
-      if (typeof postAction !== 'function' && typeof window.postAction !== 'function') {
-        if (statTries > 50) {
-          clearInterval(statInterval);
-          if (prayerEl) prayerEl.textContent = '1k+';
-          if (memberEl) memberEl.textContent = '500+';
-        }
-        return;
+      if (typeof posts !== 'undefined' && posts.length > 0) {
+        updateStats();
+        /* Keep refreshing in case more posts load */
+        if (statTries < 10) return;
+        clearInterval(statInterval);
       }
-      clearInterval(statInterval);
-      var pa = window.postAction || postAction;
-      /* Fetch prayer + thanksgiving post count */
-      pa({ action: 'getFeed', passphrase_hash: 'public-read', channel: 'prayer', limit: 1 }, 8000)
-        .then(function(d) {
-          if (prayerEl && d) {
-            var n = d.total || (d.posts && d.posts.length ? '1k+' : '—');
-            prayerEl.textContent = typeof n === 'number' && n > 999 ? (n/1000).toFixed(1)+'k' : n;
-          }
-        }).catch(function() { if (prayerEl) prayerEl.textContent = '1k+'; });
-      /* Fetch registered member count */
-      pa({ action: 'getMemberCount', passphrase_hash: 'public-read' }, 8000)
-        .then(function(d) {
-          if (memberEl && d) {
-            var n = (d.registered || 0) + (d.telegram || 0) || d.total || d.count || 0;
-            memberEl.textContent = n > 999 ? (n/1000).toFixed(1)+'k' : (n || '500+');
-          }
-        }).catch(function() { if (memberEl) memberEl.textContent = '500+'; });
+      if (statTries > 60) { /* 12s timeout */
+        clearInterval(statInterval);
+        if (prayerEl && prayerEl.querySelector('.skeleton')) prayerEl.textContent = '—';
+        if (memberEl && memberEl.querySelector('.skeleton')) memberEl.textContent = '—';
+      }
     }, 200);
+
+    /* Also hook into the feed render to update counts in real time */
+    var origUpdate = window.updateHeroStats;
+    window.updateHeroStats = function() {
+      if (origUpdate) origUpdate.apply(this, arguments);
+      updateStats();
+    };
   })();
 
   /* 11. Desktop: auto-switch to Scripture so center feed shows the reader.
@@ -3221,17 +3244,31 @@ document.addEventListener('click',function(ev){
       if (typeof switchChannel === 'function') {
         clearInterval(switchInterval);
         switchChannel('scripture');
-        /* If BiblePlan wasn't ready when loadReader fired, trigger it again */
-        setTimeout(function() {
+        /* Ensure the reader actually loads — poll until loadReader + BiblePlan are ready */
+        var readerTries = 0;
+        var readerInterval = setInterval(function() {
+          readerTries++;
           var versesEl = document.getElementById('reader-verses');
           var refEl    = document.getElementById('reader-ref');
-          /* reader-verses still shows a skeleton / loading text → loadReader again */
-          if (versesEl && (!refEl || !refEl.textContent || refEl.textContent.trim().length < 3)) {
-            if (typeof loadReader === 'function') loadReader();
+          var loaded   = refEl && refEl.textContent && refEl.textContent.trim().length > 2
+                         && versesEl && !versesEl.querySelector('.skeleton')
+                         && versesEl.textContent.trim().length > 20;
+          if (loaded) { clearInterval(readerInterval); return; }
+          /* BiblePlan available — force a chapter load */
+          if (typeof loadChapter === 'function' && window.BiblePlan && window.BiblePlan.getReadingForDate) {
+            clearInterval(readerInterval);
+            var r = window.BiblePlan.getReadingForDate(new Date());
+            if (r) loadChapter(r.book, r.chapter, true);
+            else if (typeof loadReader === 'function') loadReader();
+          } else if (typeof loadReader === 'function' && readerTries > 5) {
+            /* loadReader will re-try itself once BiblePlan resolves */
+            loadReader();
+            clearInterval(readerInterval);
           }
-        }, 800);
+          if (readerTries > 30) clearInterval(readerInterval);
+        }, 300);
       }
-      if (switchTries > 40) clearInterval(switchInterval); /* give up after 4s */
+      if (switchTries > 40) clearInterval(switchInterval);
     }, 100);
   }
 

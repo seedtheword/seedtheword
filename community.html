@@ -112,6 +112,10 @@ body.community-body {
     background: var(--comm-card);
     backdrop-filter: none; -webkit-backdrop-filter: none;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    /* Indent channel bar to match the center feed column */
+    padding-left: 190px;
+    padding-right: 240px;
+    justify-content: flex-start;
   }
   [data-theme="dark"] .channel-bar {
     background: var(--comm-card) !important;
@@ -187,13 +191,11 @@ body.community-body {
 }
 
 @media(min-width:1024px) {
-  /* 3-col: use a full-width wrapper with explicit positioned columns */
+  /* 3-col: fixed sidebars + fluid center */
   .social-wrapper {
-    display: flex;
-    align-items: flex-start;
+    display: block; /* flex/grid not needed — sidebars are fixed */
     width: 100%;
     box-sizing: border-box;
-    position: relative;
   }
   .left-nav {
     display: flex; flex-direction: column; gap: 0;
@@ -207,14 +209,16 @@ body.community-body {
     border-right: 1px solid var(--comm-border);
     box-sizing: border-box;
     z-index: 10;
+    background: var(--comm-bg, #F0F8FF);
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    flex: 1 1 auto;
-    min-width: 0;
+    /* Fill exactly the space between both fixed sidebars */
     margin-left: 190px;
     margin-right: 240px;
-    padding: 1rem 1rem;
+    width: calc(100% - 190px - 240px);
+    min-width: 0;
+    padding: 1rem 1.25rem;
     box-sizing: border-box;
     overflow-x: hidden;
   }
@@ -231,17 +235,18 @@ body.community-body {
     box-sizing: border-box;
     z-index: 10;
     background: var(--comm-bg, #F0F8FF);
-    min-height: 100px;
   }
+  .social-sidebar::-webkit-scrollbar { width: 4px; }
+  .social-sidebar::-webkit-scrollbar-thumb { background: var(--comm-border); border-radius: 2px; }
 }
 @media(min-width:1280px) {
-  .left-nav { width: 220px; }
-  .social-main { margin-left: 220px; margin-right: 270px; }
+  .left-nav  { width: 220px; }
+  .social-main { margin-left: 220px; margin-right: 270px; width: calc(100% - 220px - 270px); }
   .social-sidebar { width: 270px; }
 }
 @media(min-width:1440px) {
-  .left-nav { width: 240px; }
-  .social-main { margin-left: 240px; margin-right: 300px; }
+  .left-nav  { width: 240px; }
+  .social-main { margin-left: 240px; margin-right: 300px; width: calc(100% - 240px - 300px); }
   .social-sidebar { width: 300px; }
 }
 

@@ -38,7 +38,8 @@
     padding: 0;
     gap: 0;
     justify-content: flex-start;
-    padding-left: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem));
+    padding-left: 190px;
+    padding-right: 240px;
     box-shadow: 0 1px 0 var(--comm-border);
   }
   .community-body .channel-tab {

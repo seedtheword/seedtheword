@@ -2128,7 +2128,7 @@ var flags=(p.pinned?'<span class="post-flag post-flag--pin">📌 Pinned</span>':
 return'<article class="post-card'+(p.hidden?' post-card--hidden':'')+(p.msg_type==='announcement'?(' post-card--ann post-card--ann-'+(p._priority||'normal')):'')+'" data-post-id="'+postId+'" data-channel="'+esc(p._channel||'main')+'">'+
 '<div class="post-card__header"><div class="post-card__avatar" data-author="'+esc(p.from||'Anonymous')+'" data-role="'+esc(p.role||'')+'">'+avatarInner(p.from||'Anonymous',p.pic)+'</div><div class="post-card__meta"><div class="post-card__author"><button class="author-link" data-author="'+esc(p.from||'Anonymous')+'" data-role="'+esc(p.role||'')+'">'+esc(p.from||'Anonymous')+'</button> '+roleBadge(p.role)+'</div><div class="post-card__time">'+timeAgo(p.timestamp)+' '+flags+'</div><span class="post-card__type post-card__type--'+typeClass+'">'+(typeLabels[type]||'💬 Post')+'</span></div>'+menu+'</div>'+
 '<div class="post-card__body" data-role="body">'+formatBody(p.text)+'</div>'+media+
-'<div class="post-card__stats">'+(likeData.count?'<span>'+likeData.count+' like'+(likeData.count>1?'s':'')+'</span>':'')+(commentCount?'<span>'+commentCount+' comment'+(commentCount>1?'s':'')+'</span>':'')+'</div>'+
+'<div class="post-card__stats">'+(likeData.count?'<span class="stat-likes">'+likeData.count+' like'+(likeData.count>1?'s':'')+'</span>':'')+(commentCount?'<span>'+commentCount+' comment'+(commentCount>1?'s':'')+'</span>':'')+'</div>'+
 (p._readonly
   // Read-only cards (announcements, Connect prayer-wall posts): no like/comment
   // on a non-post entity. Connect prayers get a gentle "pray with them" prompt.
@@ -2173,57 +2173,104 @@ function renderPrayerFeed(){var feed=document.getElementById('prayer-posts-feed'
 
 // Post actions — server-side likes & comments
 function bindPostActions(container){
-// Like buttons — calls toggleLike API
-container.querySelectorAll('.post-card__action[data-action="like"]').forEach(function(btn){btn.addEventListener('click',async function(){
-if(!session){alert('Sign in to like posts.');return;}
-var id=this.dataset.id,svg=this.querySelector('svg');
-this.disabled=true;
-try{var res=await postAction({action:'toggleLike',token:session.token,postId:id});
-if(res.ok){
-  likesCache[id]={count:res.likeCount,userLiked:res.liked};
-  this.classList.toggle('is-liked',res.liked);svg.setAttribute('fill',res.liked?'currentColor':'none');
-  var stats=this.closest('.post-card').querySelector('.post-card__stats');
-  if(stats){var lSpan=stats.querySelector('span');if(res.likeCount>0){if(lSpan)lSpan.textContent=res.likeCount+' like'+(res.likeCount>1?'s':'');else stats.insertAdjacentHTML('afterbegin','<span>'+res.likeCount+' like'+(res.likeCount>1?'s':'')+'</span>');}else if(lSpan&&lSpan.textContent.includes('like'))lSpan.remove();}
-}}catch(e){/* fallback to local */
-var likeKey='stwm-likes',likes=[];try{likes=JSON.parse(localStorage.getItem(likeKey))||[];}catch(x){}
-var idx=likes.indexOf(id);if(idx>=0){likes.splice(idx,1);this.classList.remove('is-liked');svg.setAttribute('fill','none');}else{likes.push(id);this.classList.add('is-liked');svg.setAttribute('fill','currentColor');}
-try{localStorage.setItem(likeKey,JSON.stringify(likes));}catch(x){}}
-this.disabled=false;});});
-
-// Comment button — lazily fetch this post's comments (once), then focus input
-container.querySelectorAll('.post-card__action[data-action="comment"]').forEach(function(btn){btn.addEventListener('click',async function(){
-var card=this.closest('.post-card');var id=this.dataset.id;var commentsEl=card.querySelector('.post-card__comments');
-if(commentsEl&&!commentsCache[id]){
-  // Only fetch if we haven't already loaded this post's thread.
-  try{var res=await postAction(session?{action:'getComments',token:session.token,postIds:[id]}:{action:'getComments',passphrase_hash:'public-read',postIds:[id]});if(res&&res.ok&&res.comments){commentsCache[id]=res.comments[id]||[];commentsEl.innerHTML=renderComments(commentsCache[id],id)+(session?'<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment..." data-post-id="'+id+'"></div>':'');bindPostActions(commentsEl);}}catch(e){}
+// Like buttons — OPTIMISTIC: update UI immediately, sync to server async
+container.querySelectorAll('.post-card__action[data-action="like"]').forEach(function(btn){btn.addEventListener('click',function(){
+if(!session){
+  /* quick shake animation instead of alert */
+  btn.classList.add('action-needs-login');
+  setTimeout(function(){btn.classList.remove('action-needs-login');},600);
+  return;
 }
-var input=card.querySelector('.comment-compose__input');if(input)input.focus();});});
+var id=this.dataset.id,svg=this.querySelector('svg');
+var cache=likesCache[id]||{count:0,userLiked:false};
+var nowLiked=!cache.userLiked;
+/* ── Optimistic update — instant ── */
+cache.userLiked=nowLiked;
+cache.count=Math.max(0,cache.count+(nowLiked?1:-1));
+likesCache[id]=cache;
+this.classList.toggle('is-liked',nowLiked);
+svg.setAttribute('fill',nowLiked?'currentColor':'none');
+/* spring pop animation */
+this.classList.add('action-pop');
+setTimeout(function(){btn.classList.remove('action-pop');},400);
+var stats=this.closest('.post-card').querySelector('.post-card__stats');
+if(stats){var lSpan=stats.querySelector('.stat-likes');
+  if(cache.count>0){if(lSpan)lSpan.textContent=cache.count+' like'+(cache.count>1?'s':'');
+    else{var s=document.createElement('span');s.className='stat-likes';s.textContent=cache.count+' like'+(cache.count>1?'s':'');stats.insertAdjacentElement('afterbegin',s);}
+  }else if(lSpan)lSpan.remove();}
+/* ── Background sync — fire and forget ── */
+postAction({action:'toggleLike',token:session.token,postId:id},8000)
+  .then(function(res){if(res&&res.ok){likesCache[id]={count:res.likeCount,userLiked:res.liked};}})
+  .catch(function(){/* keep optimistic */});
+});});
+
+// Comment button — show input instantly, lazily fetch thread in background
+container.querySelectorAll('.post-card__action[data-action="comment"]').forEach(function(btn){btn.addEventListener('click',function(){
+var card=this.closest('.post-card');var id=this.dataset.id;var commentsEl=card.querySelector('.post-card__comments');
+/* Show compose input immediately — no waiting */
+var existing=card.querySelector('.comment-compose__input');
+if(existing){existing.focus();existing.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+/* Inject compose box right now */
+if(session&&commentsEl){
+  commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment…" data-post-id="'+id+'"></div>');
+  bindPostActions(commentsEl);
+  var inp=commentsEl.querySelector('.comment-compose__input');if(inp)inp.focus();
+}
+/* Lazy-load existing comments in background */
+if(commentsEl&&!commentsCache[id]){
+  var payload=session?{action:'getComments',token:session.token,postIds:[id]}:{action:'getComments',passphrase_hash:'public-read',postIds:[id]};
+  postAction(payload,8000).then(function(res){
+    if(res&&res.ok&&res.comments){
+      commentsCache[id]=res.comments[id]||[];
+      var compose=commentsEl.querySelector('.comment-compose');
+      commentsEl.innerHTML=renderComments(commentsCache[id],id);
+      if(compose)commentsEl.appendChild(compose);
+      else if(session)commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment…" data-post-id="'+id+'"></div>');
+      bindPostActions(commentsEl);
+      var inp=commentsEl.querySelector('.comment-compose__input');if(inp)inp.focus();
+    }
+  }).catch(function(){});
+}
+});});
 
 // Share button
 container.querySelectorAll('.post-card__action[data-action="share"]').forEach(function(btn){btn.addEventListener('click',function(){
 showShareModal(this.dataset.text||'');});});
 
-// Comment submit — calls postComment API
-container.querySelectorAll('.comment-compose__input').forEach(function(input){input.addEventListener('keydown',async function(e){
+// Comment submit — optimistic render, then sync
+container.querySelectorAll('.comment-compose__input').forEach(function(input){input.addEventListener('keydown',function(e){
 if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();var text=this.value.trim();if(!text||!session)return;
 var postId=this.dataset.postId||this.dataset.replyTo;
 var parentId=this.dataset.parentCommentId||'';
-this.disabled=true;this.value='';
-try{var res=await postAction({action:'postComment',token:session.token,postId:postId,text:text,parentCommentId:parentId});
-if(res.ok&&res.comment){
-  // Add to cache
-  if(!commentsCache[postId])commentsCache[postId]=[];
-  if(parentId){var parent=commentsCache[postId].find(function(c){return c.id===parentId;});if(parent){if(!parent.replies)parent.replies=[];parent.replies.push(res.comment);}}
-  else{res.comment.replies=[];commentsCache[postId].unshift(res.comment);}
-  // Re-render comments section
-  var commentsEl=this.closest('.post-card__comments');
-  if(commentsEl){var pid=commentsEl.dataset.postId;commentsEl.innerHTML=renderComments(commentsCache[pid]||[],pid)+(session?'<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment..." data-post-id="'+pid+'"></div>':'');bindPostActions(commentsEl);}
-}}catch(ex){
-  // Fallback: show optimistic comment
-  var commentsEl=this.closest('.post-card__comments');
-  var html='<div class="comment"><div class="comment__avatar">'+initials(session.name)+'</div><div class="comment__body"><div class="comment__bubble"><div class="comment__author">'+esc(session.name)+'</div><div class="comment__text">'+esc(text)+'</div></div><div class="comment__meta"><span>Just now</span></div></div></div>';
-  if(commentsEl)commentsEl.insertAdjacentHTML('afterbegin',html);
-}this.disabled=false;}});});
+var origValue=this.value; this.value='';
+/* ── Optimistic: inject comment immediately ── */
+var tempId='tmp-'+Date.now();
+var tempComment={id:tempId,author:session.name,role:session.role,text:text,timestamp:Date.now(),replies:[]};
+if(!commentsCache[postId])commentsCache[postId]=[];
+if(parentId){var par=commentsCache[postId].find(function(c){return c.id===parentId;});if(par){if(!par.replies)par.replies=[];par.replies.push(tempComment);}
+}else{commentsCache[postId].unshift(tempComment);}
+var commentsEl=this.closest('.post-card__comments');
+if(commentsEl){
+  var pid=commentsEl.dataset.postId||postId;
+  var compose=commentsEl.querySelector('.comment-compose');
+  commentsEl.innerHTML=renderComments(commentsCache[pid]||[],pid);
+  if(compose)commentsEl.appendChild(compose);
+  else if(session)commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment…" data-post-id="'+pid+'"></div>');
+  bindPostActions(commentsEl);
+  var newInp=commentsEl.querySelector('.comment-compose__input');if(newInp)newInp.focus();
+}
+/* ── Background sync ── */
+postAction({action:'postComment',token:session.token,postId:postId,text:text,parentCommentId:parentId},8000)
+  .then(function(res){
+    if(res&&res.ok&&res.comment){
+      /* Replace temp comment with real one */
+      if(!commentsCache[postId])commentsCache[postId]=[];
+      var idx=commentsCache[postId].findIndex(function(c){return c.id===tempId;});
+      if(idx>=0)commentsCache[postId][idx]=Object.assign({replies:[]},res.comment);
+      else commentsCache[postId].unshift(Object.assign({replies:[]},res.comment));
+    }
+  }).catch(function(){/* keep optimistic */});
+}});});
 
 // Reply buttons
 container.querySelectorAll('.reply-btn').forEach(function(btn){btn.addEventListener('click',function(){

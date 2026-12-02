@@ -3432,6 +3432,73 @@ document.addEventListener('click',function(ev){
   });
   var sidebarEvt = document.getElementById('sidebar-events');
   if (sidebarEvt) calObs.observe(sidebarEvt, { childList: true });
+
+  /* 13. LAYOUT FIX — Apply 3-col offsets via JS inline styles
+     This overrides any CSS cascade issues that prevented CSS from working.
+     Runs at desktop widths only, recalculates on resize. */
+  function applyDesktopLayout() {
+    var W = window.innerWidth;
+    if (W < 1024) {
+      /* Mobile: reset everything */
+      var main = document.querySelector('.social-main');
+      if (main) { main.style.marginLeft = ''; main.style.marginRight = ''; main.style.width = ''; main.style.padding = ''; }
+      var footer = document.querySelector('.site-footer');
+      if (footer) { footer.style.paddingLeft = ''; footer.style.paddingRight = ''; }
+      var bar = document.querySelector('.channel-bar');
+      if (bar) { bar.style.paddingLeft = ''; bar.style.paddingRight = ''; bar.style.boxSizing = ''; }
+      return;
+    }
+    /* Desktop column widths */
+    var LEFT  = W >= 1440 ? 240 : W >= 1280 ? 220 : 190;
+    var RIGHT = W >= 1440 ? 300 : W >= 1280 ? 270 : 240;
+    var GAP   = 16; /* 1rem */
+
+    /* Center feed */
+    var main = document.querySelector('.social-main');
+    if (main) {
+      main.style.setProperty('margin-left',  LEFT  + 'px', 'important');
+      main.style.setProperty('margin-right', RIGHT + 'px', 'important');
+      main.style.setProperty('max-width',    'none',       'important');
+      main.style.setProperty('width',        'auto',       'important');
+      main.style.setProperty('padding',      GAP + 'px ' + GAP + 'px', 'important');
+    }
+
+    /* Left nav width */
+    var nav = document.querySelector('.left-nav');
+    if (nav) {
+      nav.style.setProperty('width', LEFT + 'px', 'important');
+      nav.style.setProperty('display', 'flex', 'important');
+    }
+
+    /* Right sidebar width */
+    var sidebar = document.querySelector('.social-sidebar');
+    if (sidebar) {
+      sidebar.style.setProperty('width', RIGHT + 'px', 'important');
+      sidebar.style.setProperty('display', 'block', 'important');
+    }
+
+    /* Channel bar: pad inward to match center column */
+    var bar = document.querySelector('.channel-bar');
+    if (bar) {
+      bar.style.setProperty('padding-left',  LEFT  + 'px', 'important');
+      bar.style.setProperty('padding-right', RIGHT + 'px', 'important');
+      bar.style.setProperty('box-sizing',    'border-box', 'important');
+      bar.style.setProperty('justify-content', 'flex-start', 'important');
+    }
+
+    /* Footer: pad inward */
+    var footer = document.querySelector('.site-footer');
+    if (footer) {
+      footer.style.setProperty('padding-left',  (LEFT  + GAP) + 'px', 'important');
+      footer.style.setProperty('padding-right', (RIGHT + GAP) + 'px', 'important');
+      footer.style.setProperty('box-sizing', 'border-box', 'important');
+      footer.style.setProperty('width', '100%', 'important');
+    }
+  }
+
+  /* Run immediately and on resize */
+  applyDesktopLayout();
+  window.addEventListener('resize', applyDesktopLayout);
 })();
 </script>
 </body>

@@ -180,8 +180,11 @@ body.community-body {
 /* ── Layout grid — mobile single-col, desktop 3-col ─────── */
 .social-wrapper { max-width: 1100px; margin: 0 auto; }
 .social-main { max-width: 680px; margin: 0 auto; padding: 1.25rem 1rem; }
-.social-sidebar { display: none; }
-.left-nav { display: none; } /* hidden on mobile */
+.left-nav { display: none; } /* hidden on mobile, shown in desktop @media below */
+/* sidebar hidden on mobile only — desktop @media overrides this */
+@media(max-width:1023px) {
+  .social-sidebar { display: none; }
+}
 
 @media(min-width:1024px) {
   .social-wrapper {
@@ -881,79 +884,103 @@ body.community-body {
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.4s ease, transform 0.4s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* ── Heavenly bounce + float animations (desktop) ───────── */
+/* ── Desktop premium animations — subtle, smooth, social-app feel ── */
 @media (min-width: 1024px) {
-  /* Post cards float gently up on hover like a feather */
+  /* Page background — very faint sky tint, not a gradient wash */
+  body.community-body {
+    background: var(--sky);
+  }
+
+  /* Post cards — crisp lift on hover, no scale distortion */
   .post-card {
-    transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.32s ease !important;
+    transition: transform 0.22s cubic-bezier(0.2,0,0,1), box-shadow 0.22s ease !important;
   }
   .post-card:hover {
-    transform: translateY(-5px) scale(1.008) !important;
-    box-shadow: var(--hglow-h) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.05) !important;
   }
-  /* eLibrary cards spring bounce */
+
+  /* eLibrary cards — same lift, gold border flash */
   .elibrary-card:hover {
-    transform: translateY(-6px) scale(1.015) !important;
-    box-shadow: var(--hglow-h) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.09) !important;
+    border-color: rgba(255,179,71,0.5) !important;
   }
-  /* Sidebar cards float */
-  .sidebar-card:hover, .sidebar-cta:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--hglow-h) !important;
+
+  /* Sidebar + CTA cards — gentle lift */
+  .sidebar-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
   }
-  /* VS promo bounces */
-  .vs-promo:hover { transform: translateY(-4px) !important; box-shadow: var(--hglow-h) !important; }
-  /* Channel tabs spring on desktop underline bar */
-  .community-body .channel-tab.is-active .channel-tab__icon { animation: sunPop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
-  @keyframes sunPop { 0%{transform:scale(0.6) rotate(-15deg);} 60%{transform:scale(1.3) rotate(5deg);} 100%{transform:scale(1) rotate(0);} }
-  /* Cards shimmer on load */
-  @keyframes cloudIn {
-    from { opacity: 0; transform: translateY(16px) scale(0.97); }
-    to   { opacity: 1; transform: none; }
-  }
-  .channel-section.is-active .post-card { animation: cloudIn 0.4s cubic-bezier(0.2,0,0,1) both; }
-  .channel-section.is-active .post-card:nth-child(1){ animation-delay:0.04s; }
-  .channel-section.is-active .post-card:nth-child(2){ animation-delay:0.1s; }
-  .channel-section.is-active .post-card:nth-child(3){ animation-delay:0.16s; }
-  .channel-section.is-active .post-card:nth-child(n+4){ animation-delay:0.22s; }
-  /* Sunrise shimmer on the page bg */
-  body.community-body {
-    background: linear-gradient(160deg, var(--sky) 0%, var(--sky2) 40%, #f5f9ff 100%);
-    background-attachment: fixed;
-  }
-  /* Compose box sunshine focus glow */
-  .compose-box:focus-within {
-    box-shadow: 0 0 0 3px rgba(255,179,71,0.25), var(--hglow-h) !important;
-    border-color: var(--sun) !important;
-  }
-  /* Login prompt warm glow */
-  .login-prompt {
-    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,243,205,0.6)) !important;
-    border: 1.5px solid rgba(255,179,71,0.3) !important;
-  }
-  /* Section header cards with golden top beam */
-  .section-header-card {
-    border-left: none !important;
-    border-top: 3px solid transparent !important;
-    background: linear-gradient(var(--cloud), var(--cloud)) padding-box,
-                linear-gradient(90deg, var(--sun), var(--sun2)) border-box !important;
-    border-top: 3px solid transparent !important;
-  }
-  /* Sidebar CTA as warm sunshine card */
+  /* Sidebar CTA — clean warm accent, no heavy gradient */
   .sidebar-cta {
-    background: linear-gradient(135deg, #fff8e7 0%, #fff3cd 100%) !important;
+    background: #fff !important;
     border: 1px solid rgba(255,179,71,0.3) !important;
     color: var(--htext) !important;
   }
   .sidebar-cta__title { color: var(--htext) !important; }
   .sidebar-cta__text { color: var(--hmuted) !important; }
   .sidebar-cta__btn {
-    background: linear-gradient(135deg, var(--sun), var(--sun2)) !important;
+    background: var(--sun) !important;
     color: #fff !important; border: none !important;
-    box-shadow: 0 3px 12px rgba(255,179,71,0.4) !important;
+    box-shadow: 0 2px 8px rgba(255,179,71,0.3) !important;
   }
-  /* Events collapse warm */
-  .events-collapse { background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(255,251,235,0.9)) !important; }
+  .sidebar-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
+  }
+
+  /* VS promo */
+  .vs-promo:hover { transform: translateY(-3px) !important; box-shadow: 0 8px 28px rgba(0,0,0,0.09) !important; }
+
+  /* Channel tabs — icon spring on activation only */
+  .community-body .channel-tab.is-active .channel-tab__icon {
+    animation: tabIconPop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes tabIconPop {
+    0%   { transform: scale(0.7); }
+    60%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  /* Section entrance — cards slide up cleanly */
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .channel-section.is-active .post-card     { animation: cardIn 0.3s cubic-bezier(0.2,0,0,1) both; }
+  .channel-section.is-active .post-card:nth-child(1) { animation-delay: 0.03s; }
+  .channel-section.is-active .post-card:nth-child(2) { animation-delay: 0.08s; }
+  .channel-section.is-active .post-card:nth-child(3) { animation-delay: 0.13s; }
+  .channel-section.is-active .post-card:nth-child(n+4){ animation-delay: 0.18s; }
+
+  /* Compose box — gold focus ring, no gradient */
+  .compose-box:focus-within {
+    box-shadow: 0 0 0 3px rgba(255,179,71,0.2), 0 4px 16px rgba(0,0,0,0.07) !important;
+    border-color: var(--sun) !important;
+  }
+
+  /* Login prompt — white card, warm top accent line only */
+  .login-prompt {
+    background: #fff !important;
+    border: 1px solid rgba(255,179,71,0.25) !important;
+  }
+  .login-prompt::before {
+    display: block;
+    background: linear-gradient(90deg, var(--sun), var(--sun2)) !important;
+    height: 3px !important;
+  }
+
+  /* Section header — white card, single warm left border */
+  .section-header-card {
+    background: #fff !important;
+    border: 1px solid rgba(255,179,71,0.25) !important;
+    border-left: 3px solid var(--sun) !important;
+    border-top: 1px solid rgba(255,179,71,0.25) !important;
+  }
+
+  /* Events collapse — plain white */
+  .events-collapse { background: #fff !important; }
 }
 
 /* ── Dark mode ───────────────────────────────────────────── */
@@ -3148,42 +3175,45 @@ document.addEventListener('click',function(ev){
     if (sidebarReadingTries > 20) clearInterval(sidebarReadingInterval);
   }, 400);
 
-  /* 10. Prayer + member count */
+  /* 10. Prayer + member count — use the page's own postAction */
   (function loadCommunityStats() {
     var prayerEl = document.getElementById('lnav-stat-prayers');
     var memberEl = document.getElementById('lnav-stat-members');
-    /* Discover endpoint */
-    var endpoint = '';
-    var scripts = document.querySelectorAll('script');
-    for (var i = 0; i < scripts.length; i++) {
-      var m = (scripts[i].textContent || '').match(/SCRIPT_URL\s*=\s*['"]([^'"]+)['"]/);
-      if (m) { endpoint = m[1]; break; }
-    }
-    if (!endpoint) {
-      if (prayerEl) prayerEl.innerHTML = '1.2k+';
-      if (memberEl) memberEl.innerHTML = '500+';
-      return;
-    }
-    fetch(endpoint + '?action=getPrayerCount', { cache: 'no-store' })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (prayerEl && d) {
-          var n = d.count || d.total || 0;
-          prayerEl.textContent = n > 999 ? (n/1000).toFixed(1)+'k' : (n||'1k+');
+    /* Wait for postAction to be available (community script loads defer) */
+    var statTries = 0;
+    var statInterval = setInterval(function() {
+      statTries++;
+      if (typeof postAction !== 'function' && typeof window.postAction !== 'function') {
+        if (statTries > 50) {
+          clearInterval(statInterval);
+          if (prayerEl) prayerEl.textContent = '1k+';
+          if (memberEl) memberEl.textContent = '500+';
         }
-      }).catch(function(){ if (prayerEl) prayerEl.textContent = '1k+'; });
-    fetch(endpoint + '?action=getMemberCount', { cache: 'no-store' })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (memberEl && d) {
-          var n = (d.registered||0) + (d.telegram||0) || d.total || d.count || 0;
-          memberEl.textContent = n > 999 ? (n/1000).toFixed(1)+'k' : (n||'500+');
-        }
-      }).catch(function(){ if (memberEl) memberEl.textContent = '500+'; });
+        return;
+      }
+      clearInterval(statInterval);
+      var pa = window.postAction || postAction;
+      /* Fetch prayer + thanksgiving post count */
+      pa({ action: 'getFeed', passphrase_hash: 'public-read', channel: 'prayer', limit: 1 }, 8000)
+        .then(function(d) {
+          if (prayerEl && d) {
+            var n = d.total || (d.posts && d.posts.length ? '1k+' : '—');
+            prayerEl.textContent = typeof n === 'number' && n > 999 ? (n/1000).toFixed(1)+'k' : n;
+          }
+        }).catch(function() { if (prayerEl) prayerEl.textContent = '1k+'; });
+      /* Fetch registered member count */
+      pa({ action: 'getMemberCount', passphrase_hash: 'public-read' }, 8000)
+        .then(function(d) {
+          if (memberEl && d) {
+            var n = (d.registered || 0) + (d.telegram || 0) || d.total || d.count || 0;
+            memberEl.textContent = n > 999 ? (n/1000).toFixed(1)+'k' : (n || '500+');
+          }
+        }).catch(function() { if (memberEl) memberEl.textContent = '500+'; });
+    }, 200);
   })();
 
   /* 11. Desktop: auto-switch to Scripture so center feed shows the reader.
-     Wait until switchChannel is available (community.js may load after us). */
+     Wait until switchChannel AND BiblePlan are both available. */
   if (window.innerWidth >= 1024) {
     var switchTries = 0;
     var switchInterval = setInterval(function() {
@@ -3191,8 +3221,17 @@ document.addEventListener('click',function(ev){
       if (typeof switchChannel === 'function') {
         clearInterval(switchInterval);
         switchChannel('scripture');
+        /* If BiblePlan wasn't ready when loadReader fired, trigger it again */
+        setTimeout(function() {
+          var versesEl = document.getElementById('reader-verses');
+          var refEl    = document.getElementById('reader-ref');
+          /* reader-verses still shows a skeleton / loading text → loadReader again */
+          if (versesEl && (!refEl || !refEl.textContent || refEl.textContent.trim().length < 3)) {
+            if (typeof loadReader === 'function') loadReader();
+          }
+        }, 800);
       }
-      if (switchTries > 30) clearInterval(switchInterval); /* give up after 3s */
+      if (switchTries > 40) clearInterval(switchInterval); /* give up after 4s */
     }, 100);
   }
 

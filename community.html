@@ -1331,7 +1331,23 @@ body.community-body {
         <p class="section-desc">Read today's chapter, highlight verses, keep private notes, and discuss it with the community.</p>
       </div>
 
-      <!-- Bible reader — chapter text first, YouVersion link, nav -->
+      <!-- Reading plan band — weekly view, today highlighted, going deeper -->
+      <div class="reading-band is-open" id="reading-band">
+        <button class="reading-band__head" id="reading-band-toggle" aria-expanded="true" aria-controls="reading-band-body">
+          <span class="reading-band__eyebrow">📖 Today's Reading</span>
+          <span class="reading-band__today" id="reading-today-text"><span class="skeleton skeleton--text" style="width:16ch;height:1em;display:inline-block;"></span></span>
+          <span class="reading-band__chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="reading-band__body" id="reading-band-body">
+          <div class="reading-band__inner">
+            <div id="bible-plan-container"></div>
+            <div id="going-deeper-container"></div>
+            <p class="reading-band__foot">Brand new? <a href="start-here.html">Try the 20-day plan first →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bible reader — chapter text, YouVersion link, nav -->
       <div id="scripture-main">
       <div class="reader-card" id="reader-card">
         <div class="reader-card__head">
@@ -1428,21 +1444,7 @@ body.community-body {
         </div></div>
       </div>
 
-      <!-- Reading plan band (collapsible — 20-day plan + going deeper) -->
-      <div class="reading-band" id="reading-band">
-        <button class="reading-band__head" id="reading-band-toggle" aria-expanded="false" aria-controls="reading-band-body">
-          <span class="reading-band__eyebrow">📖 Today's Reading</span>
-          <span class="reading-band__today" id="reading-today-text"><span class="skeleton skeleton--text" style="width:16ch;height:1em;display:inline-block;"></span></span>
-          <span class="reading-band__chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="reading-band__body" id="reading-band-body">
-          <div class="reading-band__inner">
-            <div id="bible-plan-container"></div>
-            <div id="going-deeper-container"></div>
-            <p class="reading-band__foot">Brand new? <a href="start-here.html">Try the 20-day plan first →</a></p>
-          </div>
-        </div>
-      </div>
+      <!-- (reading-band moved to top — see above section header) -->
 
       <!-- Verse Studio: make an animated, shareable KJV verse clip for social media -->
       <div class="vs-block" id="verse-studio">

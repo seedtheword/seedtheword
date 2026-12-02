@@ -79,6 +79,7 @@
 }
 
 /* ── Page base ──────────────────────────────────────────── */
+html { overflow-x: hidden; } /* prevent horizontal scroll from fixed sidebars */
 body.community-body {
   background: var(--comm-bg);
   color: var(--color-text);
@@ -115,6 +116,7 @@ body.community-body {
     /* Indent channel bar to match the center feed column */
     padding-left: 190px;
     padding-right: 240px;
+    box-sizing: border-box;
     justify-content: flex-start;
   }
   [data-theme="dark"] .channel-bar {

@@ -36,41 +36,45 @@
 /* ── Local overrides for social-app feel ────────────────── */
 /* MOBILE (< 1024px): original codex cream palette — warm, clean */
 .community-body {
-  --comm-bg:         var(--color-bg);           /* #FDFBF7 cream */
-  --comm-card:       var(--color-bg-elevated);  /* #FFFFFF */
-  --comm-border:     var(--color-border);       /* #E8E4DF warm */
-  --comm-shadow:     var(--shadow-sm);          /* 0 1px 3px rgba(0,0,0,0.06) */
-  --comm-shadow-hover: var(--shadow-md);        /* 0 4px 16px rgba(0,0,0,0.08) */
+  --comm-bg:         var(--color-bg);
+  --comm-card:       var(--color-bg-elevated);
+  --comm-border:     var(--color-border);
+  --comm-shadow:     var(--shadow-sm);
+  --comm-shadow-hover: var(--shadow-md);
   --comm-active:     var(--color-olive);
   --comm-accent:     var(--color-gold);
-  --comm-radius:     var(--radius-lg);          /* 18px — original rounded */
-  --comm-radius-lg:  var(--radius-xl);          /* 24px */
+  --comm-radius:     var(--radius-lg);
+  --comm-radius-lg:  var(--radius-xl);
+  /* heavenly tokens */
+  --sky:     #F0F8FF; --sky2: #E3F2FD;
+  --sun:     #FFB347; --sun2: #FFCF77; --sun3: #FFF3CD;
+  --cloud:   #FFFFFF;
+  --hborder: rgba(255,179,71,0.22);
+  --hglow:   0 2px 16px rgba(255,179,71,0.14), 0 1px 4px rgba(100,120,180,0.06);
+  --hglow-h: 0 6px 32px rgba(255,179,71,0.24), 0 2px 8px rgba(100,120,180,0.08);
+  --htext:   #3D4A5C;
+  --hmuted:  #7A8FA6;
 }
 [data-theme="dark"] .community-body {
-  --comm-bg:     var(--color-bg);
-  --comm-card:   var(--color-bg-elevated);
-  --comm-border: var(--color-border);
-  --comm-shadow: var(--shadow-sm);
-  --comm-shadow-hover: var(--shadow-md);
+  --comm-bg: var(--color-bg); --comm-card: var(--color-bg-elevated);
+  --comm-border: var(--color-border); --comm-shadow: var(--shadow-sm); --comm-shadow-hover: var(--shadow-md);
+  --sky: #0d1b2a; --sky2: #152032; --sun: #e89850; --sun2: #f0a860; --sun3: #2a2010;
+  --cloud: #1A1E24; --hborder: rgba(232,152,80,0.2);
+  --hglow: 0 4px 24px rgba(232,152,80,0.15), 0 1px 4px rgba(0,0,0,0.3);
+  --hglow-h: 0 8px 36px rgba(232,152,80,0.25), 0 2px 8px rgba(0,0,0,0.4);
+  --htext: #e8e6e3; --hmuted: #7c8490;
 }
 
-/* DESKTOP (≥ 1024px): FB/IG neutral grey palette — dense, modern */
+/* DESKTOP (≥ 1024px): heavenly palette */
 @media (min-width: 1024px) {
   .community-body {
-    --comm-bg:         #F0F2F5;
-    --comm-card:       #FFFFFF;
-    --comm-border:     #E4E6EB;
-    --comm-shadow:     0 1px 2px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
-    --comm-shadow-hover: 0 4px 20px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.08);
-    --comm-radius:     12px;
-    --comm-radius-lg:  16px;
-  }
-  [data-theme="dark"] .community-body {
-    --comm-bg:     #18191A;
-    --comm-card:   #242526;
-    --comm-border: #3A3B3C;
-    --comm-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);
-    --comm-shadow-hover: 0 4px 20px rgba(0,0,0,0.5);
+    --comm-bg:         var(--sky);
+    --comm-card:       var(--cloud);
+    --comm-border:     var(--hborder);
+    --comm-shadow:     var(--hglow);
+    --comm-shadow-hover: var(--hglow-h);
+    --comm-radius:     18px;
+    --comm-radius-lg:  24px;
   }
 }
 
@@ -173,37 +177,139 @@ body.community-body {
 .channel-tab__badge:empty { display: none; }
 @keyframes badgePop { from{transform:scale(0);} to{transform:scale(1);} }
 
-/* ── Layout grid — mobile original, desktop FB 2-col ─────── */
-/* Mobile: original centred single column, cream bg */
+/* ── Layout grid — mobile single-col, desktop 3-col ─────── */
 .social-wrapper { max-width: 1100px; margin: 0 auto; }
 .social-main { max-width: 680px; margin: 0 auto; padding: 1.25rem 1rem; }
 .social-sidebar { display: none; }
+.left-nav { display: none; } /* hidden on mobile */
+
 @media(min-width:1024px) {
-  /* Desktop: FB-style feed + right sidebar */
+  /* 3-column: left-nav | feed | right-sidebar */
   .social-wrapper {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 320px;
-    gap: 0; max-width: 1100px; align-items: start;
-    padding: 0 1rem;
+    grid-template-columns: 220px minmax(0,1fr) 280px;
+    gap: 0; max-width: 1180px; align-items: start;
+    margin: 0 auto; padding: 0 1rem;
   }
+  .left-nav {
+    display: flex; flex-direction: column; gap: 0;
+    position: sticky; top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto; padding: 1.25rem 0.75rem 1.25rem 0;
+    scrollbar-width: none;
+  }
+  .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
     max-width: 640px; margin: 0 auto;
-    padding: 1.25rem 1.25rem 1.25rem 0;
-    min-height: calc(100vh - 60px);
+    padding: 1.25rem 1rem;
+    min-height: calc(100vh - 56px);
   }
   .social-sidebar {
     display: block !important;
     position: sticky; top: 56px;
     height: calc(100vh - 56px);
-    overflow-y: auto; padding: 1.25rem 0 1.25rem 1.25rem;
+    overflow-y: auto;
+    padding: 1.25rem 0 1.25rem 0.75rem;
     scrollbar-width: thin;
-    border-left: 1px solid var(--comm-border);
   }
 }
 @media(min-width:1280px) {
-  .social-wrapper { max-width: 1200px; padding: 0 2rem; grid-template-columns: minmax(0,1fr) 340px; }
-  .social-main { max-width: 700px; padding-right: 1.5rem; }
+  .social-wrapper { max-width: 1300px; grid-template-columns: 240px minmax(0,1fr) 300px; padding: 0 2rem; }
+  .social-main { max-width: 700px; }
 }
+
+/* ── Left nav — desktop only ─────────────────────────────── */
+/* Profile card */
+.left-nav__profile {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 1.1rem 0.5rem 0.9rem;
+  background: var(--comm-card);
+  border: 1px solid var(--comm-border);
+  border-radius: var(--comm-radius-lg);
+  box-shadow: var(--comm-shadow);
+  margin-bottom: 0.6rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+/* sunburst shimmer behind profile */
+.left-nav__profile::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,179,71,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.left-nav__avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sun), var(--sun2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 800;
+  border: 3px solid var(--cloud);
+  box-shadow: 0 0 0 3px rgba(255,179,71,0.3), var(--hglow);
+  margin-bottom: 0.55rem; color: #fff;
+  animation: floatAvatar 4s ease-in-out infinite;
+}
+@keyframes floatAvatar {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.left-nav__name {
+  font-family: var(--font-serif); font-size: 0.9rem; font-weight: 700;
+  color: var(--htext); margin-bottom: 0.12rem;
+}
+.left-nav__sub { font-size: 0.68rem; color: var(--hmuted); font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Nav list */
+.left-nav__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.left-nav__item {
+  display: flex; align-items: center; gap: 0.65rem;
+  width: 100%; padding: 0.68rem 0.85rem;
+  border: none; background: transparent; border-radius: var(--comm-radius);
+  font-size: 0.88rem; font-weight: 600; font-family: var(--font-sans);
+  color: var(--htext); cursor: pointer; text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.14s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+}
+.left-nav__item:hover {
+  background: rgba(255,179,71,0.1);
+  color: #b8700a;
+  transform: translateX(3px);
+}
+.left-nav__item--active {
+  background: linear-gradient(90deg, rgba(255,179,71,0.18), rgba(255,207,119,0.08));
+  color: #c47c00 !important;
+}
+.left-nav__item--active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; border-radius: 3px;
+  background: linear-gradient(to bottom, var(--sun), var(--sun2));
+}
+.left-nav__icon { font-size: 1.1rem; flex-shrink: 0; }
+.left-nav__badge {
+  margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: #e41e3f; color: #fff;
+  font-size: 0.6rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.left-nav__badge:empty { display: none; }
+.left-nav__divider { height: 1px; background: var(--comm-border); margin: 0.5rem 0; border-radius: 1px; }
+.left-nav__list--links .left-nav__item { font-size: 0.82rem; font-weight: 500; color: var(--hmuted); }
+.left-nav__list--links .left-nav__item:hover { color: #b8700a; }
+
+/* Stats strip */
+.left-nav__stats {
+  display: flex; gap: 0; margin-top: 0.5rem;
+  background: var(--comm-card); border: 1px solid var(--comm-border);
+  border-radius: var(--comm-radius); overflow: hidden;
+  box-shadow: var(--comm-shadow);
+}
+.left-nav__stat {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 0.65rem 0.4rem; border-right: 1px solid var(--comm-border);
+}
+.left-nav__stat:last-child { border-right: none; }
+.left-nav__stat-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--htext); }
+.left-nav__stat-label { font-size: 0.58rem; color: var(--hmuted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.1rem; }
 .social-sidebar { display: none; }
 
 /* ── Sidebar cards — clean white boxes ───────────────────── */
@@ -745,6 +851,81 @@ body.community-body {
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.4s ease, transform 0.4s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ── Heavenly bounce + float animations (desktop) ───────── */
+@media (min-width: 1024px) {
+  /* Post cards float gently up on hover like a feather */
+  .post-card {
+    transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.32s ease !important;
+  }
+  .post-card:hover {
+    transform: translateY(-5px) scale(1.008) !important;
+    box-shadow: var(--hglow-h) !important;
+  }
+  /* eLibrary cards spring bounce */
+  .elibrary-card:hover {
+    transform: translateY(-6px) scale(1.015) !important;
+    box-shadow: var(--hglow-h) !important;
+  }
+  /* Sidebar cards float */
+  .sidebar-card:hover, .sidebar-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hglow-h) !important;
+  }
+  /* VS promo bounces */
+  .vs-promo:hover { transform: translateY(-4px) !important; box-shadow: var(--hglow-h) !important; }
+  /* Channel tabs spring on desktop underline bar */
+  .community-body .channel-tab.is-active .channel-tab__icon { animation: sunPop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes sunPop { 0%{transform:scale(0.6) rotate(-15deg);} 60%{transform:scale(1.3) rotate(5deg);} 100%{transform:scale(1) rotate(0);} }
+  /* Cards shimmer on load */
+  @keyframes cloudIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  .channel-section.is-active .post-card { animation: cloudIn 0.4s cubic-bezier(0.2,0,0,1) both; }
+  .channel-section.is-active .post-card:nth-child(1){ animation-delay:0.04s; }
+  .channel-section.is-active .post-card:nth-child(2){ animation-delay:0.1s; }
+  .channel-section.is-active .post-card:nth-child(3){ animation-delay:0.16s; }
+  .channel-section.is-active .post-card:nth-child(n+4){ animation-delay:0.22s; }
+  /* Sunrise shimmer on the page bg */
+  body.community-body {
+    background: linear-gradient(160deg, var(--sky) 0%, var(--sky2) 40%, #f5f9ff 100%);
+    background-attachment: fixed;
+  }
+  /* Compose box sunshine focus glow */
+  .compose-box:focus-within {
+    box-shadow: 0 0 0 3px rgba(255,179,71,0.25), var(--hglow-h) !important;
+    border-color: var(--sun) !important;
+  }
+  /* Login prompt warm glow */
+  .login-prompt {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,243,205,0.6)) !important;
+    border: 1.5px solid rgba(255,179,71,0.3) !important;
+  }
+  /* Section header cards with golden top beam */
+  .section-header-card {
+    border-left: none !important;
+    border-top: 3px solid transparent !important;
+    background: linear-gradient(var(--cloud), var(--cloud)) padding-box,
+                linear-gradient(90deg, var(--sun), var(--sun2)) border-box !important;
+    border-top: 3px solid transparent !important;
+  }
+  /* Sidebar CTA as warm sunshine card */
+  .sidebar-cta {
+    background: linear-gradient(135deg, #fff8e7 0%, #fff3cd 100%) !important;
+    border: 1px solid rgba(255,179,71,0.3) !important;
+    color: var(--htext) !important;
+  }
+  .sidebar-cta__title { color: var(--htext) !important; }
+  .sidebar-cta__text { color: var(--hmuted) !important; }
+  .sidebar-cta__btn {
+    background: linear-gradient(135deg, var(--sun), var(--sun2)) !important;
+    color: #fff !important; border: none !important;
+    box-shadow: 0 3px 12px rgba(255,179,71,0.4) !important;
+  }
+  /* Events collapse warm */
+  .events-collapse { background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(255,251,235,0.9)) !important; }
+}
+
 /* ── Dark mode ───────────────────────────────────────────── */
 [data-theme="dark"] .cta-card { background: linear-gradient(145deg, #1a3028 0%, #0f1f18 100%); }
 [data-theme="dark"] .sidebar-cta { background: linear-gradient(145deg, #1a3028 0%, #0f1f18 100%); }
@@ -858,6 +1039,51 @@ body.community-body {
 </nav>
 
 <div class="social-wrapper">
+  <!-- ── Left nav sidebar (desktop only) ─────────────────── -->
+  <nav class="left-nav" aria-label="Community navigation">
+    <!-- Profile card -->
+    <div class="left-nav__profile" id="left-nav-profile">
+      <div class="left-nav__avatar" id="left-nav-avatar">🌟</div>
+      <div class="left-nav__name" id="left-nav-name">Welcome</div>
+      <div class="left-nav__sub" id="left-nav-sub">Community member</div>
+    </div>
+    <!-- Nav items — clicking mirrors the channel bar -->
+    <ul class="left-nav__list">
+      <li><button class="left-nav__item left-nav__item--active" data-channel="home" onclick="switchChannel('home')">
+        <span class="left-nav__icon">🏠</span><span>Home</span>
+        <span class="left-nav__badge" id="lnav-badge-home"></span>
+      </button></li>
+      <li><button class="left-nav__item" data-channel="scripture" onclick="switchChannel('scripture')">
+        <span class="left-nav__icon">📖</span><span>Scripture</span>
+        <span class="left-nav__badge" id="lnav-badge-scripture"></span>
+      </button></li>
+      <li><button class="left-nav__item" data-channel="prayer" onclick="switchChannel('prayer')">
+        <span class="left-nav__icon">🙏</span><span>Prayer</span>
+        <span class="left-nav__badge" id="lnav-badge-prayer"></span>
+      </button></li>
+      <li><button class="left-nav__item" data-channel="library" onclick="switchChannel('library')">
+        <span class="left-nav__icon">📚</span><span>eLibrary</span>
+        <span class="left-nav__badge" id="lnav-badge-library"></span>
+      </button></li>
+      <li><button class="left-nav__item" data-channel="friends" onclick="switchChannel('friends')">
+        <span class="left-nav__icon">✨</span><span>Friends</span>
+        <span class="left-nav__badge" id="lnav-badge-friends"></span>
+      </button></li>
+    </ul>
+    <!-- Ministry links -->
+    <div class="left-nav__divider"></div>
+    <ul class="left-nav__list left-nav__list--links">
+      <li><a class="left-nav__item" href="connect.html"><span class="left-nav__icon">💌</span><span>Connect</span></a></li>
+      <li><a class="left-nav__item" href="news.html"><span class="left-nav__icon">📰</span><span>News</span></a></li>
+      <li><a class="left-nav__item" href="start-here.html"><span class="left-nav__icon">🌱</span><span>Start Here</span></a></li>
+    </ul>
+    <!-- Community pulse stats -->
+    <div class="left-nav__stats" id="left-nav-stats">
+      <div class="left-nav__stat"><span class="left-nav__stat-num" id="lnav-stat-posts">—</span><span class="left-nav__stat-label">Posts</span></div>
+      <div class="left-nav__stat"><span class="left-nav__stat-num" id="lnav-stat-members">—</span><span class="left-nav__stat-label">Members</span></div>
+    </div>
+  </nav>
+
   <main class="social-main">
     <section class="channel-section is-active" id="channel-home">
       <!-- Home hero — Today's Reading leads, with a soft activity summary below -->
@@ -2708,12 +2934,23 @@ document.addEventListener('click',function(ev){
       item.style.color = active ? 'var(--color-gold)' : '';
     });
   }
+  /* Sync left nav items */
+  function syncLeftNav(channel) {
+    document.querySelectorAll('.left-nav__item[data-channel]').forEach(function(btn) {
+      btn.classList.toggle('left-nav__item--active', btn.getAttribute('data-channel') === channel);
+    });
+    document.querySelectorAll('.channel-tab').forEach(function(tab) {
+      tab.classList.toggle('is-active', tab.getAttribute('data-channel') === channel);
+      tab.setAttribute('aria-selected', tab.getAttribute('data-channel') === channel ? 'true' : 'false');
+    });
+  }
   /* Patch into switchChannel if it exists */
   if (typeof switchChannel === 'function') {
     var origSwitch = switchChannel;
     window.switchChannel = function(ch) {
       origSwitch(ch);
       syncBottomNav(ch);
+      syncLeftNav(ch);
     };
   }
 
@@ -2729,6 +2966,18 @@ document.addEventListener('click',function(ev){
     });
     composeObserver.observe(composeBox, { attributes: true, attributeFilter: ['style'] });
   }
+
+  /* 8. Populate left-nav profile from session */
+  document.addEventListener('stw:session', function(e) {
+    var s = e && e.detail;
+    if (!s) return;
+    var av = document.getElementById('left-nav-avatar');
+    var nm = document.getElementById('left-nav-name');
+    var sb = document.getElementById('left-nav-sub');
+    if (av) av.textContent = (s.name || '?').charAt(0).toUpperCase();
+    if (nm) nm.textContent = s.name || 'Member';
+    if (sb) sb.textContent = s.role === 'admin' ? 'Admin' : s.role === 'super' ? 'Super Admin' : 'Community Member';
+  });
 })();
 </script>
 </body>

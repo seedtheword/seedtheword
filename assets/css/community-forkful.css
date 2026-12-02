@@ -880,3 +880,290 @@
   .verse-actions { animation: none; }
   .note-modal__sheet { animation: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   DESKTOP LAYOUT CONSTRAINTS — tasks 2-4
+   All channel content must stay within the center column.
+   ═══════════════════════════════════════════════════════════ */
+@media (min-width: 1024px) {
+
+  /* ── Every channel section is box-constrained ───────────── */
+  .community-body .channel-section,
+  .community-body .channel-section * { max-width: 100%; box-sizing: border-box; }
+
+  /* ── eLibrary tab: grid fills column, no overflow ─────────── */
+  .community-body .elibrary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .community-body .elibrary-card {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .community-body .elibrary-card__icon-image img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--comm-radius);
+  }
+
+  /* ── Friends tab: listen shelf, store grid, constrain ─────── */
+  .community-body .friends-section {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .community-body .friends-section .listen-layout,
+  .community-body .friends-section .store-layout {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .community-body .friends-section .listen-shelf__scroll {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .community-body .friends-section .store-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    max-width: 100%;
+  }
+  .community-body .friends-section .listen-hero {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .community-body .friends-section .listen-card {
+    min-width: 170px;
+    max-width: 210px;
+    flex-shrink: 0;
+  }
+
+  /* ── Prayer tab: feed full width, compose full width ───────── */
+  .community-body #prayer-posts-feed {
+    width: 100%;
+    max-width: 100%;
+    max-height: none; /* let it scroll naturally on desktop */
+  }
+  .community-body #prayer-compose {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ── Post cards on desktop: crisp lift, gold border flash ──── */
+  .community-body .post-card {
+    transition: transform 0.22s cubic-bezier(0.2,0,0,1),
+                box-shadow 0.22s ease,
+                border-color 0.2s ease;
+    will-change: transform;
+  }
+  .community-body .post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+    border-color: rgba(255,179,71,0.4);
+  }
+  /* Action buttons: bigger tap area, hover glow */
+  .community-body .post-card__action {
+    border-radius: 10px;
+    padding: 0.6rem 0.5rem;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .community-body .post-card__action:hover {
+    background: rgba(255,179,71,0.1);
+    color: var(--sun, #FFB347);
+    transform: scale(1.05);
+  }
+  .community-body .post-card__action:active { transform: scale(0.95); }
+  .community-body .post-card__action.is-liked { color: var(--sun, #FFB347); }
+  .community-body .post-card__action.is-liked svg { fill: var(--sun, #FFB347); stroke: var(--sun, #FFB347); }
+
+  /* Avatar pulse on hover */
+  .community-body .post-card:hover .post-card__avatar {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px rgba(255,179,71,0.25);
+  }
+  .community-body .post-card__avatar {
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1),
+                box-shadow 0.2s ease;
+  }
+
+  /* ── Compose box: glass feel, gold ring on focus ──────────── */
+  .community-body .compose-box {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .community-body .compose-box:focus-within {
+    border-color: var(--sun, #FFB347);
+    box-shadow: 0 0 0 3px rgba(255,179,71,0.18), 0 4px 16px rgba(0,0,0,0.07);
+  }
+  .community-body .compose-box__input {
+    border-radius: 999px;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(4px);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .community-body .compose-box__input:focus {
+    background: #fff;
+    border-color: var(--sun, #FFB347);
+  }
+  .community-body .compose-box__post-btn {
+    background: linear-gradient(135deg, var(--sun, #FFB347), #e89830);
+    box-shadow: 0 2px 10px rgba(255,179,71,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .community-body .compose-box__post-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255,179,71,0.5);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MOBILE SYNC — task 5
+   Cream palette, codex card styles, smooth interactions.
+   Applied at < 1024px so mobile feels as premium as desktop.
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  /* Post cards: clean white, warm shadow, slight lift */
+  .community-body .post-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .community-body .post-card:active {
+    transform: scale(0.99);
+  }
+  /* Action bar: evenly spaced, gold active */
+  .community-body .post-card__action {
+    flex: 1; justify-content: center;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+  }
+  .community-body .post-card__action:active {
+    background: var(--color-gold-soft);
+    color: var(--color-gold);
+  }
+  .community-body .post-card__action.is-liked { color: var(--color-gold); }
+
+  /* Compose box: pill input, warm focus */
+  .community-body .compose-box {
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+  .community-body .compose-box:focus-within {
+    border-color: var(--color-gold);
+    box-shadow: var(--shadow-glow), var(--shadow-sm);
+  }
+  .community-body .compose-box__input {
+    border-radius: 999px;
+    background: var(--color-bg-subtle);
+  }
+  .community-body .compose-box__post-btn {
+    background: var(--color-gold);
+    border-radius: 999px;
+  }
+
+  /* Section header: left gold border */
+  .community-body .section-header-card {
+    border-left: 3px solid var(--color-gold) !important;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+  }
+
+  /* Login prompt: warm gradient */
+  .community-body .login-prompt {
+    background: linear-gradient(135deg, var(--color-olive-soft), var(--color-gold-soft));
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* VS promo: codex card with warm left accent */
+  .community-body .vs-promo {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-gold);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Stories rail: smooth scroll, no scrollbar */
+  .community-body .stories-rail {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* eLibrary: 2-col on wider phones */
+  @media (min-width: 500px) {
+    .community-body .elibrary-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Category tiles: 2-col grid, square aspect */
+  .community-body .fk-tiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+  .community-body .fk-tile {
+    border-radius: var(--radius-lg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .community-body .fk-tile:active {
+    transform: scale(0.97);
+  }
+
+  /* Prayer filter: pill toggle, same as before */
+  .community-body .prayer-filter {
+    background: var(--color-bg-subtle);
+    border-radius: 999px;
+  }
+  .community-body .prayer-filter__btn.is-active {
+    background: var(--color-olive);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(44,74,62,0.3);
+  }
+
+  /* Groups block: clean card */
+  .community-body .groups-block {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .community-body .group-card:active {
+    transform: scale(0.98);
+  }
+
+  /* Comment bubbles: cream bg, olive author */
+  .community-body .comment__bubble {
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-md);
+  }
+  .community-body .comment__author { color: var(--color-olive); }
+
+  /* Bottom nav: cream glass */
+  .community-body .bottom-nav {
+    background: rgba(253,251,247,0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -2px 12px rgba(44,74,62,0.06);
+  }
+  .community-body .bottom-nav__item:hover,
+  .community-body .bottom-nav__item:active {
+    color: var(--color-gold);
+  }
+
+  /* Section entrance animation: clean fade-up */
+  .community-body .channel-section.is-active {
+    animation: mobileSectionIn 0.28s cubic-bezier(0.2,0,0,1) both;
+  }
+  @keyframes mobileSectionIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+}

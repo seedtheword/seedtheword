@@ -181,43 +181,37 @@ body.community-body {
 .channel-tab__badge:empty { display: none; }
 @keyframes badgePop { from{transform:scale(0);} to{transform:scale(1);} }
 
-/* ── Layout — mobile base, desktop overridden below ─────── */
-.social-wrapper { width: 100%; } /* no max-width — fixed sidebars go edge-to-edge */
+/* ── Layout — mobile base ───────────────────────────────── */
+.social-wrapper { width: 100%; }
 .social-main { max-width: 680px; margin: 0 auto; padding: 1.25rem 1rem; }
 .left-nav { display: none; }
-/* sidebar hidden on mobile only */
-@media(max-width:1023px) {
-  .social-sidebar { display: none; }
-}
+@media(max-width:1023px) { .social-sidebar { display: none; } }
 
+/* ── Desktop 3-col: fixed sidebars, padded center ───────── */
 @media(min-width:1024px) {
-  /* social-main takes full width, then padding creates space for fixed sidebars */
+  body.community-body { overflow-x: hidden; }
+
+  /* Wrapper is just a full-width block — sidebars are fixed */
+  .social-wrapper { display: block; width: 100%; box-sizing: border-box; margin: 0; }
+
+  /* Center feed: full width with inset padding that clears both sidebars */
   .social-main {
+    display: block !important;
+    width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
-    /* Pad inward so content clears both fixed sidebars */
-    padding-left: calc(190px + 1.5rem) !important;
-    padding-right: calc(240px + 1.5rem) !important;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    width: 100% !important;
     box-sizing: border-box !important;
+    padding: 1rem calc(240px + 1.5rem) 1rem calc(190px + 1.5rem) !important;
+    overflow-x: hidden;
   }
-  .social-wrapper { margin: 0; }
-  body.community-body { overflow-x: hidden; }
-}
 
-@media(min-width:1024px) {
-  /* 3-col: fixed sidebars + fluid center */
-  .social-wrapper {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-  }
+  /* Every channel section inherits social-main width — ensure no overflow */
+  .channel-section { width: 100%; box-sizing: border-box; }
+
+  /* Left nav — fixed, full-height sticky */
   .left-nav {
     display: flex; flex-direction: column; gap: 0;
-    position: fixed;
-    top: 132px; left: 0;
+    position: fixed; top: 132px; left: 0; z-index: 10;
     width: 190px;
     max-height: calc(100vh - 132px);
     overflow-y: auto; overflow-x: hidden;
@@ -225,25 +219,14 @@ body.community-body {
     scrollbar-width: none;
     border-right: 1px solid var(--comm-border);
     box-sizing: border-box;
-    z-index: 10;
     background: var(--comm-bg, #F0F8FF);
   }
   .left-nav::-webkit-scrollbar { display: none; }
-  /* social-main: full viewport width, padding clears the fixed sidebars */
-  .social-main {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding-left: calc(190px + 1.5rem) !important;
-    padding-right: calc(240px + 1.5rem) !important;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    overflow-x: hidden;
-  }
+
+  /* Right sidebar — fixed, full-height */
   .social-sidebar {
     display: block !important;
-    position: fixed;
-    top: 132px; right: 0;
+    position: fixed; top: 132px; right: 0; z-index: 10;
     width: 240px;
     max-height: calc(100vh - 132px);
     overflow-y: auto; overflow-x: hidden;
@@ -251,21 +234,46 @@ body.community-body {
     scrollbar-width: thin;
     border-left: 1px solid var(--comm-border);
     box-sizing: border-box;
-    z-index: 10;
     background: var(--comm-bg, #F0F8FF);
   }
   .social-sidebar::-webkit-scrollbar { width: 4px; }
   .social-sidebar::-webkit-scrollbar-thumb { background: var(--comm-border); border-radius: 2px; }
+
+  /* Footer: add margin so it clears both fixed sidebars */
+  .site-footer {
+    margin-left: 190px !important;
+    margin-right: 240px !important;
+    width: calc(100% - 190px - 240px) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* eLibrary grid: constrain to available column width */
+  .elibrary-grid {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Friends shelf: constrain cards to column */
+  .listen-shelf, .store-grid, .friends-search {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  .friends-section { max-width: 100%; overflow-x: hidden; }
 }
+
 @media(min-width:1280px) {
-  .left-nav  { width: 220px; }
-  .social-main { padding-left: calc(220px + 1.5rem) !important; padding-right: calc(270px + 1.5rem) !important; }
+  .left-nav { width: 220px; }
+  .social-main { padding: 1rem calc(270px + 1.5rem) 1rem calc(220px + 1.5rem) !important; }
   .social-sidebar { width: 270px; }
+  .site-footer { margin-left: 220px !important; margin-right: 270px !important; width: calc(100% - 220px - 270px) !important; }
 }
 @media(min-width:1440px) {
-  .left-nav  { width: 240px; }
-  .social-main { padding-left: calc(240px + 1.5rem) !important; padding-right: calc(300px + 1.5rem) !important; }
+  .left-nav { width: 240px; }
+  .social-main { padding: 1rem calc(300px + 1.5rem) 1rem calc(240px + 1.5rem) !important; }
   .social-sidebar { width: 300px; }
+  .site-footer { margin-left: 240px !important; margin-right: 300px !important; width: calc(100% - 240px - 300px) !important; }
 }
 /* Profile card */
 .left-nav__profile {

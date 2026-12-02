@@ -194,6 +194,8 @@ body.community-body {
   /* Reset mobile social-main constraints — desktop uses margins instead */
   .social-main { max-width: none !important; margin: 0 !important; }
   .social-wrapper { margin: 0; }
+  /* Prevent body-level overflow that could misalign fixed sidebars */
+  body.community-body { overflow-x: hidden; }
 }
 
 @media(min-width:1024px) {
@@ -224,7 +226,7 @@ body.community-body {
     margin-right: 240px;
     width: calc(100% - 190px - 240px);
     min-width: 0;
-    padding: 1rem 1.25rem;
+    padding: 1rem 1.5rem 1rem 1.5rem;
     box-sizing: border-box;
     overflow-x: hidden;
   }

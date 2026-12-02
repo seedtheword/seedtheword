@@ -187,21 +187,21 @@ body.community-body {
   /* 3-column: left-nav | feed | right-sidebar */
   .social-wrapper {
     display: grid;
-    grid-template-columns: 220px minmax(0,1fr) 280px;
-    gap: 0; max-width: 1180px; align-items: start;
+    grid-template-columns: 200px minmax(0,1fr) 260px;
+    gap: 0; max-width: 1240px; align-items: start;
     margin: 0 auto; padding: 0 1rem;
   }
   .left-nav {
     display: flex; flex-direction: column; gap: 0;
     position: sticky; top: 56px;
     height: calc(100vh - 56px);
-    overflow-y: auto; padding: 1.25rem 0.75rem 1.25rem 0;
+    overflow-y: auto; padding: 1.25rem 0.5rem 1.25rem 0;
     scrollbar-width: none;
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    max-width: 640px; margin: 0 auto;
-    padding: 1.25rem 1rem;
+    max-width: 620px; margin: 0 auto;
+    padding: 1.25rem 0.75rem;
     min-height: calc(100vh - 56px);
   }
   .social-sidebar {
@@ -209,13 +209,13 @@ body.community-body {
     position: sticky; top: 56px;
     height: calc(100vh - 56px);
     overflow-y: auto;
-    padding: 1.25rem 0 1.25rem 0.75rem;
+    padding: 1.25rem 0 1.25rem 0.6rem;
     scrollbar-width: thin;
   }
 }
 @media(min-width:1280px) {
-  .social-wrapper { max-width: 1300px; grid-template-columns: 240px minmax(0,1fr) 300px; padding: 0 2rem; }
-  .social-main { max-width: 700px; }
+  .social-wrapper { max-width: 1400px; grid-template-columns: 240px minmax(0,1fr) 300px; padding: 0 2rem; }
+  .social-main { max-width: 720px; }
 }
 
 /* ── Left nav — desktop only ─────────────────────────────── */
@@ -329,7 +329,7 @@ body.community-body {
 .left-nav__stat:last-child { border-right: none; }
 .left-nav__stat-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--htext); line-height: 1.2; }
 .left-nav__stat-label { font-size: 0.56rem; color: var(--hmuted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.1rem; text-align: center; }
-.social-sidebar { display: none; }
+/* .social-sidebar hidden on mobile only — desktop override is in the @media block above */
 
 /* ── Sidebar cards — clean white boxes ───────────────────── */
 .sidebar-card {
@@ -3043,65 +3043,92 @@ document.addEventListener('click',function(ev){
     composeObserver.observe(composeBox, { attributes: true, attributeFilter: ['style'] });
   }
 
-  /* 8. Populate left-nav profile from session */
-  document.addEventListener('stw:session', function(e) {
-    var s = e && e.detail;
-    var signin = document.getElementById('left-nav-signin');
+  /* 8. Populate left-nav profile from session — read STW_Auth directly */
+  function populateLeftNav() {
+    var s = (window.STW_Auth && STW_Auth.getSession) ? STW_Auth.getSession() : null;
+    var signin   = document.getElementById('left-nav-signin');
     var settings = document.getElementById('left-nav-settings');
-    if (!s) {
-      if (signin) signin.style.display = 'inline-flex';
+    var nm       = document.getElementById('left-nav-name');
+    var sb       = document.getElementById('left-nav-sub');
+    var init     = document.getElementById('left-nav-avatar-initials');
+    var img      = document.getElementById('left-nav-avatar-img');
+    if (!s || !s.name) {
+      if (signin)   signin.style.display   = 'inline-flex';
       if (settings) settings.style.display = 'none';
       return;
     }
     /* Show settings, hide sign-in */
-    if (signin) signin.style.display = 'none';
+    if (signin)   signin.style.display   = 'none';
     if (settings) settings.style.display = 'inline-flex';
-    /* Avatar: photo if available, else initials */
-    var img = document.getElementById('left-nav-avatar-img');
-    var init = document.getElementById('left-nav-avatar-initials');
-    var nm = document.getElementById('left-nav-name');
-    var sb = document.getElementById('left-nav-sub');
-    var initials = (s.name || '?').split(' ').map(function(w){return w.charAt(0).toUpperCase();}).slice(0,2).join('');
+    /* Avatar */
+    var initials = (s.name || '?').split(' ').map(function(w){ return w.charAt(0).toUpperCase(); }).slice(0,2).join('');
     if (init) init.textContent = initials;
-    if (img && s.photo_url) {
-      img.src = s.photo_url;
-      img.style.display = 'block';
+    var pic = s.profilePicUrl || s.profilePic || '';
+    if (img && pic) {
+      img.src = pic; img.style.display = 'block';
       if (init) init.style.display = 'none';
     }
-    if (nm) nm.textContent = s.name || 'Member';
-    if (sb) sb.textContent = s.role === 'admin' ? 'Admin' : s.role === 'super' ? 'Super Admin' : 'Community Member';
-  });
+    if (nm) nm.textContent = (s.name || 'Member').split(' ')[0]; /* first name only */
+    var roleMap = { admin: 'Admin', super_admin: 'Super Admin', super: 'Super Admin' };
+    if (sb) sb.textContent = roleMap[(s.role||'').toLowerCase()] || 'Community Member';
+  }
+  /* Run once nav-auth has had a chance to init (it runs synchronously in DOMContentLoaded) */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', populateLeftNav);
+  } else {
+    populateLeftNav();
+  }
+  /* Also re-run after any rehydration */
+  window.addEventListener('stwSessionRefreshed', populateLeftNav);
 
-  /* 9. Sidebar: Today's Reading — mirrors the hero ref */
-  var heroRef = document.getElementById('hero-reading-ref');
-  var heroYV  = document.getElementById('hero-reading-yv');
-  var sidebarReading = document.getElementById('sidebar-reading-content');
-  if (sidebarReading && heroRef) {
-    var refObserver = new MutationObserver(function() {
-      var refText = heroRef.textContent.trim();
-      if (refText && refText.length > 2 && sidebarReading) {
-        var yvHref = heroYV ? heroYV.href : 'https://www.bible.com/';
-        sidebarReading.innerHTML = '<div style="margin-bottom:0.5rem;">' +
-          '<div style="font-family:var(--font-serif);font-size:1.15rem;font-weight:700;color:var(--htext,var(--color-text));letter-spacing:-0.01em;">' + refText + '</div>' +
-          '<div style="font-size:0.72rem;color:var(--hmuted,var(--color-text-muted));margin-top:0.1rem;font-family:var(--font-mono);">Today\'s chapter</div>' +
-          '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:0.35rem;">' +
-          '<button onclick="switchChannel(\'scripture\')" style="display:flex;align-items:center;gap:0.4rem;width:100%;padding:0.52rem 0.8rem;background:linear-gradient(135deg,var(--sun,#FFB347),var(--sun2,#FFCF77));color:#fff;border:none;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;font-family:var(--font-sans);">📖 Open Discuss Scripture</button>' +
-          '<a href="' + yvHref + '" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.4rem;padding:0.46rem 0.8rem;border:1.5px solid var(--comm-border,#E8E4DF);border-radius:999px;font-size:0.76rem;font-weight:600;color:var(--htext,var(--color-text));text-decoration:none;justify-content:center;font-family:var(--font-sans);">↗ Open in YouVersion</a>' +
-          '</div>';
-        refObserver.disconnect();
-      }
-    });
-    refObserver.observe(heroRef, { childList: true, subtree: true, characterData: true });
+  /* 9. Sidebar: Today's Reading — read the bible-plan container directly */
+  function populateSidebarReading() {
+    var sidebarReading = document.getElementById('sidebar-reading-content');
+    if (!sidebarReading) return;
+    /* Get today's reference from the reading plan data the page already loaded */
+    var refText = '';
+    var yvHref  = 'https://www.bible.com/';
+    /* Try the hero reading ref (populated by bible-plan.js) */
+    var heroRef = document.getElementById('hero-reading-ref');
+    if (heroRef) refText = heroRef.textContent.replace(/\s+/g, ' ').trim();
+    /* Also try the reading band text */
+    if (!refText || refText.length < 3) {
+      var bandText = document.getElementById('reading-today-text');
+      if (bandText) refText = bandText.textContent.replace(/\s+/g, ' ').trim();
+    }
+    /* YouVersion href from the hero */
+    var heroYV = document.getElementById('hero-reading-yv');
+    if (heroYV && heroYV.href && heroYV.href !== location.href) yvHref = heroYV.href;
+    if (!refText || refText.length < 3) return; /* not ready yet */
+    sidebarReading.innerHTML =
+      '<div style="margin-bottom:0.65rem;">' +
+        '<div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--htext,#3D4A5C);letter-spacing:-0.02em;line-height:1.1;">' + refText + '</div>' +
+        '<div style="font-size:0.68rem;color:var(--hmuted,#7A8FA6);margin-top:0.15rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;">Today\'s chapter</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:0.4rem;">' +
+        '<button onclick="switchChannel(\'scripture\')" style="display:flex;align-items:center;justify-content:center;gap:0.4rem;width:100%;padding:0.55rem 0.8rem;background:linear-gradient(135deg,#FFB347,#FFCF77);color:#fff;border:none;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;font-family:var(--font-sans);box-shadow:0 2px 8px rgba(255,179,71,0.35);">📖 Open Discuss Scripture</button>' +
+        '<a href="' + yvHref + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:0.35rem;padding:0.48rem 0.8rem;border:1.5px solid rgba(255,179,71,0.3);border-radius:999px;font-size:0.76rem;font-weight:600;color:#b8700a;text-decoration:none;font-family:var(--font-sans);">↗ Open in YouVersion</a>' +
+      '</div>';
   }
 
-  /* 10. Prayer + member count — load live Telegram stats */
+  /* Poll every 400ms for up to 8s until the reading ref is populated */
+  var sidebarReadingTries = 0;
+  var sidebarReadingInterval = setInterval(function() {
+    sidebarReadingTries++;
+    var heroRef = document.getElementById('hero-reading-ref');
+    var refText = heroRef ? heroRef.textContent.replace(/\s+/g,'').trim() : '';
+    if (refText.length > 2) {
+      populateSidebarReading();
+      clearInterval(sidebarReadingInterval);
+    }
+    if (sidebarReadingTries > 20) clearInterval(sidebarReadingInterval);
+  }, 400);
+
+  /* 10. Prayer + member count */
   (function loadCommunityStats() {
     var prayerEl = document.getElementById('lnav-stat-prayers');
     var memberEl = document.getElementById('lnav-stat-members');
-    /* Registered member count from our Apps Script */
-    var appsScriptUrl = document.querySelector('script[src*="macros"]') ? null : null;
-    /* Try to get counts from the feed action (we know the endpoint) */
+    /* Discover endpoint */
     var endpoint = '';
     var scripts = document.querySelectorAll('script');
     for (var i = 0; i < scripts.length; i++) {
@@ -3109,34 +3136,26 @@ document.addEventListener('click',function(ev){
       if (m) { endpoint = m[1]; break; }
     }
     if (!endpoint) {
-      /* Fallback: show static known Telegram count + site registrations */
-      if (prayerEl) prayerEl.innerHTML = '<span title="Total prayers posted">1.2k+</span>';
-      if (memberEl) memberEl.innerHTML = '<span title="Community members">500+</span>';
+      if (prayerEl) prayerEl.innerHTML = '1.2k+';
+      if (memberEl) memberEl.innerHTML = '500+';
       return;
     }
-    /* Fetch prayer count */
     fetch(endpoint + '?action=getPrayerCount', { cache: 'no-store' })
       .then(function(r){ return r.json(); })
       .then(function(d){
-        if (prayerEl && d && (d.count || d.total)) {
+        if (prayerEl && d) {
           var n = d.count || d.total || 0;
-          prayerEl.textContent = n > 999 ? (n/1000).toFixed(1) + 'k' : String(n);
+          prayerEl.textContent = n > 999 ? (n/1000).toFixed(1)+'k' : (n||'1k+');
         }
-      }).catch(function(){
-        if (prayerEl) prayerEl.textContent = '1k+';
-      });
-    /* Fetch member count (registered + Telegram) */
+      }).catch(function(){ if (prayerEl) prayerEl.textContent = '1k+'; });
     fetch(endpoint + '?action=getMemberCount', { cache: 'no-store' })
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (memberEl && d) {
-          var n = (d.registered || 0) + (d.telegram || 0);
-          if (!n) n = d.total || d.count || 0;
-          memberEl.textContent = n > 999 ? (n/1000).toFixed(1) + 'k' : String(n || '500+');
+          var n = (d.registered||0) + (d.telegram||0) || d.total || d.count || 0;
+          memberEl.textContent = n > 999 ? (n/1000).toFixed(1)+'k' : (n||'500+');
         }
-      }).catch(function(){
-        if (memberEl) memberEl.textContent = '500+';
-      });
+      }).catch(function(){ if (memberEl) memberEl.textContent = '500+'; });
   })();
 
   /* 11. Desktop: on page load, if viewport ≥ 1024px switch to Scripture channel

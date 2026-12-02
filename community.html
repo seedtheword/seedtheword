@@ -184,52 +184,49 @@ body.community-body {
 .left-nav { display: none; } /* hidden on mobile */
 
 @media(min-width:1024px) {
-  /* 3-column: left-nav | feed | right-sidebar
-     Use auto columns so they flex at smaller desktop widths */
   .social-wrapper {
     display: grid;
-    grid-template-columns: 190px minmax(0,1fr) 240px;
+    grid-template-columns: 190px 1fr 240px;
     gap: 0;
-    max-width: 100%;
-    align-items: start;
-    margin: 0;
-    padding: 0;
-    /* Stretch full-width, not constrained by a wrapper max-width */
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-items: start;
+    overflow: hidden;
   }
   .left-nav {
     display: flex; flex-direction: column; gap: 0;
     position: sticky; top: 56px;
     height: calc(100vh - 56px);
-    overflow-y: auto; padding: 1rem 0.5rem 1rem 1rem;
+    overflow-y: auto; overflow-x: hidden;
+    padding: 1rem 0.5rem 1rem 0.75rem;
     scrollbar-width: none;
-    min-width: 0;
     border-right: 1px solid var(--comm-border);
+    min-width: 0; box-sizing: border-box;
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    max-width: none; margin: 0;
-    padding: 1.25rem 0.75rem;
+    max-width: none; width: 100%; margin: 0;
+    padding: 1rem 0.75rem;
     min-height: calc(100vh - 56px);
-    min-width: 0;
+    min-width: 0; box-sizing: border-box; overflow-x: hidden;
   }
   .social-sidebar {
     display: block !important;
     position: sticky; top: 56px;
     height: calc(100vh - 56px);
-    overflow-y: auto;
-    padding: 1rem 1rem 1rem 0.5rem;
+    overflow-y: auto; overflow-x: hidden;
+    padding: 1rem 0.75rem 1rem 0.5rem;
     scrollbar-width: thin;
-    min-width: 0;
     border-left: 1px solid var(--comm-border);
-    background: var(--comm-bg);
+    min-width: 0; box-sizing: border-box;
   }
 }
 @media(min-width:1280px) {
-  .social-wrapper { grid-template-columns: 220px minmax(0,1fr) 280px; }
+  .social-wrapper { grid-template-columns: 220px 1fr 270px; }
 }
 @media(min-width:1440px) {
-  .social-wrapper { grid-template-columns: 240px minmax(0,1fr) 300px; }
+  .social-wrapper { grid-template-columns: 240px 1fr 300px; }
 }
 
 /* ── Left nav — desktop only ─────────────────────────────── */
@@ -3058,6 +3055,14 @@ document.addEventListener('click',function(ev){
   }
 
   /* 8. Populate left-nav profile from session — read STW_Auth directly */
+  function normalizePicUrl(u) {
+    if (!u) return '';
+    if (u.indexOf('data:') === 0) return u;
+    var m = u.match(/\/file\/d\/([^\/]+)\//) || u.match(/id=([^&]+)/) || u.match(/\/d\/([^\/]+)/);
+    if (m) return 'https://lh3.googleusercontent.com/d/' + m[1];
+    return u;
+  }
+
   function populateLeftNav() {
     var s = (window.STW_Auth && STW_Auth.getSession) ? STW_Auth.getSession() : null;
     var signin   = document.getElementById('left-nav-signin');
@@ -3078,12 +3083,15 @@ document.addEventListener('click',function(ev){
     var parts    = (s.name || '?').trim().split(/\s+/);
     var initials = parts.map(function(w){ return w.charAt(0).toUpperCase(); }).slice(0,2).join('');
     if (init) init.textContent = initials;
-    /* Avatar photo — use the already-rendered nav badge img if present
-       (nav-auth already ran avatarUrl() normalization on it) */
-    var navImg = document.querySelector('#nav-auth-btn img.nav-auth-avatar');
-    var picSrc = navImg ? navImg.src : '';
-    /* Fallback to raw session field */
-    if (!picSrc) picSrc = s.profilePicUrl || s.profilePic || '';
+    /* Avatar — normalize the Drive URL ourselves (reliable) */
+    var rawPic = s.profilePicUrl || s.profilePic || '';
+    var picSrc = normalizePicUrl(rawPic);
+    /* Also try the already-rendered nav badge (most reliable, already has normalized src) */
+    if (!picSrc) {
+      var navBtn = document.getElementById('nav-auth-btn');
+      var navImg = navBtn ? navBtn.querySelector('img.nav-auth-avatar') : null;
+      if (navImg) picSrc = navImg.src;
+    }
     if (img && picSrc) {
       img.src = picSrc;
       img.style.display = 'block';
@@ -3093,9 +3101,8 @@ document.addEventListener('click',function(ev){
     var roleMap = { admin: 'Admin', super_admin: 'Super Admin', super: 'Super Admin' };
     if (sb) sb.textContent = roleMap[(s.role||'').toLowerCase()] || 'Community Member';
   }
-  /* Run — nav-auth init() fires synchronously in DOMContentLoaded, so by the
-     time our deferred script runs the session badge is already rendered */
-  populateLeftNav();
+  /* 150ms delay so nav-auth has finished building the badge DOM */
+  setTimeout(populateLeftNav, 150);
   window.addEventListener('stwSessionRefreshed', populateLeftNav);
 
   /* 9. Sidebar: Today's Reading — read the bible-plan container directly */

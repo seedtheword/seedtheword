@@ -451,30 +451,31 @@ body.community-body {
 
 /* ── Channel sections ───────────────────────────────────── */
 .channel-section {
-  /* Take completely out of flow when hidden — no height contribution possible */
-  position: absolute !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  top: 0; left: 0; width: 0; height: 0; overflow: hidden !important;
-  opacity: 0 !important;
+  display: none;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  overflow: hidden;
+  opacity: 0;
 }
 .channel-section.is-active {
-  position: static !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  width: auto !important;
-  height: auto !important;
-  overflow: visible !important;
-  opacity: 1 !important;
+  display: block;
+  visibility: visible;
+  pointer-events: auto;
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  opacity: 1;
   animation: sectionSpring 0.3s cubic-bezier(0.2,0,0,1) both;
 }
-/* Also force verse-actions sticky to never escape its container */
+/* Force sticky verse-actions to hide in inactive sections */
 .channel-section:not(.is-active) .verse-actions { display: none !important; }
-.channel-section:not(.is-active) .reader-card__verses { overflow: hidden; max-height: 0 !important; }
-/* Force canvas and vs-block to zero when section is hidden */
 .channel-section:not(.is-active) canvas,
 .channel-section:not(.is-active) .vs-block,
-.channel-section:not(.is-active) .vs-studio { display: none !important; width: 0 !important; height: 0 !important; overflow: hidden !important; }
+.channel-section:not(.is-active) .vs-studio { display: none !important; }
 @keyframes sectionSpring {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
@@ -2021,14 +2022,30 @@ if(session){var myPic=session.profilePicUrl||session.profilePic||'';document.que
 var activeChannel='home';
 function switchChannel(ch){activeChannel=ch;
 document.querySelectorAll('.channel-tab').forEach(function(t){var a=t.dataset.channel===ch;t.classList.toggle('is-active',a);t.setAttribute('aria-selected',a?'true':'false');if(a&&t.scrollIntoView){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}});
-document.querySelectorAll('.channel-section').forEach(function(s){s.classList.remove('is-active');});
-var target=document.getElementById('channel-'+ch);if(target)target.classList.add('is-active');
+document.querySelectorAll('.channel-section').forEach(function(s){
+  s.classList.remove('is-active');
+  /* Force all content inside inactive sections to truly collapse */
+  s.style.cssText = 'position:absolute!important;visibility:hidden!important;height:0!important;overflow:hidden!important;pointer-events:none!important;opacity:0!important;top:0!important;left:0!important;width:0!important;';
+});
+var target=document.getElementById('channel-'+ch);
+if(target){
+  target.classList.add('is-active');
+  target.style.cssText = '';
+}
 setLastSeen(ch);var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
 // Lazily load the Scripture reader the first time that channel is opened.
 if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
 if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
 window.scrollTo({top:0,behavior:'smooth'});}
 window.switchChannel=switchChannel;
+/* Initialize: collapse all inactive sections immediately on page load */
+(function initSections(){
+  document.querySelectorAll('.channel-section:not(.is-active)').forEach(function(s){
+    s.style.cssText = 'position:absolute!important;visibility:hidden!important;height:0!important;overflow:hidden!important;pointer-events:none!important;opacity:0!important;top:0!important;left:0!important;width:0!important;';
+  });
+  var active = document.querySelector('.channel-section.is-active');
+  if(active) active.style.cssText = '';
+})();
 document.querySelectorAll('.channel-tab').forEach(function(tab){tab.addEventListener('click',function(){switchChannel(this.dataset.channel);});});
 
 // Events collapse

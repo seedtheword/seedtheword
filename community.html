@@ -1131,7 +1131,13 @@ body.community-body {
         display: block !important;
         min-width: 0 !important;
         align-self: start !important;
+        justify-self: stretch !important;
         visibility: visible !important;
+        position: sticky !important;
+        top: 132px !important;
+        /* Distinguish from page background */
+        background: #fff !important;
+        border-left: 1px solid var(--comm-border, #E4E6EB) !important;
       }
       /* Hidden channel sections must NOT contribute height to grid row */
       body.community-body main.social-main section.channel-section:not(.is-active) {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618808,
-  "lastModified": "2026-12-03T18:25:38Z",
+  "lastUpdateId": 669618809,
+  "lastModified": "2026-12-03T18:55:36Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -498,16 +498,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7703,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Prayer Request for David Lepesha family 11/19/2026:\n\nPlease pray for David's family and what they are going through currently so that God has mercy, grace and everything goes well for them.\n\nOnce David gives me an update, I will post a thanksgiving announcement, thank you everyone!",
-      "ts": "2026-11-19T18:52:40Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7704,

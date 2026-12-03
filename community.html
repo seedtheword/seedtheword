@@ -2037,6 +2037,14 @@ if(target){
   target.classList.add('is-active');
   target.removeAttribute('style');
 }
+/* Debug log after each switch */
+setTimeout(function(){
+  var mf = document.querySelector('main.social-main');
+  if(mf) console.log('[STW Switch to '+ch+'] social-main height:',mf.getBoundingClientRect().height);
+  document.querySelectorAll('.channel-section').forEach(function(s){
+    console.log('[STW Switch to '+ch+']',s.id,'display:',getComputedStyle(s).display,'position:',getComputedStyle(s).position,'height:',s.getBoundingClientRect().height,'style:',s.getAttribute('style')?'has-inline':'no-inline');
+  });
+},100);
 setLastSeen(ch);var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
 // Lazily load the Scripture reader the first time that channel is opened.
 if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();

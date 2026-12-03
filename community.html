@@ -459,6 +459,9 @@ body.community-body {
   width: 0; height: 0;
   overflow: hidden;
   opacity: 0;
+  /* Ensure no margin/padding contributes height */
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .channel-section.is-active {
   display: block;
@@ -469,6 +472,8 @@ body.community-body {
   height: auto;
   overflow: visible;
   opacity: 1;
+  margin: 0 !important;
+  padding: 1rem 1.25rem !important;
   animation: sectionSpring 0.3s cubic-bezier(0.2,0,0,1) both;
 }
 /* Force sticky verse-actions to hide in inactive sections */
@@ -2063,6 +2068,14 @@ window.switchChannel=switchChannel;
     }
     if (mainFeed) {
       mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;align-self:flex-start;position:relative;';
+      /* Debug: log computed top position */
+      setTimeout(function(){
+        var rect = mainFeed.getBoundingClientRect();
+        console.log('[STW Layout] social-main top:', rect.top, 'height:', rect.height);
+        document.querySelectorAll('.channel-section').forEach(function(s){
+          console.log('[STW Layout]', s.id, 'display:', getComputedStyle(s).display, 'position:', getComputedStyle(s).position, 'height:', s.getBoundingClientRect().height);
+        });
+      }, 500);
     }
     if (sidebar) {
       sidebar.style.cssText = 'flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;display:block;background:#fff;border-left:1px solid #E4E6EB;';

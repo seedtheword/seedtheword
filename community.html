@@ -2025,12 +2025,12 @@ document.querySelectorAll('.channel-tab').forEach(function(t){var a=t.dataset.ch
 document.querySelectorAll('.channel-section').forEach(function(s){
   s.classList.remove('is-active');
   /* Force all content inside inactive sections to truly collapse */
-  s.style.cssText = 'position:absolute!important;visibility:hidden!important;height:0!important;overflow:hidden!important;pointer-events:none!important;opacity:0!important;top:0!important;left:0!important;width:0!important;';
+  s.setAttribute('style','position:absolute !important;visibility:hidden !important;height:0 !important;overflow:hidden !important;pointer-events:none !important;opacity:0 !important;top:0 !important;left:0 !important;width:0 !important;min-height:0 !important;max-height:0 !important;padding:0 !important;margin:0 !important;border:none !important;');
 });
 var target=document.getElementById('channel-'+ch);
 if(target){
   target.classList.add('is-active');
-  target.style.cssText = '';
+  target.removeAttribute('style');
 }
 setLastSeen(ch);var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
 // Lazily load the Scripture reader the first time that channel is opened.
@@ -2041,10 +2041,10 @@ window.switchChannel=switchChannel;
 /* Initialize: collapse all inactive sections immediately on page load */
 (function initSections(){
   document.querySelectorAll('.channel-section:not(.is-active)').forEach(function(s){
-    s.style.cssText = 'position:absolute!important;visibility:hidden!important;height:0!important;overflow:hidden!important;pointer-events:none!important;opacity:0!important;top:0!important;left:0!important;width:0!important;';
+    s.setAttribute('style','position:absolute !important;visibility:hidden !important;height:0 !important;overflow:hidden !important;pointer-events:none !important;opacity:0 !important;top:0 !important;left:0 !important;width:0 !important;min-height:0 !important;max-height:0 !important;padding:0 !important;margin:0 !important;border:none !important;');
   });
   var active = document.querySelector('.channel-section.is-active');
-  if(active) active.style.cssText = '';
+  if(active) active.removeAttribute('style');
 })();
 document.querySelectorAll('.channel-tab').forEach(function(tab){tab.addEventListener('click',function(){switchChannel(this.dataset.channel);});});
 

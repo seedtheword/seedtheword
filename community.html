@@ -1828,7 +1828,7 @@ body.community-body {
     </section>
   </main>
 
-  <aside class="social-sidebar">
+  <aside class="social-sidebar" id="social-sidebar" style="display:none;">
     <!-- Today's Reading card — mirrors the hero ref but in sidebar format -->
     <div class="sidebar-card" id="sidebar-reading-card">
       <p class="sidebar-card__title">📖 Today's Reading</p>
@@ -2088,13 +2088,13 @@ window.switchChannel=switchChannel;
       wrapper.style.width = '100%';
     }
     if (leftNav) {
-      leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;';
+      leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;position:fixed;top:132px;left:0;height:calc(100vh - 132px);overflow-y:auto;z-index:5;border-right:1px solid #E4E6EB;background:var(--comm-bg,#F0F8FF);';
     }
     if (mainFeed) {
       mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;align-self:flex-start;position:relative;';
     }
     if (sidebar) {
-      sidebar.style.cssText = 'flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;display:block;background:#fff;border-left:1px solid #E4E6EB;';
+      sidebar.style.cssText = 'flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;display:block !important;background:#fff;border-left:1px solid #E4E6EB;position:fixed;top:132px;right:0;height:calc(100vh - 132px);overflow-y:auto;z-index:5;';
     }
   }
 })();

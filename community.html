@@ -226,7 +226,7 @@ body.community-body {
     max-width: none !important;
     width: auto !important;
     margin: 0 !important;
-    padding: 1rem 1.25rem !important;
+    padding: 0 !important;
     box-sizing: border-box !important;
     overflow-x: hidden;
     align-self: flex-start !important;
@@ -250,7 +250,7 @@ body.community-body {
     align-self: flex-start !important;
     visibility: visible !important;
   }
-  .channel-section { width: 100%; min-width: 0; box-sizing: border-box; }
+  .channel-section { width: 100%; min-width: 0; box-sizing: border-box; padding: 1rem 1.25rem; }
   .channel-bar {
     padding-left: 190px !important;
     padding-right: 240px !important;
@@ -1120,6 +1120,7 @@ body.community-body {
         min-width: 0 !important;
         max-width: none !important;
         margin: 0 !important;
+        padding: 0 !important;
         align-self: flex-start !important;
       }
       #social-wrapper > aside.social-sidebar {
@@ -1135,9 +1136,12 @@ body.community-body {
       }
       #social-wrapper > main.social-main > section.channel-section:not(.is-active) {
         display: none !important;
+        min-height: 0 !important;
+        height: 0 !important;
       }
       #social-wrapper > main.social-main > section.channel-section.is-active {
         display: block !important;
+        min-height: 0 !important;
       }
     }
     @media(min-width:1280px){

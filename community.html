@@ -1074,7 +1074,7 @@ body.community-body {
 }
   </style>
   <!-- Forkful warm theme layer — loaded LAST so it refines the inline styles above -->
-  <link rel="stylesheet" href="assets/css/community-forkful.css?v=26">
+  <link rel="stylesheet" href="assets/css/community-forkful.css?v=28">
   <link rel="stylesheet" href="assets/css/verse-studio.css?v=9">
   <!-- DaisyUI v5 (class-based only) — must be the LAST stylesheet so base
        layout and codex tokens always win. Brand colors forced to codex below. -->
@@ -1097,7 +1097,7 @@ body.community-body {
   <style id="community-grid-override">
     @media(min-width:1024px){
       /* Force 3-col grid — this block loads after everything else */
-      body.community-body div.social-wrapper {
+      #social-wrapper {
         display: grid !important;
         grid-template-columns: 190px minmax(0,1fr) 240px !important;
         grid-template-rows: auto !important;
@@ -1106,47 +1106,43 @@ body.community-body {
         /* Critical: prevent grid row from being taller than necessary */
         grid-auto-rows: auto !important;
       }
-      body.community-body nav.left-nav {
+      #social-wrapper > nav.left-nav {
         grid-column: 1 !important; grid-row: 1 !important;
+        grid-column-start: 1 !important; grid-column-end: 2 !important;
+        grid-row-start: 1 !important; grid-row-end: 2 !important;
         display: flex !important;
       }
-      body.community-body main.social-main {
+      #social-wrapper > main.social-main {
         grid-column: 2 !important; grid-row: 1 !important;
-        grid-column-start: 2 !important;
-        grid-column-end: 3 !important;
-        grid-row-start: 1 !important;
-        grid-row-end: 2 !important;
+        grid-column-start: 2 !important; grid-column-end: 3 !important;
+        grid-row-start: 1 !important; grid-row-end: 2 !important;
         display: block !important;
         min-width: 0 !important;
         max-width: none !important;
         margin: 0 !important;
         align-self: start !important;
       }
-      body.community-body aside.social-sidebar {
+      #social-wrapper > aside.social-sidebar {
         grid-column: 3 !important; grid-row: 1 !important;
-        grid-column-start: 3 !important;
-        grid-column-end: 4 !important;
-        grid-row-start: 1 !important;
-        grid-row-end: 2 !important;
+        grid-column-start: 3 !important; grid-column-end: 4 !important;
+        grid-row-start: 1 !important; grid-row-end: 2 !important;
         display: block !important;
         min-width: 0 !important;
         align-self: start !important;
-        justify-self: stretch !important;
         visibility: visible !important;
         position: sticky !important;
         top: 132px !important;
-        /* Distinguish from page background */
         background: #fff !important;
-        border-left: 1px solid var(--comm-border, #E4E6EB) !important;
+        border-left: 1px solid #E4E6EB !important;
       }
       /* Hidden channel sections must NOT contribute height to grid row */
-      body.community-body main.social-main section.channel-section:not(.is-active) {
+      #social-wrapper > main.social-main > section.channel-section:not(.is-active) {
         display: none !important;
         height: 0 !important;
         overflow: hidden !important;
         visibility: hidden !important;
       }
-      body.community-body main.social-main section.channel-section.is-active {
+      #social-wrapper > main.social-main > section.channel-section.is-active {
         display: block !important;
         height: auto !important;
         overflow: visible !important;
@@ -1154,12 +1150,12 @@ body.community-body {
       }
     }
     @media(min-width:1280px){
-      body.community-body div.social-wrapper {
+      #social-wrapper {
         grid-template-columns: 220px minmax(0,1fr) 270px !important;
       }
     }
     @media(min-width:1440px){
-      body.community-body div.social-wrapper {
+      #social-wrapper {
         grid-template-columns: 240px minmax(0,1fr) 300px !important;
       }
     }
@@ -1221,7 +1217,7 @@ body.community-body {
   </button>
 </nav>
 
-<div class="social-wrapper">
+<div class="social-wrapper" id="social-wrapper">
   <!-- ── Left nav sidebar (desktop only) ─────────────────── -->
   <nav class="left-nav" aria-label="Community navigation">
     <!-- Profile card — populated by JS once session loads -->

@@ -252,6 +252,15 @@ body.community-body {
     visibility: visible !important;
   }
   .channel-section { width: 100%; min-width: 0; box-sizing: border-box; padding: 1rem 1.25rem; }
+  /* Ensure nothing inside the center column can blow out its width */
+  .channel-section * { max-width: 100%; box-sizing: border-box; }
+  /* Textareas and inputs: contained */
+  .channel-section textarea,
+  .channel-section input[type="text"],
+  .channel-section input[type="email"] { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+  /* Prayer compose full-width constraint */
+  .channel-section #prayer-compose { max-width: 100% !important; width: 100% !important; box-sizing: border-box !important; }
+  .channel-section #prayer-compose > div { max-width: 100% !important; width: 100% !important; box-sizing: border-box !important; }
   .channel-bar {
     padding-left: 190px !important;
     padding-right: 240px !important;
@@ -2082,7 +2091,7 @@ window.switchChannel=switchChannel;
       leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;';
     }
     if (mainFeed) {
-      mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;align-self:flex-start;position:relative;';
+      mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;align-self:flex-start;position:relative;overflow:hidden;';
     }
     if (sidebar) {
       sidebar.style.cssText = 'flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;display:block;background:#fff;border-left:1px solid #E4E6EB;';
@@ -2989,7 +2998,7 @@ function buildStoryGroups(list){
 async function loadStories(){
   var rail=document.getElementById('stories-rail');if(!rail)return;
   var myPicUrl=session?(session.profilePicUrl||session.profilePic||''):'';
-  var myAv=myPicUrl?'<img class="story-bubble__img" src="'+esc(driveImg(myPicUrl))+'" alt="" onerror="this.parentNode.textContent=\''+esc(initials(session.name))+'\'">':esc(initials(session.name));
+  var myAv=myPicUrl?'<img class="story-bubble__img" src="'+esc(driveImg(myPicUrl))+'" alt="" onerror="this.parentNode.textContent=\''+(session?esc(initials(session.name)):'?')+'\'">':esc(session?initials(session.name):'?');
   var mine=session?'<button class="story-bubble story-bubble--add" id="story-add"><span class="story-bubble__ring"><span class="story-bubble__av">'+myAv+'</span></span><span class="story-bubble__plus">＋</span><span class="story-bubble__label">Your story</span></button>':'';
   var items='';
   try{

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669618809,
-  "lastModified": "2026-12-03T18:55:36Z",
+  "lastModified": "2026-12-03T19:10:39Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -498,16 +498,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7704,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "I got into a crash and my knee hurts.\n\nI need prayers, otherwise not only will my arms be screwed but also my legs, I cannot do this anymore.",
-      "ts": "2026-11-19T19:07:59Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7705,

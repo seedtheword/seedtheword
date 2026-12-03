@@ -1224,9 +1224,9 @@ body.community-body {
   </button>
 </nav>
 
-<div class="social-wrapper" id="social-wrapper" style="display:flex;flex-direction:row;align-items:flex-start;width:100%;">
+<div class="social-wrapper" id="social-wrapper">
   <!-- ── Left nav sidebar (desktop only) ─────────────────── -->
-  <nav class="left-nav" aria-label="Community navigation" style="flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;position:sticky;top:132px;max-height:calc(100vh - 132px);overflow-y:auto;">
+  <nav class="left-nav" aria-label="Community navigation">
     <!-- Profile card — populated by JS once session loads -->
     <div class="left-nav__profile" id="left-nav-profile">
       <!-- Avatar: shows photo if available, else initials -->
@@ -1819,7 +1819,7 @@ body.community-body {
     </section>
   </main>
 
-  <aside class="social-sidebar" style="flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;position:sticky;top:132px;max-height:calc(100vh - 132px);overflow-y:auto;background:#fff;border-left:1px solid #E4E6EB;">
+  <aside class="social-sidebar">
     <!-- Today's Reading card — mirrors the hero ref but in sidebar format -->
     <div class="sidebar-card" id="sidebar-reading-card">
       <p class="sidebar-card__title">📖 Today's Reading</p>
@@ -2045,6 +2045,29 @@ window.switchChannel=switchChannel;
   });
   var active = document.querySelector('.channel-section.is-active');
   if(active) active.removeAttribute('style');
+
+  /* Apply 3-col flex layout on desktop only */
+  if (window.innerWidth >= 1024) {
+    var wrapper = document.getElementById('social-wrapper');
+    var leftNav = document.querySelector('nav.left-nav');
+    var mainFeed = document.querySelector('main.social-main');
+    var sidebar = document.querySelector('aside.social-sidebar');
+    if (wrapper) {
+      wrapper.style.display = 'flex';
+      wrapper.style.flexDirection = 'row';
+      wrapper.style.alignItems = 'flex-start';
+      wrapper.style.width = '100%';
+    }
+    if (leftNav) {
+      leftNav.style.cssText += ';flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;';
+    }
+    if (mainFeed) {
+      mainFeed.style.cssText += ';flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;align-self:flex-start;overflow:hidden;position:relative;';
+    }
+    if (sidebar) {
+      sidebar.style.cssText += ';flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;display:block;background:#fff;border-left:1px solid #E4E6EB;';
+    }
+  }
 })();
 document.querySelectorAll('.channel-tab').forEach(function(tab){tab.addEventListener('click',function(){switchChannel(this.dataset.channel);});});
 

@@ -445,14 +445,22 @@ body.community-body {
 /* ── Channel sections ───────────────────────────────────── */
 .channel-section {
   display: none;
-  /* Ensure sticky children inside hidden sections don't escape */
   visibility: hidden;
   pointer-events: none;
+  /* Zero out any height contribution */
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 .channel-section.is-active {
   display: block;
   visibility: visible;
   pointer-events: auto;
+  height: auto;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
   animation: sectionSpring 0.3s cubic-bezier(0.2,0,0,1) both;
 }
 /* Also force verse-actions sticky to never escape its container */

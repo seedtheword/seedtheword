@@ -189,70 +189,74 @@ body.community-body {
 .left-nav { display: none; }
 @media(max-width:1023px) { .social-sidebar { display: none; } }
 
-/* ── Desktop 3-col CSS Grid layout ──────────────────────── */
+/* ── Desktop 3-col: flex layout ──────────────────────────── */
 @media(min-width:1024px) {
   html, body.community-body { overflow-x: hidden; }
-
+  /* Flex row — no grid, no auto-placement complications */
   .social-wrapper {
-    display: grid !important;
-    grid-template-columns: 190px minmax(0,1fr) 240px !important;
-    grid-template-rows: auto !important;
-    align-items: start !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
     width: 100% !important;
-    min-width: 0;
-    box-sizing: border-box;
   }
   .left-nav {
-    grid-column: 1 !important; grid-row: 1 !important;
-    display: flex !important; flex-direction: column; gap: 0;
-    position: sticky !important; top: 132px !important;
+    flex: 0 0 190px !important;
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 0;
+    position: sticky !important;
+    top: 132px !important;
     max-height: calc(100vh - 132px) !important;
-    overflow-y: auto; overflow-x: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     padding: 1rem 0.5rem 1rem 0.75rem;
     scrollbar-width: none;
     border-right: 1px solid var(--comm-border);
     box-sizing: border-box;
     background: var(--comm-bg, #F0F8FF);
-    min-width: 0; align-self: start;
+    align-self: flex-start !important;
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    grid-column: 2 !important; grid-row: 1 !important;
-    display: block !important;
+    flex: 1 1 auto !important;
     min-width: 0 !important;
     max-width: none !important;
-    width: 100% !important;
+    width: auto !important;
     margin: 0 !important;
     padding: 1rem 1.25rem !important;
     box-sizing: border-box !important;
     overflow-x: hidden;
-    align-self: start;
+    align-self: flex-start !important;
   }
   .social-sidebar {
-    grid-column: 3 !important; grid-row: 1 !important;
+    flex: 0 0 240px !important;
+    width: 240px !important;
+    min-width: 240px !important;
+    max-width: 240px !important;
     display: block !important;
-    min-width: 0 !important;
-    position: sticky !important; top: 132px !important;
+    position: sticky !important;
+    top: 132px !important;
     max-height: calc(100vh - 132px) !important;
-    overflow-y: auto; overflow-x: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     padding: 1rem 0.75rem 1rem 0.5rem;
     scrollbar-width: thin;
     border-left: 1px solid var(--comm-border);
     box-sizing: border-box;
-    background: var(--comm-bg, #F0F8FF);
-    align-self: start;
+    background: #fff;
+    align-self: flex-start !important;
     visibility: visible !important;
-    opacity: 1 !important;
   }
   .channel-section { width: 100%; min-width: 0; box-sizing: border-box; }
-  /* Channel bar aligns with center column */
   .channel-bar {
     padding-left: 190px !important;
     padding-right: 240px !important;
     box-sizing: border-box !important;
     justify-content: flex-start !important;
   }
-  /* Footer aligns with center column */
   .site-footer {
     padding-left: calc(190px + 1rem) !important;
     padding-right: calc(240px + 1rem) !important;
@@ -261,12 +265,14 @@ body.community-body {
   }
 }
 @media(min-width:1280px) {
-  .social-wrapper { grid-template-columns: 220px minmax(0,1fr) 270px !important; }
+  .left-nav { flex: 0 0 220px !important; width: 220px !important; min-width: 220px !important; max-width: 220px !important; }
+  .social-sidebar { flex: 0 0 270px !important; width: 270px !important; min-width: 270px !important; max-width: 270px !important; }
   .channel-bar { padding-left: 220px !important; padding-right: 270px !important; }
   .site-footer { padding-left: calc(220px + 1rem) !important; padding-right: calc(270px + 1rem) !important; }
 }
 @media(min-width:1440px) {
-  .social-wrapper { grid-template-columns: 240px minmax(0,1fr) 300px !important; }
+  .left-nav { flex: 0 0 240px !important; width: 240px !important; min-width: 240px !important; max-width: 240px !important; }
+  .social-sidebar { flex: 0 0 300px !important; width: 300px !important; min-width: 300px !important; max-width: 300px !important; }
   .channel-bar { padding-left: 240px !important; padding-right: 300px !important; }
   .site-footer { padding-left: calc(240px + 1rem) !important; padding-right: calc(300px + 1rem) !important; }
 }
@@ -1096,68 +1102,51 @@ body.community-body {
   <!-- GRID LAYOUT OVERRIDE — loaded absolutely last, highest possible specificity -->
   <style id="community-grid-override">
     @media(min-width:1024px){
-      /* Force 3-col grid — this block loads after everything else */
+      /* FLEX layout override — grid was fighting other CSS */
       #social-wrapper {
-        display: grid !important;
-        grid-template-columns: 190px minmax(0,1fr) 240px !important;
-        grid-template-rows: auto !important;
-        align-items: start !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
         width: 100% !important;
-        /* Critical: prevent grid row from being taller than necessary */
-        grid-auto-rows: auto !important;
       }
       #social-wrapper > nav.left-nav {
-        grid-column: 1 !important; grid-row: 1 !important;
-        grid-column-start: 1 !important; grid-column-end: 2 !important;
-        grid-row-start: 1 !important; grid-row-end: 2 !important;
+        flex: 0 0 190px !important;
+        width: 190px !important;
         display: flex !important;
+        align-self: flex-start !important;
       }
       #social-wrapper > main.social-main {
-        grid-column: 2 !important; grid-row: 1 !important;
-        grid-column-start: 2 !important; grid-column-end: 3 !important;
-        grid-row-start: 1 !important; grid-row-end: 2 !important;
-        display: block !important;
+        flex: 1 1 auto !important;
         min-width: 0 !important;
         max-width: none !important;
         margin: 0 !important;
-        align-self: start !important;
+        align-self: flex-start !important;
       }
       #social-wrapper > aside.social-sidebar {
-        grid-column: 3 !important; grid-row: 1 !important;
-        grid-column-start: 3 !important; grid-column-end: 4 !important;
-        grid-row-start: 1 !important; grid-row-end: 2 !important;
+        flex: 0 0 240px !important;
+        width: 240px !important;
         display: block !important;
-        min-width: 0 !important;
-        align-self: start !important;
-        visibility: visible !important;
+        align-self: flex-start !important;
         position: sticky !important;
         top: 132px !important;
+        visibility: visible !important;
         background: #fff !important;
         border-left: 1px solid #E4E6EB !important;
       }
-      /* Hidden channel sections must NOT contribute height to grid row */
       #social-wrapper > main.social-main > section.channel-section:not(.is-active) {
         display: none !important;
-        height: 0 !important;
-        overflow: hidden !important;
-        visibility: hidden !important;
       }
       #social-wrapper > main.social-main > section.channel-section.is-active {
         display: block !important;
-        height: auto !important;
-        overflow: visible !important;
-        visibility: visible !important;
       }
     }
     @media(min-width:1280px){
-      #social-wrapper {
-        grid-template-columns: 220px minmax(0,1fr) 270px !important;
-      }
+      #social-wrapper > nav.left-nav { flex: 0 0 220px !important; width: 220px !important; }
+      #social-wrapper > aside.social-sidebar { flex: 0 0 270px !important; width: 270px !important; }
     }
     @media(min-width:1440px){
-      #social-wrapper {
-        grid-template-columns: 240px minmax(0,1fr) 300px !important;
-      }
+      #social-wrapper > nav.left-nav { flex: 0 0 240px !important; width: 240px !important; }
+      #social-wrapper > aside.social-sidebar { flex: 0 0 300px !important; width: 300px !important; }
     }
   </style>
 </head>

@@ -196,27 +196,28 @@ body.community-body {
   .social-wrapper {
     display: grid !important;
     grid-template-columns: 190px minmax(0,1fr) 240px !important;
+    grid-template-rows: auto !important;
     align-items: start !important;
     width: 100% !important;
     min-width: 0;
     box-sizing: border-box;
   }
   .left-nav {
-    grid-column: 1 !important;
+    grid-column: 1 !important; grid-row: 1 !important;
     display: flex !important; flex-direction: column; gap: 0;
     position: sticky !important; top: 132px !important;
-    height: calc(100vh - 132px) !important; max-height: calc(100vh - 132px);
+    max-height: calc(100vh - 132px) !important;
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.5rem 1rem 0.75rem;
     scrollbar-width: none;
     border-right: 1px solid var(--comm-border);
     box-sizing: border-box;
     background: var(--comm-bg, #F0F8FF);
-    min-width: 0;
+    min-width: 0; align-self: start;
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    grid-column: 2 !important;
+    grid-column: 2 !important; grid-row: 1 !important;
     display: block !important;
     min-width: 0 !important;
     max-width: none !important;
@@ -225,13 +226,14 @@ body.community-body {
     padding: 1rem 1.25rem !important;
     box-sizing: border-box !important;
     overflow-x: hidden;
+    align-self: start;
   }
   .social-sidebar {
-    grid-column: 3 !important;
+    grid-column: 3 !important; grid-row: 1 !important;
     display: block !important;
     min-width: 0 !important;
     position: sticky !important; top: 132px !important;
-    height: calc(100vh - 132px) !important; max-height: calc(100vh - 132px);
+    max-height: calc(100vh - 132px) !important;
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.75rem 1rem 0.5rem;
     scrollbar-width: thin;
@@ -239,10 +241,8 @@ body.community-body {
     box-sizing: border-box;
     background: var(--comm-bg, #F0F8FF);
     align-self: start;
-    /* Ensure visibility — sidebar should show on all tabs */
     visibility: visible !important;
     opacity: 1 !important;
-    z-index: 5;
   }
   .channel-section { width: 100%; min-width: 0; box-sizing: border-box; }
   /* Channel bar aligns with center column */

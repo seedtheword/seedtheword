@@ -1223,9 +1223,9 @@ body.community-body {
   </button>
 </nav>
 
-<div class="social-wrapper" id="social-wrapper">
+<div class="social-wrapper" id="social-wrapper" style="display:flex;flex-direction:row;align-items:flex-start;width:100%;">
   <!-- ── Left nav sidebar (desktop only) ─────────────────── -->
-  <nav class="left-nav" aria-label="Community navigation">
+  <nav class="left-nav" aria-label="Community navigation" style="flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;position:sticky;top:132px;max-height:calc(100vh - 132px);overflow-y:auto;">
     <!-- Profile card — populated by JS once session loads -->
     <div class="left-nav__profile" id="left-nav-profile">
       <!-- Avatar: shows photo if available, else initials -->
@@ -1292,7 +1292,7 @@ body.community-body {
     </div>
   </nav>
 
-  <main class="social-main">
+  <main class="social-main" style="flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;align-self:flex-start;overflow-x:hidden;position:relative;">
     <section class="channel-section is-active" id="channel-home">
       <!-- Home hero — Today's Reading leads, with a soft activity summary below -->
       <div class="fk-hero fk-hero--reading stagger-child">
@@ -1818,7 +1818,7 @@ body.community-body {
     </section>
   </main>
 
-  <aside class="social-sidebar">
+  <aside class="social-sidebar" style="flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;position:sticky;top:132px;max-height:calc(100vh - 132px);overflow-y:auto;background:#fff;border-left:1px solid #E4E6EB;">
     <!-- Today's Reading card — mirrors the hero ref but in sidebar format -->
     <div class="sidebar-card" id="sidebar-reading-card">
       <p class="sidebar-card__title">📖 Today's Reading</p>

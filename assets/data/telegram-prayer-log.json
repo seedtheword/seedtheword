@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669618825,
-  "lastModified": "2026-12-03T22:40:33Z",
+  "lastModified": "2026-12-03T23:10:38Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -498,16 +498,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7723,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "One of my coworkers got baptized in the Jordan river last week, I'm so happy he's coming back to Christianity",
-      "ts": "2026-11-19T23:07:46Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7734,

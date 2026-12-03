@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618820,
-  "lastModified": "2026-12-03T22:10:39Z",
+  "lastUpdateId": 669618824,
+  "lastModified": "2026-12-03T22:25:36Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -897,6 +897,36 @@
       "kind": "telegram",
       "text": "I need help with that, I don't know wgat to do in my situation rn",
       "ts": "2026-12-03T22:06:30Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 7997,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "I am most likely going to need to quit my job if I cannot get the extended light duty",
+      "ts": "2026-12-03T22:10:46Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 7998,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Keep praying, be still, serve them with what you have left in you, but do it to serve God. God will have mercy on you and will guide you to the right path",
+      "ts": "2026-12-03T22:15:48Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 7999,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "I am still not healed, and I have lost my ID, and so might not get the things I need, and my boss might not even accept my Doctors Note: I have been running around all morning and making calls.\n\nI need to get it by today, for even a chance of me not having to quit... or I am going to need to be miraculously healed of my nerve damage I have been working with my PT to heal.\n\nYesterday my entire arm had nerve tingling, even my hands tingled\n\nI have been praying all day, turning to God.\n\nI know everything is going to work out for good.\n\nI can say even now it brings him glory the fact I am not panicking as intensely as I have in the past.",
+      "ts": "2026-12-03T22:16:06Z"
     }
   ]
 }

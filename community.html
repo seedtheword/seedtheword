@@ -472,6 +472,10 @@ body.community-body {
 /* Also force verse-actions sticky to never escape its container */
 .channel-section:not(.is-active) .verse-actions { display: none !important; }
 .channel-section:not(.is-active) .reader-card__verses { overflow: hidden; max-height: 0 !important; }
+/* Force canvas and vs-block to zero when section is hidden */
+.channel-section:not(.is-active) canvas,
+.channel-section:not(.is-active) .vs-block,
+.channel-section:not(.is-active) .vs-studio { display: none !important; width: 0 !important; height: 0 !important; overflow: hidden !important; }
 @keyframes sectionSpring {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669618801,
-  "lastModified": "2026-12-03T08:10:44Z",
+  "lastModified": "2026-12-03T09:10:34Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -492,16 +492,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7687,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Congrats Edward! We will pray for you and your potential someone beloved ☺️🙏",
-      "ts": "2026-11-19T09:03:46Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7699,

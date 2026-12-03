@@ -1093,6 +1093,61 @@ body.community-body {
     .btn-secondary:hover { background-color: var(--color-gold-hover) !important; border-color: var(--color-gold-hover) !important; }
     .btn-outline { border-color: var(--color-border) !important; color: var(--color-text) !important; }
   </style>
+  <!-- GRID LAYOUT OVERRIDE — loaded absolutely last, highest possible specificity -->
+  <style id="community-grid-override">
+    @media(min-width:1024px){
+      /* Force 3-col grid — this block loads after everything else */
+      body.community-body div.social-wrapper {
+        display: grid !important;
+        grid-template-columns: 190px minmax(0,1fr) 240px !important;
+        grid-template-rows: auto !important;
+        align-items: start !important;
+        width: 100% !important;
+      }
+      body.community-body nav.left-nav {
+        grid-column: 1 !important; grid-row: 1 !important;
+        display: flex !important;
+      }
+      body.community-body main.social-main {
+        grid-column: 2 !important; grid-row: 1 !important;
+        display: block !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        align-self: start !important;
+      }
+      body.community-body aside.social-sidebar {
+        grid-column: 3 !important; grid-row: 1 !important;
+        display: block !important;
+        min-width: 0 !important;
+        align-self: start !important;
+        visibility: visible !important;
+      }
+      /* Hidden channel sections must NOT contribute height to grid row */
+      body.community-body main.social-main section.channel-section:not(.is-active) {
+        display: none !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        visibility: hidden !important;
+      }
+      body.community-body main.social-main section.channel-section.is-active {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+        visibility: visible !important;
+      }
+    }
+    @media(min-width:1280px){
+      body.community-body div.social-wrapper {
+        grid-template-columns: 220px minmax(0,1fr) 270px !important;
+      }
+    }
+    @media(min-width:1440px){
+      body.community-body div.social-wrapper {
+        grid-template-columns: 240px minmax(0,1fr) 300px !important;
+      }
+    }
+  </style>
 </head>
 <body class="community-body">
 

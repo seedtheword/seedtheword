@@ -1103,6 +1103,8 @@ body.community-body {
         grid-template-rows: auto !important;
         align-items: start !important;
         width: 100% !important;
+        /* Critical: prevent grid row from being taller than necessary */
+        grid-auto-rows: auto !important;
       }
       body.community-body nav.left-nav {
         grid-column: 1 !important; grid-row: 1 !important;

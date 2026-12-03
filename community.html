@@ -189,42 +189,20 @@ body.community-body {
 .left-nav { display: none; }
 @media(max-width:1023px) { .social-sidebar { display: none; } }
 
-/* ── Desktop 3-col: fixed sidebars, padded center ───────── */
+/* ── Desktop 3-col CSS Grid layout ──────────────────────── */
 @media(min-width:1024px) {
-  /* Clip at wrapper level */
-  .social-wrapper { overflow-x: clip; }
+  html { overflow-x: hidden; }
 
-  /* Wrapper is just a full-width block — sidebars are fixed */
-  .social-wrapper { display: block; width: 100%; box-sizing: border-box; margin: 0; }
-
-  /* Center feed: use margin-left/right to create space for the fixed sidebars.
-     This is more reliable than padding when child elements have width:100%. */
-  .social-main {
-    display: block !important;
-    /* Don't use padding — use explicit margin offsets instead */
-    margin-left: 190px !important;
-    margin-right: 240px !important;
-    max-width: none !important;
-    width: auto !important;
-    padding: 1rem 1.5rem !important;
-    box-sizing: border-box !important;
-    overflow-x: hidden;
+  .social-wrapper {
+    display: grid !important;
+    grid-template-columns: 190px 1fr 240px !important;
+    align-items: start !important;
+    width: 100% !important;
   }
-
-  /* Every channel section: full width of social-main content area */
-  .channel-section { width: 100%; box-sizing: border-box; }
-  /* Remove overflow:hidden — it creates BFCs that break fixed positioning */
-  .community-body .channel-section,
-  .community-body #channel-prayer,
-  .community-body #channel-library,
-  .community-body #channel-friends { overflow: visible; }
-
-  /* Left nav — fixed, full-height sticky */
   .left-nav {
-    display: flex; flex-direction: column; gap: 0;
-    position: fixed; top: 132px; left: 0; z-index: 10;
-    width: 190px;
-    max-height: calc(100vh - 132px);
+    display: flex !important; flex-direction: column; gap: 0;
+    position: sticky !important; top: 132px !important;
+    height: calc(100vh - 132px) !important;
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.5rem 1rem 0.75rem;
     scrollbar-width: none;
@@ -233,13 +211,20 @@ body.community-body {
     background: var(--comm-bg, #F0F8FF);
   }
   .left-nav::-webkit-scrollbar { display: none; }
-
-  /* Right sidebar — fixed, full-height, stops before the footer */
+  .social-main {
+    display: block !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1rem 1.25rem !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden;
+  }
   .social-sidebar {
     display: block !important;
-    position: fixed; top: 132px; right: 0; z-index: 10;
-    width: 240px;
-    max-height: calc(100vh - 132px);
+    position: sticky !important; top: 132px !important;
+    height: calc(100vh - 132px) !important;
     overflow-y: auto; overflow-x: hidden;
     padding: 1rem 0.75rem 1rem 0.5rem;
     scrollbar-width: thin;
@@ -247,68 +232,30 @@ body.community-body {
     box-sizing: border-box;
     background: var(--comm-bg, #F0F8FF);
   }
-  .social-sidebar::-webkit-scrollbar { width: 4px; }
-  .social-sidebar::-webkit-scrollbar-thumb { background: var(--comm-border); border-radius: 2px; }
-
-  /* Footer: padding clears both fixed sidebars */
+  .channel-section { width: 100%; min-width: 0; box-sizing: border-box; }
+  .channel-bar {
+    padding-left: 190px !important;
+    padding-right: 240px !important;
+    box-sizing: border-box !important;
+    justify-content: flex-start !important;
+  }
   .site-footer {
-    padding-left: calc(190px + 1.5rem) !important;
-    padding-right: calc(240px + 1.5rem) !important;
+    padding-left: calc(190px + 1rem) !important;
+    padding-right: calc(240px + 1rem) !important;
     box-sizing: border-box !important;
     width: 100% !important;
   }
-  /* Also pad the bottom-bar inside footer that holds copyright/links */
-  .site-footer .footer-bottom,
-  .site-footer .footer-bottom-row {
-    box-sizing: border-box;
-  }
-
-  /* Inner content that must stay inside the center column */
-  .community-body #prayer-compose > div,
-  .community-body .prayer-filter,
-  .community-body .friends-search,
-  .community-body .community-nav,
-  .community-body .friends-section .listen-layout,
-  .community-body .friends-section .store-layout,
-  .community-body .friends-section .friends-topics,
-  .community-body .friends-section .friends-cat-header,
-  .community-body #community-grid,
-  .community-body #community-sidebar {
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-
-  /* eLibrary grid: constrain to available column width */
-  .elibrary-grid {
-    max-width: 100%;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  /* Friends shelf: constrain cards to column */
-  .listen-shelf, .store-grid, .friends-search {
-    max-width: 100%;
-    overflow-x: hidden;
-    box-sizing: border-box;
-  }
-  .friends-section { max-width: 100%; overflow-x: hidden; }
-  .friends-section * { max-width: 100%; }
 }
-
 @media(min-width:1280px) {
-  .left-nav { width: 220px; }
-  .social-main { margin-left: 220px !important; margin-right: 270px !important; }
-  .social-sidebar { width: 270px; }
-  .site-footer { padding-left: calc(220px + 1.5rem) !important; padding-right: calc(270px + 1.5rem) !important; }
+  .social-wrapper { grid-template-columns: 220px 1fr 270px !important; }
+  .channel-bar { padding-left: 220px !important; padding-right: 270px !important; }
+  .site-footer { padding-left: calc(220px + 1rem) !important; padding-right: calc(270px + 1rem) !important; }
 }
 @media(min-width:1440px) {
-  .left-nav { width: 240px; }
-  .social-main { margin-left: 240px !important; margin-right: 300px !important; }
-  .social-sidebar { width: 300px; }
-  .site-footer { padding-left: calc(240px + 1.5rem) !important; padding-right: calc(300px + 1.5rem) !important; }
+  .social-wrapper { grid-template-columns: 240px 1fr 300px !important; }
+  .channel-bar { padding-left: 240px !important; padding-right: 300px !important; }
+  .site-footer { padding-left: calc(240px + 1rem) !important; padding-right: calc(300px + 1rem) !important; }
 }
-@media(min-width:1440px) {
 /* Profile card */
 .left-nav__profile {
   display: flex; flex-direction: column; align-items: center;

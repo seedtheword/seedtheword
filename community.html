@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -6,13 +6,13 @@
   <meta name="description" content="Daily Bible reading, Saturday studies, livestreams, and the people we walk with. Join the Seed the Word community.">
   <meta property="og:site_name" content="Seed the Word Ministry">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Community — Seed the Word Ministry">
+  <meta property="og:title" content="Community � Seed the Word Ministry">
   <meta property="og:description" content="Read with us Monday through Friday. Study live on Saturdays. Connect on Telegram, Spotify, Twitch, and Instagram.">
   <meta property="og:image" content="https://seedtheword.org/assets/images/og-image.jpg">
   <meta property="og:url" content="https://seedtheword.org/community.html">
   <link rel="canonical" href="https://seedtheword.org/community.html">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Community — Seed the Word Ministry</title>
+  <title>Community � Seed the Word Ministry</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <!-- Extra display fonts for Verse Studio -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Oswald:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Pacifico&display=swap">
@@ -27,14 +27,14 @@
   <link rel="stylesheet" href="assets/css/community-social.css?v=5">
   <script src="assets/js/theme-toggle.js?v=1"></script>
   <style>
-/* ═══════════════════════════════════════════════════════════
-   Community — Premium social-app UI  (inline wins by order)
+/* -----------------------------------------------------------
+   Community � Premium social-app UI  (inline wins by order)
    Visual system: neutral #F0F2F5 bg, white cards, deep olive
    active states, gold accents. Instagram/Facebook density.
-   ═══════════════════════════════════════════════════════════ */
+   ----------------------------------------------------------- */
 
-/* ── Local overrides for social-app feel ────────────────── */
-/* MOBILE (< 1024px): original codex cream palette — warm, clean */
+/* -- Local overrides for social-app feel ------------------ */
+/* MOBILE (< 1024px): original codex cream palette � warm, clean */
 .community-body {
   --comm-bg:         var(--color-bg);
   --comm-card:       var(--color-bg-elevated);
@@ -65,7 +65,7 @@
   --htext: #e8e6e3; --hmuted: #7c8490;
 }
 
-/* DESKTOP (≥ 1024px): heavenly palette */
+/* DESKTOP (= 1024px): heavenly palette */
 @media (min-width: 1024px) {
   .community-body {
     --comm-bg:         var(--sky);
@@ -78,7 +78,7 @@
   }
 }
 
-/* ── Page base ──────────────────────────────────────────── */
+/* -- Page base -------------------------------------------- */
 html { overflow-x: hidden; } /* prevent horizontal scroll from fixed sidebars */
 body.community-body {
   background: var(--comm-bg);
@@ -88,7 +88,7 @@ body.community-body {
 }
 @media(min-width:1024px){ body.community-body { padding-bottom: 0; } }
 
-/* ── Channel bar ─────────────────────────────────────────── */
+/* -- Channel bar ------------------------------------------- */
 /* Mobile: original cream glass pill bar */
 .channel-bar {
   position: sticky; top: 0; z-index: 100;
@@ -183,16 +183,16 @@ body.community-body {
 .channel-tab__badge:empty { display: none; }
 @keyframes badgePop { from{transform:scale(0);} to{transform:scale(1);} }
 
-/* ── Layout — mobile base ───────────────────────────────── */
+/* -- Layout � mobile base --------------------------------- */
 .social-wrapper { width: 100%; }
 .social-main { max-width: 680px; margin: 0 auto; padding: 1.25rem 1rem; }
 .left-nav { display: none; }
 @media(max-width:1023px) { .social-sidebar { display: none; } }
 
-/* ── Desktop 3-col: flex layout ──────────────────────────── */
+/* -- Desktop 3-col: flex layout ---------------------------- */
 @media(min-width:1024px) {
   html, body.community-body { overflow-x: hidden; }
-  /* Flex row — no grid, no auto-placement complications */
+  /* Flex row � no grid, no auto-placement complications */
   .social-wrapper {
     display: flex !important;
     flex-direction: row !important;
@@ -208,8 +208,8 @@ body.community-body {
     flex-direction: column;
     gap: 0;
     position: sticky !important;
-    top: 132px !important;
-    max-height: calc(100vh - 132px) !important;
+    top: 52px !important;
+    max-height: calc(100vh - 52px) !important;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 1rem 0.5rem 1rem 0.75rem;
@@ -239,8 +239,8 @@ body.community-body {
     max-width: 240px !important;
     display: block !important;
     position: sticky !important;
-    top: 132px !important;
-    max-height: calc(100vh - 132px) !important;
+    top: 52px !important;
+    max-height: calc(100vh - 52px) !important;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 1rem 0.75rem 1rem 0.5rem;
@@ -387,9 +387,9 @@ body.community-body {
 .left-nav__stat:last-child { border-right: none; }
 .left-nav__stat-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; color: var(--htext); line-height: 1.2; }
 .left-nav__stat-label { font-size: 0.56rem; color: var(--hmuted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.1rem; text-align: center; }
-/* .social-sidebar hidden on mobile only — desktop override is in the @media block above */
+/* .social-sidebar hidden on mobile only � desktop override is in the @media block above */
 
-/* ── Sidebar cards — clean white boxes ───────────────────── */
+/* -- Sidebar cards � clean white boxes --------------------- */
 .sidebar-card {
   background: var(--comm-card);
   border: 1px solid var(--comm-border);
@@ -408,7 +408,7 @@ body.community-body {
   border-bottom: 1px solid var(--comm-border);
 }
 
-/* ── Section header cards ────────────────────────────────── */
+/* -- Section header cards ---------------------------------- */
 /* Mobile: original left-gold-border style */
 .section-header-card {
   background: var(--comm-card);
@@ -429,7 +429,7 @@ body.community-body {
 }
 .section-header-card .section-desc { margin-top: 0.35rem !important; }
 
-/* ── Section titles ──────────────────────────────────────── */
+/* -- Section titles ---------------------------------------- */
 .community-body .section-title {
   font-family: var(--font-serif) !important;
   font-weight: 700 !important; font-size: 1.25rem !important;
@@ -449,7 +449,7 @@ body.community-body {
 }
 .section-header-card .section-desc { margin-top: 0.3rem !important; }
 
-/* ── Channel sections ───────────────────────────────────── */
+/* -- Channel sections ------------------------------------- */
 .channel-section {
   display: none;
   visibility: hidden;
@@ -486,7 +486,7 @@ body.community-body {
   to   { opacity: 1; transform: none; }
 }
 
-/* ── Events collapse ─────────────────────────────────────── */
+/* -- Events collapse --------------------------------------- */
 .events-collapse {
   background: var(--comm-card);
   border: 1px solid var(--comm-border);
@@ -528,7 +528,7 @@ body.community-body {
 .event-item__category { display: inline-flex; align-items: center; gap: 0.25rem; font-family: var(--font-mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); margin-top: 0.2rem; }
 .event-item__category::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--color-gold); }
 
-/* ── CTA card — olive gradient with gold accent ───────────── */
+/* -- CTA card � olive gradient with gold accent ------------- */
 .cta-card {
   background: linear-gradient(145deg, var(--color-olive) 0%, #1e3a2f 100%);
   border-radius: var(--comm-radius);
@@ -567,7 +567,7 @@ body.community-body {
 .cta-card__active-dot { width: 6px; height: 6px; border-radius: 50%; background: #2ecc71; animation: pulse 1.5s infinite; }
 @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
 
-/* ── Compose box ─────────────────────────────────────────── */
+/* -- Compose box ------------------------------------------- */
 /* Mobile: original styling with 1.25rem padding */
 .compose-box {
   background: var(--comm-card);
@@ -624,7 +624,7 @@ body.community-body {
 .compose-box__post-btn:active { transform: scale(0.97); }
 .compose-box__post-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ── Login prompt ────────────────────────────────────────── */
+/* -- Login prompt ------------------------------------------ */
 /* Mobile: original soft gradient */
 .login-prompt {
   background: linear-gradient(135deg, var(--color-olive-soft), var(--color-gold-soft));
@@ -667,7 +667,7 @@ body.community-body {
 .login-prompt__btn--primary { background: var(--color-olive); color: #fff; }
 .login-prompt__btn--telegram { background: #0088cc; color: #fff; }
 
-/* ── Post cards — white card with true shadow ────────────── */
+/* -- Post cards � white card with true shadow -------------- */
 .post-card {
   background: var(--comm-card);
   border: 1px solid var(--comm-border);
@@ -726,7 +726,7 @@ body.community-body {
 .post-card__action.is-liked { color: var(--color-gold); }
 .post-card__action svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-/* ── Comments ────────────────────────────────────────────── */
+/* -- Comments ---------------------------------------------- */
 .post-card__comments { margin-top: 0.65rem; }
 .comment { display: flex; gap: 0.45rem; padding: 0.4rem 0; }
 .comment__avatar { width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--comm-bg); display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 700; color: var(--color-text-muted); flex-shrink: 0; }
@@ -749,13 +749,13 @@ body.community-body {
 }
 .comment-compose__input:focus { outline: none; border-color: var(--color-olive); }
 
-/* ── Role badges ─────────────────────────────────────────── */
+/* -- Role badges ------------------------------------------- */
 .role-badge { display: inline-flex; align-items: center; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.02em; padding: 0.07rem 0.38rem; border-radius: 999px; margin-left: 0.22rem; vertical-align: middle; }
 .role-badge--super { background: rgba(16,185,129,0.14); color: #059669; }
 .role-badge--admin { background: rgba(59,130,246,0.14); color: #2563eb; }
 .role-badge--member { background: rgba(100,116,139,0.1); color: var(--color-text-muted); }
 
-/* ── Post menu ───────────────────────────────────────────── */
+/* -- Post menu --------------------------------------------- */
 .post-card__menu { position: relative; margin-left: auto; }
 .post-card__menu-btn {
   background: none; border: none; font-size: 1.2rem; line-height: 1;
@@ -776,12 +776,12 @@ body.community-body {
 .post-card__menu-list button { background: none; border: none; text-align: left; padding: 0.48rem 0.65rem; font-size: 0.8rem; color: var(--color-text); cursor: pointer; border-radius: 7px; font-family: var(--font-sans); transition: background 0.12s ease; }
 .post-card__menu-list button:hover { background: var(--comm-bg); }
 
-/* ── Post media ──────────────────────────────────────────── */
+/* -- Post media -------------------------------------------- */
 .post-card__media { margin: 0.4rem -1rem 0.65rem; overflow: hidden; }
 .post-card__media img { width: 100%; display: block; max-height: 480px; object-fit: cover; cursor: zoom-in; transition: transform 0.3s ease; }
 .post-card__media img:hover { transform: scale(1.015); }
 
-/* ── Lightbox ────────────────────────────────────────────── */
+/* -- Lightbox ---------------------------------------------- */
 .img-lightbox { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; transition: opacity 0.2s ease; cursor: zoom-out; }
 .img-lightbox.is-open { opacity: 1; }
 .img-lightbox__img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); animation: lightboxIn 0.22s ease; }
@@ -799,7 +799,7 @@ body.community-body {
 .post-card--hidden { opacity: 0.6; border-style: dashed; }
 .post-edit { margin: 0.5rem 0; }
 
-/* ── Author pop ──────────────────────────────────────────── */
+/* -- Author pop -------------------------------------------- */
 .author-link { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: var(--color-text); cursor: pointer; }
 .author-link:hover { color: var(--color-olive); text-decoration: underline; }
 .post-card__avatar[data-author] { cursor: pointer; }
@@ -814,7 +814,7 @@ body.community-body {
 .author-filter-banner { background: var(--color-olive-soft); border-radius: 10px; padding: 0.55rem 0.85rem; font-size: 0.82rem; color: var(--color-text); margin-bottom: 0.65rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .author-filter-banner button { background: none; border: 1px solid var(--comm-border); border-radius: 999px; padding: 0.28rem 0.65rem; font-size: 0.72rem; font-weight: 700; cursor: pointer; color: var(--color-text); }
 
-/* ── Share modal ─────────────────────────────────────────── */
+/* -- Share modal ------------------------------------------- */
 .share-modal { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem; animation: fadeIn 0.15s ease; }
 .share-modal__sheet { background: var(--comm-card); border-radius: 14px; width: 100%; max-width: 360px; padding: 1.4rem; box-shadow: 0 20px 50px rgba(0,0,0,0.25); animation: modalSpring 0.28s cubic-bezier(0.34,1.56,0.64,1); }
 @keyframes modalSpring { from{transform:scale(0.92) translateY(10px);opacity:0;} to{transform:none;opacity:1;} }
@@ -827,7 +827,7 @@ body.community-body {
 .share-modal__close:hover { border-color: var(--color-olive); color: var(--color-olive); }
 @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
 
-/* ── Reading card ────────────────────────────────────────── */
+/* -- Reading card ------------------------------------------ */
 .reading-card { background: var(--comm-card); border: 1px solid var(--comm-border); border-radius: var(--comm-radius); padding: 1rem 1.15rem; margin-bottom: 0.75rem; position: relative; overflow: hidden; }
 .reading-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--color-gold), var(--color-olive)); }
 .reading-card__label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-gold); margin-bottom: 0.35rem; }
@@ -835,12 +835,12 @@ body.community-body {
 .reading-card__expand { margin-top: 0.5rem; font-size: 0.74rem; font-weight: 600; color: var(--color-olive); background: none; border: none; cursor: pointer; padding: 0.28rem 0.55rem; border-radius: var(--radius-full); transition: background 0.15s ease; }
 .reading-card__expand:hover { background: var(--color-olive-soft); }
 
-/* ── Prayer filter ───────────────────────────────────────── */
+/* -- Prayer filter ----------------------------------------- */
 .prayer-filter { position: relative; display: inline-flex; background: var(--comm-bg); border-radius: 999px; padding: 3px; margin-bottom: 0.75rem; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
 .prayer-filter__btn { position: relative; z-index: 1; padding: 0.48rem 1rem; border: none; border-radius: 999px; font-size: 0.78rem; font-weight: 700; font-family: var(--font-sans); cursor: pointer; background: transparent; color: var(--color-text-muted); transition: color 0.2s ease; min-height: 36px; }
 .prayer-filter__btn.is-active { background: var(--color-olive); color: #fff; box-shadow: 0 2px 8px rgba(44,74,62,0.3); }
 
-/* ── eLibrary grid ───────────────────────────────────────── */
+/* -- eLibrary grid ----------------------------------------- */
 .elibrary-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem; }
 @media(min-width:500px){ .elibrary-grid { grid-template-columns: 1fr 1fr; } }
 .elibrary-card {
@@ -863,7 +863,7 @@ body.community-body {
 .elibrary-card__badge--free { background: var(--color-olive-soft); color: var(--color-olive); }
 .elibrary-card__badge--coming { background: var(--comm-bg); color: var(--color-text-muted); }
 
-/* ── Verse Studio promo card ─────────────────────────────── */
+/* -- Verse Studio promo card ------------------------------- */
 .vs-promo {
   display: flex; align-items: center; gap: 0.9rem;
   width: 100%; text-align: left; cursor: pointer;
@@ -895,7 +895,7 @@ body.community-body {
 .vs-promo__go { font-size: 0.8rem; font-weight: 700; color: var(--color-gold); white-space: nowrap; flex-shrink: 0; transition: transform 0.15s ease; }
 .vs-promo:hover .vs-promo__go { transform: translateX(3px); }
 
-/* ── Bottom nav ──────────────────────────────────────────── */
+/* -- Bottom nav -------------------------------------------- */
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
   background: var(--comm-card);
@@ -918,7 +918,7 @@ body.community-body {
 .bottom-nav__item svg { width: 22px; height: 22px; flex-shrink: 0; }
 .bottom-nav__label { white-space: nowrap; }
 
-/* ── Sidebar ─────────────────────────────────────────────── */
+/* -- Sidebar ----------------------------------------------- */
 .sidebar-link { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0; font-size: 0.82rem; font-weight: 500; color: var(--color-text); text-decoration: none; transition: color 0.15s ease; }
 .sidebar-link:hover { color: var(--color-olive); }
 .sidebar-link__icon { width: 26px; height: 26px; border-radius: 8px; background: var(--comm-bg); display: flex; align-items: center; justify-content: center; font-size: 0.82rem; flex-shrink: 0; }
@@ -941,7 +941,7 @@ body.community-body {
 }
 .sidebar-cta__btn:hover { background: rgba(255,255,255,0.28); border-color: rgba(255,255,255,0.65); }
 
-/* ── Staggered feed entry ────────────────────────────────── */
+/* -- Staggered feed entry ---------------------------------- */
 .stagger-child { opacity: 0; animation: staggerIn 0.36s cubic-bezier(0.2,0,0,1) forwards; }
 @keyframes staggerIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:none;} }
 .stagger-child:nth-child(1){animation-delay:0.04s;}
@@ -950,18 +950,18 @@ body.community-body {
 .stagger-child:nth-child(4){animation-delay:0.19s;}
 .stagger-child:nth-child(n+5){animation-delay:0.24s;}
 
-/* ── Scroll-reveal ───────────────────────────────────────── */
+/* -- Scroll-reveal ----------------------------------------- */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.4s ease, transform 0.4s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* ── Desktop premium animations — subtle, smooth, social-app feel ── */
+/* -- Desktop premium animations � subtle, smooth, social-app feel -- */
 @media (min-width: 1024px) {
-  /* Page background — very faint sky tint, not a gradient wash */
+  /* Page background � very faint sky tint, not a gradient wash */
   body.community-body {
     background: var(--sky);
   }
 
-  /* Post cards — crisp lift on hover, no scale distortion */
+  /* Post cards � crisp lift on hover, no scale distortion */
   .post-card {
     transition: transform 0.22s cubic-bezier(0.2,0,0,1), box-shadow 0.22s ease !important;
   }
@@ -970,19 +970,19 @@ body.community-body {
     box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.05) !important;
   }
 
-  /* eLibrary cards — same lift, gold border flash */
+  /* eLibrary cards � same lift, gold border flash */
   .elibrary-card:hover {
     transform: translateY(-3px) !important;
     box-shadow: 0 8px 28px rgba(0,0,0,0.09) !important;
     border-color: rgba(255,179,71,0.5) !important;
   }
 
-  /* Sidebar + CTA cards — gentle lift */
+  /* Sidebar + CTA cards � gentle lift */
   .sidebar-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
   }
-  /* Sidebar CTA — clean warm accent, no heavy gradient */
+  /* Sidebar CTA � clean warm accent, no heavy gradient */
   .sidebar-cta {
     background: #fff !important;
     border: 1px solid rgba(255,179,71,0.3) !important;
@@ -1003,7 +1003,7 @@ body.community-body {
   /* VS promo */
   .vs-promo:hover { transform: translateY(-3px) !important; box-shadow: 0 8px 28px rgba(0,0,0,0.09) !important; }
 
-  /* Channel tabs — icon spring on activation only */
+  /* Channel tabs � icon spring on activation only */
   .community-body .channel-tab.is-active .channel-tab__icon {
     animation: tabIconPop 0.3s cubic-bezier(0.34,1.56,0.64,1);
   }
@@ -1013,7 +1013,7 @@ body.community-body {
     100% { transform: scale(1); }
   }
 
-  /* Section entrance — cards slide up cleanly */
+  /* Section entrance � cards slide up cleanly */
   @keyframes cardIn {
     from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: none; }
@@ -1024,13 +1024,13 @@ body.community-body {
   .channel-section.is-active .post-card:nth-child(3) { animation-delay: 0.13s; }
   .channel-section.is-active .post-card:nth-child(n+4){ animation-delay: 0.18s; }
 
-  /* Compose box — gold focus ring, no gradient */
+  /* Compose box � gold focus ring, no gradient */
   .compose-box:focus-within {
     box-shadow: 0 0 0 3px rgba(255,179,71,0.2), 0 4px 16px rgba(0,0,0,0.07) !important;
     border-color: var(--sun) !important;
   }
 
-  /* Login prompt — white card, warm top accent line only */
+  /* Login prompt � white card, warm top accent line only */
   .login-prompt {
     background: #fff !important;
     border: 1px solid rgba(255,179,71,0.25) !important;
@@ -1041,7 +1041,7 @@ body.community-body {
     height: 3px !important;
   }
 
-  /* Section header — white card, single warm left border */
+  /* Section header � white card, single warm left border */
   .section-header-card {
     background: #fff !important;
     border: 1px solid rgba(255,179,71,0.25) !important;
@@ -1049,11 +1049,11 @@ body.community-body {
     border-top: 1px solid rgba(255,179,71,0.25) !important;
   }
 
-  /* Events collapse — plain white */
+  /* Events collapse � plain white */
   .events-collapse { background: #fff !important; }
 }
 
-/* ── Dark mode ───────────────────────────────────────────── */
+/* -- Dark mode --------------------------------------------- */
 [data-theme="dark"] .cta-card { background: linear-gradient(145deg, #1a3028 0%, #0f1f18 100%); }
 [data-theme="dark"] .sidebar-cta { background: linear-gradient(145deg, #1a3028 0%, #0f1f18 100%); }
 [data-theme="dark"] .site-header { background: rgba(24,25,26,0.95) !important; border-bottom-color: var(--comm-border) !important; box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important; }
@@ -1068,19 +1068,19 @@ body.community-body {
 [data-theme="dark"] #site-nav { background: var(--comm-card) !important; }
 [data-theme="dark"] .login-prompt { border-color: var(--comm-border); background: var(--comm-card); }
 
-/* ── Theme toggle ────────────────────────────────────────── */
+/* -- Theme toggle ------------------------------------------ */
 .footer-theme-toggle { position: relative; display: inline-block; width: 36px; height: 20px; background: var(--comm-border); border-radius: 10px; cursor: pointer; vertical-align: middle; margin-left: 0.5rem; border: none; padding: 0; transition: background 0.2s ease; }
 .footer-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 [data-theme="dark"] .footer-theme-toggle { background: var(--color-gold); }
 [data-theme="dark"] .footer-theme-toggle::after { transform: translateX(16px); }
 
-/* ── Empty state ─────────────────────────────────────────── */
+/* -- Empty state ------------------------------------------- */
 .empty-state { text-align: center; padding: 3rem 2rem; color: var(--color-text-muted); }
 .empty-state__icon { font-size: 2.4rem; margin-bottom: 0.85rem; opacity: 0.45; }
 .empty-state__title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.35rem; }
 .empty-state__text { font-size: 0.84rem; line-height: 1.6; max-width: 300px; margin: 0 auto; }
 
-/* ── Reduced motion ──────────────────────────────────────── */
+/* -- Reduced motion ---------------------------------------- */
 @media(prefers-reduced-motion:reduce) {
   .stagger-child, .reveal, .channel-section.is-active,
   .post-card, .elibrary-card, .cta-card, .vs-promo, .channel-tab { animation: none !important; transition: none !important; }
@@ -1088,14 +1088,14 @@ body.community-body {
   .reveal { opacity: 1; transform: none; }
 }
   </style>
-  <!-- Forkful warm theme layer — loaded LAST so it refines the inline styles above -->
+  <!-- Forkful warm theme layer � loaded LAST so it refines the inline styles above -->
   <link rel="stylesheet" href="assets/css/community-forkful.css?v=28">
   <link rel="stylesheet" href="assets/css/verse-studio.css?v=9">
-  <!-- DaisyUI v5 (class-based only) — must be the LAST stylesheet so base
+  <!-- DaisyUI v5 (class-based only) � must be the LAST stylesheet so base
        layout and codex tokens always win. Brand colors forced to codex below. -->
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
   <style>
-    /* DaisyUI brand overrides — force exact codex colors (OKLCH drift fix) */
+    /* DaisyUI brand overrides � force exact codex colors (OKLCH drift fix) */
     :root, [data-theme="light"], [data-theme="dark"] {
       --rounded-box: 1rem;
       --rounded-btn: 0.625rem;
@@ -1108,10 +1108,10 @@ body.community-body {
     .btn-secondary:hover { background-color: var(--color-gold-hover) !important; border-color: var(--color-gold-hover) !important; }
     .btn-outline { border-color: var(--color-border) !important; color: var(--color-text) !important; }
   </style>
-  <!-- GRID LAYOUT OVERRIDE — loaded absolutely last, highest possible specificity -->
+  <!-- GRID LAYOUT OVERRIDE � loaded absolutely last, highest possible specificity -->
   <style id="community-grid-override">
     @media(min-width:1024px){
-      /* FLEX layout override — grid was fighting other CSS */
+      /* FLEX layout override � grid was fighting other CSS */
       #social-wrapper {
         display: flex !important;
         flex-direction: row !important;
@@ -1138,7 +1138,7 @@ body.community-body {
         display: block !important;
         align-self: flex-start !important;
         position: sticky !important;
-        top: 132px !important;
+        top: 52px !important;
         visibility: visible !important;
         background: #fff !important;
         border-left: 1px solid #E4E6EB !important;
@@ -1179,7 +1179,7 @@ body.community-body {
   <div class="container">
     <div class="header-left">
       <a href="index.html" class="site-logo"><img src="assets/images/stw-logo.jpg" alt="Seed the Word" class="site-logo__img"> Seed the Word</a>
-      <div class="header-verse"><span class="header-verse__text">"He answered and said unto them, He that soweth the good seed is the Son of man;" — Matthew 13:37 KJV</span></div>
+      <div class="header-verse"><span class="header-verse__text">"He answered and said unto them, He that soweth the good seed is the Son of man;" � Matthew 13:37 KJV</span></div>
     </div>
     <nav id="site-nav">
       <ul class="nav-links">
@@ -1203,45 +1203,45 @@ body.community-body {
 
 <nav class="channel-bar" role="tablist" aria-label="Community channels">
   <button class="channel-tab is-active" data-channel="home" role="tab" aria-selected="true" aria-label="Home">
-    <span class="channel-tab__icon">🏠</span>
+    <span class="channel-tab__icon">??</span>
     <span class="channel-tab__label">Home</span>
     <span class="channel-tab__badge" id="badge-home"></span>
   </button>
   <button class="channel-tab" data-channel="scripture" role="tab" aria-selected="false" aria-label="Scripture">
-    <span class="channel-tab__icon">📖</span>
+    <span class="channel-tab__icon">??</span>
     <span class="channel-tab__label">Scripture</span>
     <span class="channel-tab__badge" id="badge-scripture"></span>
   </button>
   <button class="channel-tab" data-channel="prayer" role="tab" aria-selected="false" aria-label="Prayer">
-    <span class="channel-tab__icon">🙏</span>
+    <span class="channel-tab__icon">??</span>
     <span class="channel-tab__label">Prayer</span>
     <span class="channel-tab__badge" id="badge-prayer"></span>
   </button>
   <button class="channel-tab" data-channel="library" role="tab" aria-selected="false" aria-label="eLibrary">
-    <span class="channel-tab__icon">📚</span>
+    <span class="channel-tab__icon">??</span>
     <span class="channel-tab__label">eLibrary</span>
     <span class="channel-tab__badge" id="badge-library"></span>
   </button>
   <button class="channel-tab" data-channel="friends" role="tab" aria-selected="false" aria-label="Friends in Jesus">
-    <span class="channel-tab__icon">✨</span>
+    <span class="channel-tab__icon">?</span>
     <span class="channel-tab__label">Friends</span>
     <span class="channel-tab__badge" id="badge-friends"></span>
   </button>
 </nav>
 
 <div class="social-wrapper" id="social-wrapper">
-  <!-- ── Left nav sidebar (desktop only) ─────────────────── -->
+  <!-- -- Left nav sidebar (desktop only) ------------------- -->
   <nav class="left-nav" aria-label="Community navigation">
-    <!-- Profile card — populated by JS once session loads -->
+    <!-- Profile card � populated by JS once session loads -->
     <div class="left-nav__profile" id="left-nav-profile">
       <!-- Avatar: shows photo if available, else initials -->
       <div class="left-nav__avatar" id="left-nav-avatar">
         <img id="left-nav-avatar-img" alt="Your profile photo" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;">
-        <span id="left-nav-avatar-initials">🌟</span>
+        <span id="left-nav-avatar-initials">??</span>
       </div>
       <div class="left-nav__name" id="left-nav-name">Welcome</div>
       <div class="left-nav__sub" id="left-nav-sub">Community member</div>
-      <!-- Settings / profile link — only shown when logged in -->
+      <!-- Settings / profile link � only shown when logged in -->
       <a href="team.html" class="left-nav__settings" id="left-nav-settings" style="display:none;" aria-label="Profile settings">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         Profile &amp; Settings
@@ -1255,31 +1255,31 @@ body.community-body {
     <!-- Nav items -->
     <ul class="left-nav__list">
       <li><button class="left-nav__item left-nav__item--active" data-channel="home" onclick="switchChannel('home')">
-        <span class="left-nav__icon">🏠</span><span>Home</span>
+        <span class="left-nav__icon">??</span><span>Home</span>
         <span class="left-nav__badge" id="lnav-badge-home"></span>
       </button></li>
       <li><button class="left-nav__item" data-channel="scripture" onclick="switchChannel('scripture')">
-        <span class="left-nav__icon">📖</span><span>Scripture</span>
+        <span class="left-nav__icon">??</span><span>Scripture</span>
         <span class="left-nav__badge" id="lnav-badge-scripture"></span>
       </button></li>
       <li><button class="left-nav__item" data-channel="prayer" onclick="switchChannel('prayer')">
-        <span class="left-nav__icon">🙏</span><span>Prayer</span>
+        <span class="left-nav__icon">??</span><span>Prayer</span>
         <span class="left-nav__badge" id="lnav-badge-prayer"></span>
       </button></li>
       <li><button class="left-nav__item" data-channel="library" onclick="switchChannel('library')">
-        <span class="left-nav__icon">📚</span><span>eLibrary</span>
+        <span class="left-nav__icon">??</span><span>eLibrary</span>
         <span class="left-nav__badge" id="lnav-badge-library"></span>
       </button></li>
       <li><button class="left-nav__item" data-channel="friends" onclick="switchChannel('friends')">
-        <span class="left-nav__icon">✨</span><span>Friends</span>
+        <span class="left-nav__icon">?</span><span>Friends</span>
         <span class="left-nav__badge" id="lnav-badge-friends"></span>
       </button></li>
     </ul>
     <div class="left-nav__divider"></div>
     <ul class="left-nav__list left-nav__list--links">
-      <li><a class="left-nav__item" href="connect.html"><span class="left-nav__icon">💌</span><span>Connect</span></a></li>
-      <li><a class="left-nav__item" href="news.html"><span class="left-nav__icon">📰</span><span>News</span></a></li>
-      <li><a class="left-nav__item" href="start-here.html"><span class="left-nav__icon">🌱</span><span>Start Here</span></a></li>
+      <li><a class="left-nav__item" href="connect.html"><span class="left-nav__icon">??</span><span>Connect</span></a></li>
+      <li><a class="left-nav__item" href="news.html"><span class="left-nav__icon">??</span><span>News</span></a></li>
+      <li><a class="left-nav__item" href="start-here.html"><span class="left-nav__icon">??</span><span>Start Here</span></a></li>
     </ul>
     <!-- Community pulse: prayer count + member count -->
     <div class="left-nav__stats" id="left-nav-stats">
@@ -1287,20 +1287,20 @@ body.community-body {
         <span class="left-nav__stat-num" id="lnav-stat-prayers">
           <span class="skeleton skeleton--text" style="width:2.5rem;height:1rem;display:inline-block;"></span>
         </span>
-        <span class="left-nav__stat-label">🙏 Prayers</span>
+        <span class="left-nav__stat-label">?? Prayers</span>
       </div>
       <div class="left-nav__stat">
         <span class="left-nav__stat-num" id="lnav-stat-members">
           <span class="skeleton skeleton--text" style="width:2.5rem;height:1rem;display:inline-block;"></span>
         </span>
-        <span class="left-nav__stat-label">👥 Community</span>
+        <span class="left-nav__stat-label">?? Community</span>
       </div>
     </div>
   </nav>
 
   <main class="social-main">
     <section class="channel-section is-active" id="channel-home">
-      <!-- Home hero — Today's Reading leads, with a soft activity summary below -->
+      <!-- Home hero � Today's Reading leads, with a soft activity summary below -->
       <div class="fk-hero fk-hero--reading stagger-child">
         <span class="fk-hero__eyebrow">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -1308,19 +1308,19 @@ body.community-body {
         </span>
         <button type="button" class="hero-reading__ref-btn" onclick="switchChannel('scripture')" title="Read &amp; discuss in Scripture">
           <span class="hero-reading__ref" id="hero-reading-ref"><span class="skeleton skeleton--title" style="width:14ch;height:2.1rem;display:inline-block;"></span></span>
-          <span class="hero-reading__go">Read &amp; discuss in Scripture →</span>
+          <span class="hero-reading__go">Read &amp; discuss in Scripture ?</span>
         </button>
-        <p class="fk-hero__sub">Walk through today's chapter together — read it, highlight verses, keep your notes, and talk it over with the community.</p>
+        <p class="fk-hero__sub">Walk through today's chapter together � read it, highlight verses, keep your notes, and talk it over with the community.</p>
         <div class="hero-reading__links">
           <a class="hero-chip stagger-child" href="start-here.html">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:0.3rem" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
             New? Start the 20-day plan
           </a>
           <button type="button" class="hero-chip stagger-child" onclick="switchChannel('prayer')">
-            🙏 Prayer Wall
+            ?? Prayer Wall
           </button>
           <button type="button" class="hero-chip hero-chip--primary stagger-child" onclick="switchChannel('scripture')">
-            📖 Read Today's Chapter
+            ?? Read Today's Chapter
           </button>
         </div>
         <div class="hero-dash" id="hero-dash">
@@ -1330,36 +1330,36 @@ body.community-body {
 
       <!-- New feature promo: Verse Studio -->
       <button type="button" class="vs-promo reveal" id="vs-promo" onclick="switchChannel('scripture');setTimeout(function(){var b=document.getElementById('vs-open');if(b){b.click();}var el=document.getElementById('verse-studio');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},450);">
-        <span class="vs-promo__badge">✦ NEW</span>
-        <span class="vs-promo__icon" aria-hidden="true">🎬</span>
+        <span class="vs-promo__badge">? NEW</span>
+        <span class="vs-promo__icon" aria-hidden="true">??</span>
         <span class="vs-promo__body">
-          <span class="vs-promo__title">Verse Studio — animated Scripture clips</span>
-          <span class="vs-promo__sub">Turn verses and reading passages into short Reels, Stories, TikToks &amp; Shorts — pick a look, add music, share anywhere.</span>
+          <span class="vs-promo__title">Verse Studio � animated Scripture clips</span>
+          <span class="vs-promo__sub">Turn verses and reading passages into short Reels, Stories, TikToks &amp; Shorts � pick a look, add music, share anywhere.</span>
         </span>
-        <span class="vs-promo__go" aria-hidden="true">Try it →</span>
+        <span class="vs-promo__go" aria-hidden="true">Try it ?</span>
       </button>
 
       <!-- Stories rail (Instagram-style, 24h ephemeral) -->
       <div class="stories-rail" id="stories-rail"></div>
 
-      <!-- Category tiles → jump into channels -->
+      <!-- Category tiles ? jump into channels -->
       <div class="fk-eyebrow-row"><div><span class="fk-eyebrow">Explore</span><h2>Where to next?</h2></div></div>
       <div class="fk-tiles">
-        <button class="fk-tile" type="button" onclick="switchChannel('scripture')"><img class="fk-tile__img" src="assets/images/backgrounds/bible-in-background.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">📖</span><span class="fk-tile__label">Discuss Scripture</span><span class="fk-tile__meta">Readings & discussion</span></button>
-        <button class="fk-tile" type="button" onclick="switchChannel('prayer')"><img class="fk-tile__img" src="assets/images/featured/stw-bibles-giveaway.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">🙏</span><span class="fk-tile__label">Prayer &amp; Thanksgiving</span><span class="fk-tile__meta">Requests & thanks</span></button>
-        <button class="fk-tile" type="button" onclick="switchChannel('library')"><img class="fk-tile__img" src="assets/images/backgrounds/john-3-16.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">📚</span><span class="fk-tile__label">eLibrary</span><span class="fk-tile__meta">Plans & guides</span></button>
-        <button class="fk-tile" type="button" onclick="switchChannel('friends')"><img class="fk-tile__img" src="assets/images/featured/stw-ministry-team.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">✨</span><span class="fk-tile__label">Friends in Jesus</span><span class="fk-tile__meta">Voices we love</span></button>
+        <button class="fk-tile" type="button" onclick="switchChannel('scripture')"><img class="fk-tile__img" src="assets/images/backgrounds/bible-in-background.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">??</span><span class="fk-tile__label">Discuss Scripture</span><span class="fk-tile__meta">Readings & discussion</span></button>
+        <button class="fk-tile" type="button" onclick="switchChannel('prayer')"><img class="fk-tile__img" src="assets/images/featured/stw-bibles-giveaway.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">??</span><span class="fk-tile__label">Prayer &amp; Thanksgiving</span><span class="fk-tile__meta">Requests & thanks</span></button>
+        <button class="fk-tile" type="button" onclick="switchChannel('library')"><img class="fk-tile__img" src="assets/images/backgrounds/john-3-16.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">??</span><span class="fk-tile__label">eLibrary</span><span class="fk-tile__meta">Plans & guides</span></button>
+        <button class="fk-tile" type="button" onclick="switchChannel('friends')"><img class="fk-tile__img" src="assets/images/featured/stw-ministry-team.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="fk-tile__scrim"></span><span class="fk-tile__icon">?</span><span class="fk-tile__label">Friends in Jesus</span><span class="fk-tile__meta">Voices we love</span></button>
       </div>
 
       <div class="fk-eyebrow-row"><div><span class="fk-eyebrow">The Feed</span><h2>What's happening</h2></div></div>
 
       <div class="events-collapse" id="events-collapse">
-        <div class="events-collapse__header" id="events-toggle" aria-expanded="false"><div class="events-collapse__label"><span>📅 Upcoming Events</span><span class="events-collapse__count" id="events-count">2 upcoming</span></div><span class="events-collapse__arrow">▼</span></div>
+        <div class="events-collapse__header" id="events-toggle" aria-expanded="false"><div class="events-collapse__label"><span>?? Upcoming Events</span><span class="events-collapse__count" id="events-count">2 upcoming</span></div><span class="events-collapse__arrow">?</span></div>
         <div class="events-collapse__body"><div class="events-collapse__inner" id="events-list"><div class="event-item"><div class="event-item__date"><span class="event-item__month">Every</span><span class="event-item__day">Mon</span></div><div class="event-item__info"><div class="event-item__title">Fellowship &amp; Worship</div><div class="event-item__time">6:30 PM</div></div></div><div class="event-item"><div class="event-item__date"><span class="event-item__month">Every</span><span class="event-item__day">Sat</span></div><div class="event-item__info"><div class="event-item__title">Study Saturday (Livestream)</div><div class="event-item__time">7:00 PM PT on Twitch</div></div></div></div></div>
       </div>
-      <div class="compose-box" id="compose-box" style="display:none;"><div class="compose-box__header"><div class="compose-box__avatar" id="compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="compose-input" placeholder="Share something with the community... use @ to mention someone" rows="2"></textarea><div class="mention-menu" id="compose-mention-menu" hidden></div></div></div><div class="compose-attach" id="compose-attach-preview" hidden><img id="compose-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="compose-attach-remove" title="Remove photo">×</button></div><div class="compose-ref" id="compose-ref-row" hidden><span class="compose-ref__label">📖 Passage</span><select class="compose-ref__mine" id="compose-ref-mine"><option value="">From my highlights &amp; notes…</option></select><select class="compose-ref__book" id="compose-ref-book"></select><select class="compose-ref__ch" id="compose-ref-ch"></select><input class="compose-ref__v" id="compose-ref-v" placeholder="v. (opt)" inputmode="numeric"></div><div class="compose-box__actions"><input type="file" id="compose-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="compose-photo-btn" title="Add photo">📷 Photo</button><select class="compose-box__select" id="compose-type"><option value="message">💬 Discussion</option><option value="prayer">🙏 Prayer Request</option><option value="thanksgiving">🎉 Thanksgiving</option><option value="bible">📖 Scripture Note</option></select><button class="compose-box__post-btn" id="compose-post-btn">Post</button></div></div>
+      <div class="compose-box" id="compose-box" style="display:none;"><div class="compose-box__header"><div class="compose-box__avatar" id="compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="compose-input" placeholder="Share something with the community... use @ to mention someone" rows="2"></textarea><div class="mention-menu" id="compose-mention-menu" hidden></div></div></div><div class="compose-attach" id="compose-attach-preview" hidden><img id="compose-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="compose-attach-remove" title="Remove photo">�</button></div><div class="compose-ref" id="compose-ref-row" hidden><span class="compose-ref__label">?? Passage</span><select class="compose-ref__mine" id="compose-ref-mine"><option value="">From my highlights &amp; notes�</option></select><select class="compose-ref__book" id="compose-ref-book"></select><select class="compose-ref__ch" id="compose-ref-ch"></select><input class="compose-ref__v" id="compose-ref-v" placeholder="v. (opt)" inputmode="numeric"></div><div class="compose-box__actions"><input type="file" id="compose-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="compose-photo-btn" title="Add photo">?? Photo</button><select class="compose-box__select" id="compose-type"><option value="message">?? Discussion</option><option value="prayer">?? Prayer Request</option><option value="thanksgiving">?? Thanksgiving</option><option value="bible">?? Scripture Note</option></select><button class="compose-box__post-btn" id="compose-post-btn">Post</button></div></div>
       <div class="login-prompt" id="login-prompt">
-        <p class="login-prompt__text">🌱 Join the conversation</p>
+        <p class="login-prompt__text">?? Join the conversation</p>
         <p class="login-prompt__sub">Post prayers, share testimonies, discuss Scripture, and walk with the community.</p>
         <div class="login-prompt__buttons">
           <a href="team.html" class="login-prompt__btn login-prompt__btn--primary">
@@ -1386,39 +1386,39 @@ body.community-body {
 
     <section class="channel-section" id="channel-scripture">
       <div class="section-header-card">
-        <h2 class="section-title">📖 Discuss Scripture</h2>
+        <h2 class="section-title">?? Discuss Scripture</h2>
         <p class="section-desc">Read today's chapter, highlight verses, keep private notes, and discuss it with the community.</p>
       </div>
 
-      <!-- Reading plan band — weekly view, today highlighted, going deeper -->
+      <!-- Reading plan band � weekly view, today highlighted, going deeper -->
       <div class="reading-band is-open" id="reading-band">
         <button class="reading-band__head" id="reading-band-toggle" aria-expanded="true" aria-controls="reading-band-body">
-          <span class="reading-band__eyebrow">📖 Today's Reading</span>
+          <span class="reading-band__eyebrow">?? Today's Reading</span>
           <span class="reading-band__today" id="reading-today-text"><span class="skeleton skeleton--text" style="width:16ch;height:1em;display:inline-block;"></span></span>
-          <span class="reading-band__chev" aria-hidden="true">▾</span>
+          <span class="reading-band__chev" aria-hidden="true">?</span>
         </button>
         <div class="reading-band__body" id="reading-band-body">
           <div class="reading-band__inner">
             <div id="bible-plan-container"></div>
             <div id="going-deeper-container"></div>
-            <p class="reading-band__foot">Brand new? <a href="start-here.html">Try the 20-day plan first →</a></p>
+            <p class="reading-band__foot">Brand new? <a href="start-here.html">Try the 20-day plan first ?</a></p>
           </div>
         </div>
       </div>
 
-      <!-- Bible reader — chapter text, YouVersion link, nav -->
+      <!-- Bible reader � chapter text, YouVersion link, nav -->
       <div id="scripture-main">
       <div class="reader-card" id="reader-card">
         <div class="reader-card__head">
           <div><span class="reader-card__eyebrow" id="reader-eyebrow">Today's Reading</span><h3 class="reader-card__ref" id="reader-ref"><span class="skeleton skeleton--text" style="width:12ch;height:1.5rem;display:inline-block;"></span></h3></div>
-          <a class="reader-card__yv" id="reader-yv" href="https://www.bible.com/" target="_blank" rel="noopener">Open in YouVersion →</a>
+          <a class="reader-card__yv" id="reader-yv" href="https://www.bible.com/" target="_blank" rel="noopener">Open in YouVersion ?</a>
         </div>
         <div class="reader-nav">
-          <button class="reader-nav__btn" id="reader-prev" title="Previous chapter">‹</button>
+          <button class="reader-nav__btn" id="reader-prev" title="Previous chapter">�</button>
           <select class="reader-nav__book" id="reader-book-select"></select>
           <select class="reader-nav__ch" id="reader-ch-select"></select>
-          <button class="reader-nav__btn" id="reader-next" title="Next chapter">›</button>
-          <button class="reader-nav__today" id="reader-today-btn" title="Jump to today's reading">📖 Today</button>
+          <button class="reader-nav__btn" id="reader-next" title="Next chapter">�</button>
+          <button class="reader-nav__today" id="reader-today-btn" title="Jump to today's reading">?? Today</button>
         </div>
         <div class="reader-card__verses" id="reader-verses"><div style="display:flex;flex-direction:column;gap:0.6rem;">
           <span class="skeleton skeleton--text" style="width:95%;"></span>
@@ -1437,15 +1437,15 @@ body.community-body {
           <button class="hl-swatch hl-swatch--green" data-color="green" title="Green"></button>
           <button class="hl-swatch hl-swatch--blue" data-color="blue" title="Blue"></button>
           <button class="hl-swatch hl-swatch--pink" data-color="pink" title="Pink"></button>
-          <button class="hl-swatch hl-swatch--clear" data-color="" title="Clear">⌀</button>
+          <button class="hl-swatch hl-swatch--clear" data-color="" title="Clear">?</button>
         </div>
-        <button class="verse-actions__note" id="verse-note-btn">📝 Note</button>
+        <button class="verse-actions__note" id="verse-note-btn">?? Note</button>
       </div>
 
       <!-- Private notes for this chapter -->
       <div class="mynotes" id="mynotes-block">
         <div class="mynotes__head">
-          <h3 class="mynotes__title">📝 My Scripture Notes</h3>
+          <h3 class="mynotes__title">?? My Scripture Notes</h3>
           <button type="button" class="mynotes__toggle" id="mynotes-toggle" data-scope="chapter">View all my notes</button>
         </div>
         <p class="mynotes__hint" id="mynotes-hint">Your private notes on this chapter. Only you can see these.</p>
@@ -1453,9 +1453,9 @@ body.community-body {
       </div>
 
       <!-- Day-scoped discussion feed -->
-      <div class="scripture-disc__head"><h3 id="scripture-disc-title">💬 Discussion</h3></div>
+      <div class="scripture-disc__head"><h3 id="scripture-disc-title">?? Discussion</h3></div>
       <div id="scripture-compose" class="compose-box" style="display:none;">
-        <div class="compose-box__header"><div class="compose-box__avatar" id="scripture-compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="scripture-input" placeholder="Share a thought on today's chapter… use @ to mention" rows="2"></textarea><div class="mention-menu" id="scripture-mention-menu" hidden></div></div></div>
+        <div class="compose-box__header"><div class="compose-box__avatar" id="scripture-compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="scripture-input" placeholder="Share a thought on today's chapter� use @ to mention" rows="2"></textarea><div class="mention-menu" id="scripture-mention-menu" hidden></div></div></div>
         <div class="compose-box__actions"><button class="compose-box__post-btn" id="scripture-post-btn" style="margin-left:auto;">Post to discussion</button></div>
       </div>
       <div id="scripture-posts-feed"><div class="post-card" style="padding:1.5rem;">
@@ -1473,9 +1473,9 @@ body.community-body {
       <!-- Group chat room (shown when a group is open; hides the reader/discussion) -->
       <div class="group-room" id="group-room" hidden>
         <div class="group-room__bar">
-          <button type="button" class="group-room__back" id="group-back-btn">‹ All groups</button>
+          <button type="button" class="group-room__back" id="group-back-btn">� All groups</button>
           <div class="group-room__titles"><h3 class="group-room__name" id="group-room-name"></h3><span class="group-room__desc" id="group-room-desc"></span></div>
-          <button type="button" class="group-room__menu" id="group-room-menu" title="Group options" hidden>⋯</button>
+          <button type="button" class="group-room__menu" id="group-room-menu" title="Group options" hidden>?</button>
         </div>
         <div id="group-room-feed" class="group-room__feed"><div style="display:flex;flex-direction:column;gap:0.5rem;padding:1rem;">
           <span class="skeleton" style="height:2.5rem;border-radius:14px;width:70%;align-self:flex-start;"></span>
@@ -1483,9 +1483,9 @@ body.community-body {
           <span class="skeleton" style="height:2.5rem;border-radius:14px;width:65%;align-self:flex-start;"></span>
         </div></div>
         <div id="group-compose" class="compose-box" style="display:none;">
-          <div class="compose-box__header"><div class="compose-box__avatar" id="group-compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="group-input" placeholder="Message this group… use @ to mention" rows="2"></textarea><div class="mention-menu" id="group-mention-menu" hidden></div></div></div>
-          <div class="compose-attach" id="group-attach-preview" hidden><img id="group-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="group-attach-remove" title="Remove photo">×</button></div>
-          <div class="compose-box__actions" id="group-compose-actions"><input type="file" id="group-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="group-photo-btn" title="Add photo">📷 Photo</button><button class="compose-box__post-btn" id="group-post-btn" style="margin-left:auto;">Send</button></div>
+          <div class="compose-box__header"><div class="compose-box__avatar" id="group-compose-avatar"></div><div style="flex:1;min-width:0;position:relative;"><textarea class="compose-box__input" id="group-input" placeholder="Message this group� use @ to mention" rows="2"></textarea><div class="mention-menu" id="group-mention-menu" hidden></div></div></div>
+          <div class="compose-attach" id="group-attach-preview" hidden><img id="group-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="group-attach-remove" title="Remove photo">�</button></div>
+          <div class="compose-box__actions" id="group-compose-actions"><input type="file" id="group-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="group-photo-btn" title="Add photo">?? Photo</button><button class="compose-box__post-btn" id="group-post-btn" style="margin-left:auto;">Send</button></div>
         </div>
       </div>
 
@@ -1493,9 +1493,9 @@ body.community-body {
       <div class="groups-block" id="groups-block">
         <div class="groups-block__head">
           <div><span class="groups-block__eyebrow">Group Chats</span><h3 class="groups-block__title">Study together</h3></div>
-          <button type="button" class="groups-block__new" id="groups-new-btn">＋ New group</button>
+          <button type="button" class="groups-block__new" id="groups-new-btn">+ New group</button>
         </div>
-        <p class="groups-block__hint">Create a group chat for any topic — a book, a sermon, a question — and name it whatever you like. Everyone in the community can join the conversation.</p>
+        <p class="groups-block__hint">Create a group chat for any topic � a book, a sermon, a question � and name it whatever you like. Everyone in the community can join the conversation.</p>
         <div class="groups-list" id="groups-list"><div style="display:flex;flex-direction:column;gap:0.5rem;">
           <span class="skeleton" style="height:3.5rem;border-radius:12px;"></span>
           <span class="skeleton" style="height:3.5rem;border-radius:12px;"></span>
@@ -1503,24 +1503,24 @@ body.community-body {
         </div></div>
       </div>
 
-      <!-- (reading-band moved to top — see above section header) -->
+      <!-- (reading-band moved to top � see above section header) -->
 
       <!-- Verse Studio: make an animated, shareable KJV verse clip for social media -->
       <div class="vs-block" id="verse-studio">
         <div class="vs-block__head">
           <div>
             <span class="vs-block__eyebrow">Create &amp; Share</span>
-            <h3 class="vs-block__title">🎬 Verse Studio</h3>
+            <h3 class="vs-block__title">?? Verse Studio</h3>
           </div>
         </div>
-        <p class="vs-block__hint">Turn Scripture into an animated clip for social media — Reels, Stories, TikTok, YouTube Shorts, or a feed post. Stack passages, choose a look and reading pace, preview it, then download or share.</p>
-        <button type="button" class="vs-block__toggle" id="vs-open">🎬 Open Verse Studio</button>
+        <p class="vs-block__hint">Turn Scripture into an animated clip for social media � Reels, Stories, TikTok, YouTube Shorts, or a feed post. Stack passages, choose a look and reading pace, preview it, then download or share.</p>
+        <button type="button" class="vs-block__toggle" id="vs-open">?? Open Verse Studio</button>
 
         <div class="vs-studio">
           <!-- Mode toggle: Verse Clip | Series Intro -->
           <div class="vs-mode-bar">
-            <button type="button" class="vs-mode-btn vs-mode-btn--active" id="vs-mode-verse">📖 Verse Clip</button>
-            <button type="button" class="vs-mode-btn" id="vs-mode-intro">🎬 Series Intro</button>
+            <button type="button" class="vs-mode-btn vs-mode-btn--active" id="vs-mode-verse">?? Verse Clip</button>
+            <button type="button" class="vs-mode-btn" id="vs-mode-intro">?? Series Intro</button>
           </div>
           <div class="vs-grid">
             <!-- Live preview -->
@@ -1529,14 +1529,14 @@ body.community-body {
                 <canvas class="vs-canvas" id="vs-canvas" width="1080" height="1920" aria-label="Verse animation preview"></canvas>
               </div>
               <div class="vs-playbar">
-                <button type="button" class="vs-btn vs-btn--primary" id="vs-play">▶ Preview</button>
-                <button type="button" class="vs-btn vs-btn--record" id="vs-record">● Record clip</button>
-                <button type="button" class="vs-btn" id="vs-share" hidden>↗ Share</button>
+                <button type="button" class="vs-btn vs-btn--primary" id="vs-play">? Preview</button>
+                <button type="button" class="vs-btn vs-btn--record" id="vs-record">? Record clip</button>
+                <button type="button" class="vs-btn" id="vs-share" hidden>? Share</button>
               </div>
               <p class="vs-status" id="vs-status"></p>
               <p class="vs-total" id="vs-total"></p>
               <div class="vs-downloads" id="vs-downloads"></div>
-              <p class="vs-stage__note" id="vs-stage-note">Tip: Reels, Stories, TikTok &amp; Shorts use the 9:16 “Story” size.</p>
+              <p class="vs-stage__note" id="vs-stage-note">Tip: Reels, Stories, TikTok &amp; Shorts use the 9:16 �Story� size.</p>
             </div>
 
                         <!-- Verse Clip controls -->
@@ -1780,11 +1780,11 @@ body.community-body {
 
     <section class="channel-section" id="channel-prayer">
       <div class="section-header-card">
-        <h2 class="section-title">🙏 Prayer &amp; Thanksgiving</h2>
+        <h2 class="section-title">?? Prayer &amp; Thanksgiving</h2>
         <p class="section-desc">Lift up prayers and celebrate what God has done. All posts show together with type labels.</p>
       </div>
-      <div class="prayer-filter" id="prayer-filter"><span class="prayer-filter__slider" id="prayer-filter-slider"></span><button type="button" class="prayer-filter__btn is-active" data-filter="all">All</button><button type="button" class="prayer-filter__btn" data-filter="prayer">🙏 Prayer</button><button type="button" class="prayer-filter__btn" data-filter="thanksgiving">🎉 Thanks</button></div>
-      <div id="prayer-compose" style="display:none;margin-bottom:1rem;"><div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1rem;"><div style="display:flex;gap:0.6rem;align-items:flex-start;"><div id="prayer-compose-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--color-olive-soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.7rem;color:var(--color-olive);flex-shrink:0;"></div><div style="flex:1;min-width:0;"><div style="position:relative;"><textarea id="prayer-compose-input" placeholder="Share a prayer request or thanksgiving... use @ to mention" rows="3" style="width:100%;padding:0.65rem 0.85rem;border:1.5px solid var(--color-border);border-radius:var(--radius-sm);font-size:0.88rem;font-family:var(--font-sans);background:var(--color-bg-subtle);color:var(--color-text);resize:vertical;min-height:60px;"></textarea><div class="mention-menu" id="prayer-mention-menu" hidden></div></div><div class="compose-attach" id="prayer-attach-preview" hidden><img id="prayer-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="prayer-attach-remove" title="Remove photo">×</button></div><div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;"><input type="file" id="prayer-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="prayer-photo-btn" title="Add photo">📷</button><select id="prayer-type-select" style="border:1.5px solid var(--color-border);border-radius:var(--radius-full);padding:0.4rem 0.75rem;font-size:0.75rem;font-family:var(--font-sans);background:var(--color-bg-subtle);color:var(--color-text);cursor:pointer;"><option value="prayer">🙏 Prayer</option><option value="thanksgiving">🎉 Thanksgiving</option></select><label style="display:flex;align-items:center;gap:0.3rem;font-size:0.72rem;color:var(--color-text-muted);cursor:pointer;"><input type="checkbox" id="prayer-share-telegram" style="width:auto;margin:0;"> Share to Telegram</label><label style="display:flex;align-items:center;gap:0.3rem;font-size:0.72rem;color:var(--color-text-muted);cursor:pointer;"><input type="checkbox" id="prayer-anon" style="width:auto;margin:0;"> Anonymous</label><button id="prayer-send-btn" style="margin-left:auto;padding:0.5rem 1.1rem;background:var(--color-gold);color:#fff;border:none;border-radius:var(--radius-full);font-size:0.78rem;font-weight:700;font-family:var(--font-sans);cursor:pointer;min-height:44px;">Post</button></div></div></div></div></div>
+      <div class="prayer-filter" id="prayer-filter"><span class="prayer-filter__slider" id="prayer-filter-slider"></span><button type="button" class="prayer-filter__btn is-active" data-filter="all">All</button><button type="button" class="prayer-filter__btn" data-filter="prayer">?? Prayer</button><button type="button" class="prayer-filter__btn" data-filter="thanksgiving">?? Thanks</button></div>
+      <div id="prayer-compose" style="display:none;margin-bottom:1rem;"><div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1rem;"><div style="display:flex;gap:0.6rem;align-items:flex-start;"><div id="prayer-compose-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--color-olive-soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.7rem;color:var(--color-olive);flex-shrink:0;"></div><div style="flex:1;min-width:0;"><div style="position:relative;"><textarea id="prayer-compose-input" placeholder="Share a prayer request or thanksgiving... use @ to mention" rows="3" style="width:100%;padding:0.65rem 0.85rem;border:1.5px solid var(--color-border);border-radius:var(--radius-sm);font-size:0.88rem;font-family:var(--font-sans);background:var(--color-bg-subtle);color:var(--color-text);resize:vertical;min-height:60px;"></textarea><div class="mention-menu" id="prayer-mention-menu" hidden></div></div><div class="compose-attach" id="prayer-attach-preview" hidden><img id="prayer-attach-img" alt="attachment preview"><button type="button" class="compose-attach__remove" id="prayer-attach-remove" title="Remove photo">�</button></div><div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;"><input type="file" id="prayer-photo-input" accept="image/*" hidden><button type="button" class="compose-box__photo-btn" id="prayer-photo-btn" title="Add photo">??</button><select id="prayer-type-select" style="border:1.5px solid var(--color-border);border-radius:var(--radius-full);padding:0.4rem 0.75rem;font-size:0.75rem;font-family:var(--font-sans);background:var(--color-bg-subtle);color:var(--color-text);cursor:pointer;"><option value="prayer">?? Prayer</option><option value="thanksgiving">?? Thanksgiving</option></select><label style="display:flex;align-items:center;gap:0.3rem;font-size:0.72rem;color:var(--color-text-muted);cursor:pointer;"><input type="checkbox" id="prayer-share-telegram" style="width:auto;margin:0;"> Share to Telegram</label><label style="display:flex;align-items:center;gap:0.3rem;font-size:0.72rem;color:var(--color-text-muted);cursor:pointer;"><input type="checkbox" id="prayer-anon" style="width:auto;margin:0;"> Anonymous</label><button id="prayer-send-btn" style="margin-left:auto;padding:0.5rem 1.1rem;background:var(--color-gold);color:#fff;border:none;border-radius:var(--radius-full);font-size:0.78rem;font-weight:700;font-family:var(--font-sans);cursor:pointer;min-height:44px;">Post</button></div></div></div></div></div>
       <div id="prayer-posts-feed"><div class="post-card" style="padding:1.5rem;">
         <div style="display:flex;gap:0.75rem;align-items:flex-start;">
           <span class="skeleton skeleton--avatar" style="width:36px;height:36px;flex-shrink:0;border-radius:50%;"></span>
@@ -1799,7 +1799,7 @@ body.community-body {
 
     <section class="channel-section" id="channel-library">
       <div class="section-header-card">
-        <h2 class="section-title">📚 eLibrary</h2>
+        <h2 class="section-title">?? eLibrary</h2>
         <p class="section-desc">Free reading plans, guides, and resources for your walk. Tap any card to start reading.</p>
       </div>
       <div class="elibrary-grid" id="elibrary-grid"></div>
@@ -1807,14 +1807,14 @@ body.community-body {
     </section>
     <section class="channel-section" id="channel-friends">
       <div class="section-header-card">
-        <h2 class="section-title">✨ Friends in Jesus</h2>
+        <h2 class="section-title">? Friends in Jesus</h2>
         <p class="section-desc">Podcasts, sermons, and content from voices we love. Ministries we walk alongside.</p>
       </div>
-      <!-- Friends catalog — populated by community-catalog.js from recommendations.json -->
+      <!-- Friends catalog � populated by community-catalog.js from recommendations.json -->
       <div class="friends-section" id="friends-catalog-mount">
         <div class="friends-search">
           <input type="search" id="community-search-input" class="friends-search__input" placeholder="Search listening, partners, messages..." autocomplete="off">
-          <button id="community-search-clear" class="friends-search__clear" aria-label="Clear search">×</button>
+          <button id="community-search-clear" class="friends-search__clear" aria-label="Clear search">�</button>
           <span id="community-search-count" class="friends-search__count"></span>
         </div>
         <div id="community-sidebar" class="friends-topics" role="tablist" aria-label="Friends categories"></div>
@@ -1825,9 +1825,9 @@ body.community-body {
   </main>
 
   <aside class="social-sidebar">
-    <!-- Today's Reading card — mirrors the hero ref but in sidebar format -->
+    <!-- Today's Reading card � mirrors the hero ref but in sidebar format -->
     <div class="sidebar-card" id="sidebar-reading-card">
-      <p class="sidebar-card__title">📖 Today's Reading</p>
+      <p class="sidebar-card__title">?? Today's Reading</p>
       <div id="sidebar-reading-content">
         <div style="display:flex;flex-direction:column;gap:0.4rem;">
           <span class="skeleton skeleton--text" style="width:70%;height:1.1rem;"></span>
@@ -1836,9 +1836,9 @@ body.community-body {
       </div>
     </div>
 
-    <!-- What's Happening — up to 5 events, same data as calendar -->
+    <!-- What's Happening � up to 5 events, same data as calendar -->
     <div class="sidebar-card">
-      <p class="sidebar-card__title">📅 What's Happening</p>
+      <p class="sidebar-card__title">?? What's Happening</p>
       <div id="sidebar-events">
         <!-- Standing weekly events (shown until Google Calendar loads) -->
         <div class="event-item">
@@ -1847,21 +1847,21 @@ body.community-body {
         </div>
         <div class="event-item">
           <div class="event-item__date"><span class="event-item__month">Every</span><span class="event-item__day">Sat</span></div>
-          <div class="event-item__info"><div class="event-item__title">Study Saturday (Livestream)</div><div class="event-item__time">7:00 PM PT · Twitch</div></div>
+          <div class="event-item__info"><div class="event-item__title">Study Saturday (Livestream)</div><div class="event-item__time">7:00 PM PT � Twitch</div></div>
         </div>
         <div class="event-item">
-          <div class="event-item__date"><span class="event-item__month">Daily</span><span class="event-item__day">M–F</span></div>
-          <div class="event-item__info"><div class="event-item__title">Daily Bible Reading</div><div class="event-item__time">Community · Scripture channel</div></div>
+          <div class="event-item__date"><span class="event-item__month">Daily</span><span class="event-item__day">M�F</span></div>
+          <div class="event-item__info"><div class="event-item__title">Daily Bible Reading</div><div class="event-item__time">Community � Scripture channel</div></div>
         </div>
       </div>
-      <a href="news.html" style="display:block;margin-top:0.75rem;font-size:0.76rem;color:var(--comm-accent);font-weight:600;text-decoration:none;">View full calendar →</a>
+      <a href="news.html" style="display:block;margin-top:0.75rem;font-size:0.76rem;color:var(--comm-accent);font-weight:600;text-decoration:none;">View full calendar ?</a>
     </div>
 
     <!-- Join the Team CTA -->
     <div class="sidebar-cta">
       <h3 class="sidebar-cta__title">Join the Team</h3>
       <p class="sidebar-cta__text">Volunteer at outreach events and help distribute God's Word.</p>
-      <a href="team.html" class="sidebar-cta__btn">Team Portal →</a>
+      <a href="team.html" class="sidebar-cta__btn">Team Portal ?</a>
     </div>
   </aside>
 </div>
@@ -1871,7 +1871,7 @@ body.community-body {
   <div class="note-modal__sheet">
     <h3 class="note-modal__title" id="note-modal-ref">Note</h3>
     <p class="note-modal__verse" id="note-modal-verse"></p>
-    <textarea id="note-modal-text" placeholder="Your private note on this verse…" rows="4"></textarea>
+    <textarea id="note-modal-text" placeholder="Your private note on this verse�" rows="4"></textarea>
     <div class="note-modal__actions"><button id="note-modal-cancel" class="note-modal__btn">Cancel</button><button id="note-modal-save" class="note-modal__btn note-modal__btn--save">Save note</button></div>
   </div>
 </div>
@@ -1881,22 +1881,22 @@ body.community-body {
 <div class="story-viewer" id="story-viewer" hidden>
   <div class="story-viewer__inner">
     <div class="story-viewer__bar"><div class="story-viewer__progress" id="story-progress"></div></div>
-    <div class="story-viewer__head"><span class="story-viewer__av" id="story-viewer-av"></span><span class="story-viewer__author" id="story-viewer-author"></span><button class="story-viewer__close" id="story-viewer-close" aria-label="Close">×</button></div>
+    <div class="story-viewer__head"><span class="story-viewer__av" id="story-viewer-av"></span><span class="story-viewer__author" id="story-viewer-author"></span><button class="story-viewer__close" id="story-viewer-close" aria-label="Close">�</button></div>
     <img class="story-viewer__img" id="story-viewer-img" alt="story">
     <p class="story-viewer__caption" id="story-viewer-caption"></p>
-    <button class="story-viewer__nav story-viewer__nav--prev" id="story-prev" aria-label="Previous">‹</button>
-    <button class="story-viewer__nav story-viewer__nav--next" id="story-next" aria-label="Next">›</button>
+    <button class="story-viewer__nav story-viewer__nav--prev" id="story-prev" aria-label="Previous">�</button>
+    <button class="story-viewer__nav story-viewer__nav--next" id="story-next" aria-label="Next">�</button>
   </div>
 </div>
 
 <!-- Messages: floating launcher + slide-in drawer (team members only) -->
-<button class="msg-fab" id="msg-fab" hidden aria-label="Messages" title="Messages">💬<span class="msg-fab__dot" id="msg-fab-dot" hidden></span></button>
+<button class="msg-fab" id="msg-fab" hidden aria-label="Messages" title="Messages">??<span class="msg-fab__dot" id="msg-fab-dot" hidden></span></button>
 <div class="msg-drawer" id="msg-drawer" hidden>
   <div class="msg-drawer__panel">
     <div class="msg-drawer__head">
-      <button class="msg-drawer__back" id="msg-back" hidden aria-label="Back">←</button>
+      <button class="msg-drawer__back" id="msg-back" hidden aria-label="Back">?</button>
       <span class="msg-drawer__title" id="msg-title">Messages</span>
-      <button class="msg-drawer__close" id="msg-close" aria-label="Close">×</button>
+      <button class="msg-drawer__close" id="msg-close" aria-label="Close">�</button>
     </div>
     <div class="msg-drawer__body">
       <div id="msg-contacts"><div style="display:flex;flex-direction:column;gap:0.6rem;padding:0.5rem;">
@@ -1917,7 +1917,7 @@ body.community-body {
       </div></div>
       <div id="msg-thread" hidden>
         <div class="msg-thread__scroll" id="msg-thread-scroll"></div>
-        <div class="msg-thread__compose"><input type="text" id="msg-input" placeholder="Message…" autocomplete="off"><button id="msg-send">Send</button></div>
+        <div class="msg-thread__compose"><input type="text" id="msg-input" placeholder="Message�" autocomplete="off"><button id="msg-send">Send</button></div>
       </div>
     </div>
   </div>
@@ -1934,9 +1934,9 @@ body.community-body {
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand"><div class="footer-brand__row"><img src="assets/images/stw-logo.jpg" alt="Seed the Word" class="footer-brand__logo"><p class="footer-brand__name">Seed the Word Ministry</p></div><p class="footer-brand__tagline">Welcoming newcomers to faith — one Bible at a time.</p><p style="font-size:0.82rem;color:var(--color-text-muted);margin-top:0.75rem;line-height:1.5">Seed the Word is a Washington State registered nonprofit corporation (UBI 606 261 509, effective July 13, 2026).</p></div>
+      <div class="footer-brand"><div class="footer-brand__row"><img src="assets/images/stw-logo.jpg" alt="Seed the Word" class="footer-brand__logo"><p class="footer-brand__name">Seed the Word Ministry</p></div><p class="footer-brand__tagline">Welcoming newcomers to faith � one Bible at a time.</p><p style="font-size:0.82rem;color:var(--color-text-muted);margin-top:0.75rem;line-height:1.5">Seed the Word is a Washington State registered nonprofit corporation (UBI 606 261 509, effective July 13, 2026).</p></div>
       <div><h4 class="footer-col__title">Navigate</h4><ul class="footer-nav"><li><a href="index.html">Home</a></li><li><a href="store.html">Store</a></li><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="community.html">Community</a></li></ul></div>
-      <div><h4 class="footer-col__title">Connect</h4><div class="footer-connect__icons"><a class="footer-connect__icon" href="https://t.me/seedtheword" target="_blank" rel="noopener" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0088cc"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg></a><a class="footer-connect__icon" href="https://www.instagram.com/seedtheword/" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#E4405F"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a class="footer-connect__icon" href="https://twitch.tv/seedtheword" target="_blank" rel="noopener" aria-label="Twitch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#9146FF"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a class="footer-connect__icon" href="https://open.spotify.com/show/2rK4fCJuHWp8ji7Cj66EXK" target="_blank" rel="noopener" aria-label="Spotify"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.5 17.3c-.2.3-.7.4-1 .2-2.8-1.7-6.4-2.1-10.5-1.2-.4.1-.8-.1-.9-.5s.1-.8.5-.9c4.6-1 8.5-.6 11.6 1.3.4.2.5.7.3 1.1zm1.5-3.3c-.3.4-.8.5-1.3.3-3.2-2-8.1-2.6-12-1.4-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1c4.4-1.3 9.8-.7 13.5 1.6.4.2.6.8.3 1zm.1-3.4c-3.9-2.3-10.3-2.5-13.9-1.4-.5.2-1-.1-1.2-.6-.2-.5.1-1 .6-1.2 4.2-1.3 11.3-1 15.7 1.6.4.3.6.9.3 1.3-.2.5-.8.6-1.3.3z"/></svg></a></div><a class="footer-connect__contact" href="connect.html">🤝 Connect with Us</a><a class="footer-connect__contact" href="about.html#contact">✉️ Contact us</a><a class="footer-connect__contact" href="donate.html">📖 Donate or receive a Bible</a></div>
+      <div><h4 class="footer-col__title">Connect</h4><div class="footer-connect__icons"><a class="footer-connect__icon" href="https://t.me/seedtheword" target="_blank" rel="noopener" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0088cc"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg></a><a class="footer-connect__icon" href="https://www.instagram.com/seedtheword/" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#E4405F"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a class="footer-connect__icon" href="https://twitch.tv/seedtheword" target="_blank" rel="noopener" aria-label="Twitch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#9146FF"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a class="footer-connect__icon" href="https://open.spotify.com/show/2rK4fCJuHWp8ji7Cj66EXK" target="_blank" rel="noopener" aria-label="Spotify"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.5 17.3c-.2.3-.7.4-1 .2-2.8-1.7-6.4-2.1-10.5-1.2-.4.1-.8-.1-.9-.5s.1-.8.5-.9c4.6-1 8.5-.6 11.6 1.3.4.2.5.7.3 1.1zm1.5-3.3c-.3.4-.8.5-1.3.3-3.2-2-8.1-2.6-12-1.4-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1c4.4-1.3 9.8-.7 13.5 1.6.4.2.6.8.3 1zm.1-3.4c-3.9-2.3-10.3-2.5-13.9-1.4-.5.2-1-.1-1.2-.6-.2-.5.1-1 .6-1.2 4.2-1.3 11.3-1 15.7 1.6.4.3.6.9.3 1.3-.2.5-.8.6-1.3.3z"/></svg></a></div><a class="footer-connect__contact" href="connect.html">?? Connect with Us</a><a class="footer-connect__contact" href="about.html#contact">?? Contact us</a><a class="footer-connect__contact" href="donate.html">?? Donate or receive a Bible</a></div>
     </div>
     <div class="footer-bottom"><p>&copy; 2026 Seed the Word Ministry. All rights reserved.</p><ul class="footer-bottom__links"><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="admin-help.html" style="opacity:0.55;">Admin</a></li><li><button class="theme-toggle footer-theme-toggle" aria-label="Toggle theme"></button></li></ul></div>
   </div>
@@ -1964,7 +1964,7 @@ function avatarInner(name,pic){
   return esc(initials(name));
 }
 // Verification / role badge next to an author name.
-function roleBadge(role){var r=String(role||'').toLowerCase();if(r==='super_admin')return'<span class="role-badge role-badge--super" title="Ministry leader">✓ Leader</span>';if(r==='admin')return'<span class="role-badge role-badge--admin" title="Team admin">✓ Team</span>';if(r==='member')return'<span class="role-badge role-badge--member" title="Team member">Member</span>';return'';}
+function roleBadge(role){var r=String(role||'').toLowerCase();if(r==='super_admin')return'<span class="role-badge role-badge--super" title="Ministry leader">? Leader</span>';if(r==='admin')return'<span class="role-badge role-badge--admin" title="Team admin">? Team</span>';if(r==='member')return'<span class="role-badge role-badge--member" title="Team member">Member</span>';return'';}
 function timeAgo(ts){var d=Date.now()-ts,m=Math.floor(d/60000);if(m<1)return'Just now';if(m<60)return m+'m ago';var h=Math.floor(m/60);if(h<24)return h+'h ago';var days=Math.floor(h/24);if(days<7)return days+'d ago';return new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric'});}
 async function getHandlerUrl(){if(handlerUrl)return handlerUrl;var cfg=await fetch(CONFIG_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();});handlerUrl=cfg.orderHandlerUrl;return handlerUrl;}
 async function postAction(data,timeoutMs){var url=await getHandlerUrl();var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;var to=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||15000):null;try{var res=await fetch(url,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined});var text=await res.text();if(to)clearTimeout(to);try{return JSON.parse(text);}catch(e){return{ok:false};}}catch(e){if(to)clearTimeout(to);return{ok:false,error:'timeout'};}}
@@ -1972,7 +1972,7 @@ async function postAction(data,timeoutMs){var url=await getHandlerUrl();var ctrl
 // Normalize a Google Drive share/uc URL to the reliable lh3 image host
 // (uc?export=view often 403s when hotlinked in <img>; lh3/d/<id> works).
 function driveImg(url){if(!url)return url;var m=String(url).match(/[?&]id=([\w-]+)/)||String(url).match(/\/d\/([\w-]+)/);if(m)return 'https://lh3.googleusercontent.com/d/'+m[1]+'=w1200';return url;}
-// ── Shared: photo upload (base64 -> Drive via uploadImage) ──
+// -- Shared: photo upload (base64 -> Drive via uploadImage) --
 function fileToDataUrl(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(file);});}
 async function uploadPhoto(file){
   if(!session){alert('Sign in to add a photo.');return null;}
@@ -1984,7 +1984,7 @@ async function uploadPhoto(file){
   alert((res&&res.error)||'Upload failed. (Backend may need deploying.)');return null;
 }
 
-// ── Shared: @mention autocomplete against known authors ──
+// -- Shared: @mention autocomplete against known authors --
 function mentionCandidates(){
   var set={};if(session&&session.name)set[session.name]=1;
   posts.forEach(function(p){if(p.from&&p.from!=='Anonymous')set[p.from]=1;});
@@ -2085,7 +2085,7 @@ window.switchChannel=switchChannel;
       wrapper.style.width = '100%';
     }
     if (leftNav) {
-      leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;';
+      leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;';
     }
     if (mainFeed) {
       mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;align-self:flex-start;position:relative;';
@@ -2099,7 +2099,7 @@ window.switchChannel=switchChannel;
       }, 500);
     }
     if (sidebar) {
-      sidebar.style.cssText = 'flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;display:block;background:#fff;border-left:1px solid #E4E6EB;';
+      sidebar.style.cssText = 'flex:0 0 240px;width:240px;min-width:240px;max-width:240px;align-self:flex-start;display:block;background:#fff;border-left:1px solid #E4E6EB;position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;';
     }
   }
 })();
@@ -2118,11 +2118,11 @@ msgs.forEach(function(m){var ch=m.msg_type==='prayer'||m.msg_type==='thanksgivin
 Object.keys(counts).forEach(function(ch){var b=document.getElementById('badge-'+ch);if(b)b.textContent=counts[ch]>0?counts[ch]:'';});}
 
 // Instant paint: show the last cached feed immediately so the page is never
-// stuck on "Loading…" while the (slow) Apps Script round-trips run.
+// stuck on "Loading�" while the (slow) Apps Script round-trips run.
 var FEED_CACHE_KEY='stwm-community-feed-v1';
 function paintCachedFeed(){try{var c=JSON.parse(localStorage.getItem(FEED_CACHE_KEY));if(c&&c.length){posts=c;renderHomeFeed();renderScriptureFeed();renderPrayerFeed();updateHeroStats();return true;}}catch(e){}return false;}
 
-// Load feed — getFeed + getAnnouncements run IN PARALLEL (not serialized).
+// Load feed � getFeed + getAnnouncements run IN PARALLEL (not serialized).
 async function loadFeed(){
 var token=session?session.token:null;
 var feedPayload=token?{action:'getFeed',token:token,limit:60}:{action:'getFeed',passphrase_hash:'public-read',limit:60};
@@ -2134,7 +2134,7 @@ try{ results=await Promise.all([postAction(feedPayload),postAction({action:'getA
 catch(e){ results=[null,null]; }
 var feedRes=results[0], ann=results[1], pub=null;
 // If both core sources failed and we already painted a cache, keep the cache (don't wipe).
-if((!feedRes||!feedRes.ok)&&(!ann||!ann.ok)){ if(!posts.length){document.getElementById('posts-feed').innerHTML='<div class="empty-state"><div class="empty-state__icon">🌐</div><h3 class="empty-state__title">Connection issue</h3><p class="empty-state__text">Could not reach the community server. Pull to refresh in a moment.</p></div>';} return; }
+if((!feedRes||!feedRes.ok)&&(!ann||!ann.ok)){ if(!posts.length){document.getElementById('posts-feed').innerHTML='<div class="empty-state"><div class="empty-state__icon">??</div><h3 class="empty-state__title">Connection issue</h3><p class="empty-state__text">Could not reach the community server. Pull to refresh in a moment.</p></div>';} return; }
 var allPosts=[];
 if(feedRes&&feedRes.ok&&feedRes.posts){
   viewerIsSuper=!!feedRes.viewerIsSuper;
@@ -2151,7 +2151,7 @@ posts=allPosts.sort(function(a,b){if(!!a.pinned!==!!b.pinned)return a.pinned?-1:
 // Expose prayer total and distinct member count for the left-nav stats
 if(feedRes&&feedRes.ok){
   window.communityPrayerCount=(feedRes.total_prayers||feedRes.prayer_count||null);
-  /* Distinct authors in the feed ≈ active community members visible here */
+  /* Distinct authors in the feed � active community members visible here */
   var authors={};posts.forEach(function(p){if(p.from)authors[p.from]=1;});
   window.communityMemberCount=feedRes.total_members||feedRes.member_count||(Object.keys(authors).length)||null;
 }
@@ -2162,11 +2162,11 @@ updateBadges(posts);renderHomeFeed();renderScriptureFeed();renderPrayerFeed();up
 
 function updateHeroStats(){ renderHomeDashboard(); }
 
-// Home activity dashboard — recent notes, posts, prayers/thanksgivings, eLibrary
+// Home activity dashboard � recent notes, posts, prayers/thanksgivings, eLibrary
 // picks, and quick links to Discuss Scripture group chats. Built from data already
 // in memory (posts, groupsData, eLibrary courses) plus the notes cache.
-function shortText(t,n){t=String(t||'').replace(/^\[[^\]]*\]\s*/,'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t;}
-// A soft, warm activity summary that lives inside the hero — quiet labels,
+function shortText(t,n){t=String(t||'').replace(/^\[[^\]]*\]\s*/,'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'�':t;}
+// A soft, warm activity summary that lives inside the hero � quiet labels,
 // one-line rows, no hard boxes. Matches the community's design language.
 function heroSection(label,rowsHtml,moreHtml){
   if(!rowsHtml)return'';
@@ -2182,7 +2182,7 @@ function renderHomeDashboard(){
   var recentPray=posts.filter(function(p){return p.msg_type==='prayer'||p.msg_type==='thanksgiving';}).slice(0,3);
   var secs=[];
 
-  // Your Scripture notes (private) — kick off a load if we don't have them yet.
+  // Your Scripture notes (private) � kick off a load if we don't have them yet.
   if(session&&allNotesCache===null&&typeof loadAllNotes==='function'){loadAllNotes().then(function(){renderHomeDashboard();});}
   var notes=session?(allNotesCache||[]).slice(0,2):[];
   var noteRows=notes.map(function(n){return '<button type="button" class="hd-row hd-row--btn" data-note="'+esc(n.ref)+'"><span class="hd-row__key">'+esc(n.ref)+'</span><span class="hd-row__val">'+esc(shortText(n.text,52))+'</span></button>';}).join('');
@@ -2193,28 +2193,28 @@ function renderHomeDashboard(){
   secs.push(heroSection('Latest in the Feed',postRows,'<button type="button" class="hd-link-btn" onclick="document.getElementById(\'posts-feed\').scrollIntoView({behavior:\'smooth\'})">open feed</button>'));
 
   // Prayer & thanksgiving.
-  var prayRows=recentPray.map(function(p){return '<div class="hd-row"><span class="hd-row__key">'+(p.msg_type==='thanksgiving'?'🎉':'🙏')+' '+esc((p.from||'Someone').split(' ')[0])+'</span><span class="hd-row__val">'+esc(shortText(p.text,52))+'</span></div>';}).join('');
+  var prayRows=recentPray.map(function(p){return '<div class="hd-row"><span class="hd-row__key">'+(p.msg_type==='thanksgiving'?'??':'??')+' '+esc((p.from||'Someone').split(' ')[0])+'</span><span class="hd-row__val">'+esc(shortText(p.text,52))+'</span></div>';}).join('');
   secs.push(heroSection('Prayer & Thanksgiving',prayRows,'<button type="button" class="hd-link-btn" onclick="switchChannel(\'prayer\')">prayer wall</button>'));
 
-  // eLibrary picks — newest free resources + Spotify link
+  // eLibrary picks � newest free resources + Spotify link
   var libRows='';
   try{
     if(typeof ELIBRARY_COURSES!=='undefined'&&ELIBRARY_COURSES){
       libRows=ELIBRARY_COURSES.slice(0,3).map(function(c){
-        return '<div class="hd-row"><span class="hd-row__key">'+esc(c.icon||'📚')+' '+esc(c.name)+'</span><span class="hd-row__val">'+esc(shortText(c.desc,44))+'</span></div>';
+        return '<div class="hd-row"><span class="hd-row__key">'+esc(c.icon||'??')+' '+esc(c.name)+'</span><span class="hd-row__val">'+esc(shortText(c.desc,44))+'</span></div>';
       }).join('');
     }
   }catch(e){}
   if(!libRows){
-    libRows='<div class="hd-row"><span class="hd-row__key">📖 Four Spiritual Laws</span><span class="hd-row__val">Interactive Gospel presentation in 4 laws.</span></div>'+
-            '<div class="hd-row"><span class="hd-row__key">📋 20-Day Reading Plan</span><span class="hd-row__val">Journey through Scripture in 4 weeks.</span></div>';
+    libRows='<div class="hd-row"><span class="hd-row__key">?? Four Spiritual Laws</span><span class="hd-row__val">Interactive Gospel presentation in 4 laws.</span></div>'+
+            '<div class="hd-row"><span class="hd-row__key">?? 20-Day Reading Plan</span><span class="hd-row__val">Journey through Scripture in 4 weeks.</span></div>';
   }
-  libRows+='<a class="hd-row hd-row--btn" href="https://open.spotify.com/show/2rK4fCJuHWp8ji7Cj66EXK" target="_blank" rel="noopener" style="text-decoration:none;"><span class="hd-row__key">🎵 STW on Spotify</span><span class="hd-row__val">Latest sermons &amp; Bible studies</span></a>';
+  libRows+='<a class="hd-row hd-row--btn" href="https://open.spotify.com/show/2rK4fCJuHWp8ji7Cj66EXK" target="_blank" rel="noopener" style="text-decoration:none;"><span class="hd-row__key">?? STW on Spotify</span><span class="hd-row__val">Latest sermons &amp; Bible studies</span></a>';
   secs.push(heroSection('From the eLibrary',libRows,'<button type="button" class="hd-link-btn" onclick="switchChannel(\'library\')">browse</button>'));
 
   // Discuss Scripture group chats (quick links).
   var groups=(typeof groupsData!=='undefined'?groupsData:[]).slice(0,3);
-  var grpRows=groups.map(function(g){return '<button type="button" class="hd-chip" data-group="'+esc(g.id)+'">💬 '+esc(g.name)+(g.messageCount?' <span class="hd-chip__n">'+g.messageCount+'</span>':'')+'</button>';}).join('');
+  var grpRows=groups.map(function(g){return '<button type="button" class="hd-chip" data-group="'+esc(g.id)+'">?? '+esc(g.name)+(g.messageCount?' <span class="hd-chip__n">'+g.messageCount+'</span>':'')+'</button>';}).join('');
   var grpBlock = grpRows ? '<div class="hd-sec hd-sec--chips"><div class="hd-sec__label">Discuss Scripture Groups<span class="hd-sec__more"><button type="button" class="hd-link-btn" onclick="switchChannel(\'scripture\')">all groups</button></span></div><div class="hd-chips">'+grpRows+'</div></div>' : '';
 
   dash.innerHTML = secs.join('') + grpBlock;
@@ -2224,12 +2224,12 @@ function renderHomeDashboard(){
 
 function formatBody(t){if(!t)return'';var f=esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');f=f.replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 // A leading [Book Chapter:Verse] reference renders as a scripture chip.
-f=f.replace(/^\[([1-3]?\s?[A-Za-z][A-Za-z ]+\s\d+(?::\d+)?)\]\s*/,'<button type="button" class="scripture-chip" data-scripture-ref="$1">📖 $1</button> ');
+f=f.replace(/^\[([1-3]?\s?[A-Za-z][A-Za-z ]+\s\d+(?::\d+)?)\]\s*/,'<button type="button" class="scripture-chip" data-scripture-ref="$1">?? $1</button> ');
 // Highlight @mentions (name may contain a space, e.g. @David Ageyev). Match @Word optionally + one more capitalized word.
 return f.replace(/@([A-Za-z][\w]*(?:\s[A-Z][\w]*)?)/g,'<span class="mention-tag">@$1</span>');}
 
 function renderPost(p){
-var typeLabels={announcement:'📢 Announcement',prayer:'🙏 Prayer',thanksgiving:'🎉 Thanksgiving',bible:'📖 Scripture',message:'💬 Discussion'};
+var typeLabels={announcement:'?? Announcement',prayer:'?? Prayer',thanksgiving:'?? Thanksgiving',bible:'?? Scripture',message:'?? Discussion'};
 var type=p.msg_type||'message',typeClass=type==='message'?'discussion':type;
 var postId=p.id;
 var likeData=likesCache[postId]||{count:p.likeCount||0,userLiked:!!p.userLiked};
@@ -2243,24 +2243,24 @@ var isAnnouncement=p.msg_type==='announcement';
 var menu='';
 if(isMine||canModerate||(viewerIsSuper&&isAnnouncement)){
   var items='';
-  if(isMine)items+='<button data-action="edit" data-id="'+postId+'">✏️ Edit</button>';
-  if(isMine||canModerate)items+='<button data-action="delete" data-id="'+postId+'">🗑️ Delete</button>';
-  if(viewerIsSuper&&isAnnouncement)items+='<button data-action="delete" data-kind="announcement" data-id="'+postId+'">🗑️ Remove announcement</button>';
-  if(canModerate)items+='<button data-action="pin" data-id="'+postId+'">'+(p.pinned?'📌 Unpin':'📌 Pin')+'</button>';
-  if(canModerate)items+='<button data-action="hide" data-id="'+postId+'">'+(p.hidden?'👁️ Unhide':'🚫 Hide')+'</button>';
-  menu='<div class="post-card__menu"><button class="post-card__menu-btn" data-action="menu" aria-label="Post options">⋯</button><div class="post-card__menu-list" hidden>'+items+'</div></div>';
+  if(isMine)items+='<button data-action="edit" data-id="'+postId+'">?? Edit</button>';
+  if(isMine||canModerate)items+='<button data-action="delete" data-id="'+postId+'">??? Delete</button>';
+  if(viewerIsSuper&&isAnnouncement)items+='<button data-action="delete" data-kind="announcement" data-id="'+postId+'">??? Remove announcement</button>';
+  if(canModerate)items+='<button data-action="pin" data-id="'+postId+'">'+(p.pinned?'?? Unpin':'?? Pin')+'</button>';
+  if(canModerate)items+='<button data-action="hide" data-id="'+postId+'">'+(p.hidden?'??? Unhide':'?? Hide')+'</button>';
+  menu='<div class="post-card__menu"><button class="post-card__menu-btn" data-action="menu" aria-label="Post options">?</button><div class="post-card__menu-list" hidden>'+items+'</div></div>';
 }
 var media=p.media_url?'<div class="post-card__media"><img src="'+esc(driveImg(p.media_url))+'" alt="" loading="lazy"></div>':'';
-var flags=(p.pinned?'<span class="post-flag post-flag--pin">📌 Pinned</span>':'')+(p.hidden?'<span class="post-flag post-flag--hidden">Hidden</span>':'')+(p.edited?'<span class="post-flag">edited</span>':'');
+var flags=(p.pinned?'<span class="post-flag post-flag--pin">?? Pinned</span>':'')+(p.hidden?'<span class="post-flag post-flag--hidden">Hidden</span>':'')+(p.edited?'<span class="post-flag">edited</span>':'');
 return'<article class="post-card'+(p.hidden?' post-card--hidden':'')+(p.msg_type==='announcement'?(' post-card--ann post-card--ann-'+(p._priority||'normal')):'')+'" data-post-id="'+postId+'" data-channel="'+esc(p._channel||'main')+'">'+
-'<div class="post-card__header"><div class="post-card__avatar" data-author="'+esc(p.from||'Anonymous')+'" data-role="'+esc(p.role||'')+'">'+avatarInner(p.from||'Anonymous',p.pic)+'</div><div class="post-card__meta"><div class="post-card__author"><button class="author-link" data-author="'+esc(p.from||'Anonymous')+'" data-role="'+esc(p.role||'')+'">'+esc(p.from||'Anonymous')+'</button> '+roleBadge(p.role)+'</div><div class="post-card__time">'+timeAgo(p.timestamp)+' '+flags+'</div><span class="post-card__type post-card__type--'+typeClass+'">'+(typeLabels[type]||'💬 Post')+'</span></div>'+menu+'</div>'+
+'<div class="post-card__header"><div class="post-card__avatar" data-author="'+esc(p.from||'Anonymous')+'" data-role="'+esc(p.role||'')+'">'+avatarInner(p.from||'Anonymous',p.pic)+'</div><div class="post-card__meta"><div class="post-card__author"><button class="author-link" data-author="'+esc(p.from||'Anonymous')+'" data-role="'+esc(p.role||'')+'">'+esc(p.from||'Anonymous')+'</button> '+roleBadge(p.role)+'</div><div class="post-card__time">'+timeAgo(p.timestamp)+' '+flags+'</div><span class="post-card__type post-card__type--'+typeClass+'">'+(typeLabels[type]||'?? Post')+'</span></div>'+menu+'</div>'+
 '<div class="post-card__body" data-role="body">'+formatBody(p.text)+'</div>'+media+
 '<div class="post-card__stats">'+(likeData.count?'<span class="stat-likes">'+likeData.count+' like'+(likeData.count>1?'s':'')+'</span>':'')+(commentCount?'<span>'+commentCount+' comment'+(commentCount>1?'s':'')+'</span>':'')+'</div>'+
 (p._readonly
   // Read-only cards (announcements, Connect prayer-wall posts): no like/comment
   // on a non-post entity. Connect prayers get a gentle "pray with them" prompt.
   ? '<div class="post-card__actions post-card__actions--readonly">'+
-      (p._fromConnect?'<span class="post-card__source">🙏 Shared from the prayer wall — lift them up</span>':'<span class="post-card__source">📢 Ministry announcement</span>')+
+      (p._fromConnect?'<span class="post-card__source">?? Shared from the prayer wall � lift them up</span>':'<span class="post-card__source">?? Ministry announcement</span>')+
       '<button class="post-card__action" data-action="share" data-text="'+esc((p.text||'').slice(0,100))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Share</button>'+
     '</div>'
   : '<div class="post-card__actions">'+
@@ -2291,16 +2291,16 @@ function addPostOptimistic(serverPost,local){
   posts.unshift({id:sp.id||('tmp-'+Date.now()),from:sp.author||local.from,role:sp.author_role||local.role||'member',pic:sp.author_pic||(session&&(session.profilePicUrl||session.profilePic))||'',text:(sp.text!=null?sp.text:local.text)||'',media_url:sp.media_url||local.media_url||'',timestamp:sp.timestamp||Date.now(),msg_type:t,_channel:channel,pinned:false,hidden:false,likeCount:0,userLiked:false,commentCount:0,_isPost:true});
   renderHomeFeed();renderScriptureFeed();renderPrayerFeed();updateHeroStats();
 }
-// Single render — getFeed already returns like/comment COUNTS baked in, so
+// Single render � getFeed already returns like/comment COUNTS baked in, so
 // the collapsed cards need no extra fetch. Actual comments load lazily only
 // when a user opens a post's comments (see the comment button handler).
-function renderHomeFeed(){var feed=document.getElementById('posts-feed');var hp=posts.slice(0,30);if(!hp.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">📭</div><h3 class="empty-state__title">No posts yet</h3><p class="empty-state__text">Be the first to share.</p></div>';return;}feed.innerHTML=hp.map(renderPost).join('');bindPostActions(feed);}
-function renderScriptureFeed(){var feed=document.getElementById('scripture-posts-feed');var f=posts.filter(function(p){return p.msg_type==='bible'||(p._channel==='main'&&p.msg_type==='message');});if(!f.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">📖</div><h3 class="empty-state__title">No discussions yet</h3><p class="empty-state__text">Start a conversation about today\'s reading.</p></div>';return;}var shown=f.slice(0,20);feed.innerHTML=shown.map(renderPost).join('');bindPostActions(feed);}
-function renderPrayerFeed(){var feed=document.getElementById('prayer-posts-feed');var f=posts.filter(function(p){return p.msg_type==='prayer'||p.msg_type==='thanksgiving';});if(prayerFilter!=='all')f=f.filter(function(p){return p.msg_type===prayerFilter;});f.sort(function(a,b){return b.timestamp-a.timestamp;});if(!f.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">🙏</div><h3 class="empty-state__title">No posts yet</h3><p class="empty-state__text">Be the first to share.</p></div>';return;}var shown=f.slice(0,30);feed.innerHTML=shown.map(renderPost).join('');bindPostActions(feed);}
+function renderHomeFeed(){var feed=document.getElementById('posts-feed');var hp=posts.slice(0,30);if(!hp.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">??</div><h3 class="empty-state__title">No posts yet</h3><p class="empty-state__text">Be the first to share.</p></div>';return;}feed.innerHTML=hp.map(renderPost).join('');bindPostActions(feed);}
+function renderScriptureFeed(){var feed=document.getElementById('scripture-posts-feed');var f=posts.filter(function(p){return p.msg_type==='bible'||(p._channel==='main'&&p.msg_type==='message');});if(!f.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">??</div><h3 class="empty-state__title">No discussions yet</h3><p class="empty-state__text">Start a conversation about today\'s reading.</p></div>';return;}var shown=f.slice(0,20);feed.innerHTML=shown.map(renderPost).join('');bindPostActions(feed);}
+function renderPrayerFeed(){var feed=document.getElementById('prayer-posts-feed');var f=posts.filter(function(p){return p.msg_type==='prayer'||p.msg_type==='thanksgiving';});if(prayerFilter!=='all')f=f.filter(function(p){return p.msg_type===prayerFilter;});f.sort(function(a,b){return b.timestamp-a.timestamp;});if(!f.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">??</div><h3 class="empty-state__title">No posts yet</h3><p class="empty-state__text">Be the first to share.</p></div>';return;}var shown=f.slice(0,30);feed.innerHTML=shown.map(renderPost).join('');bindPostActions(feed);}
 
-// Post actions — server-side likes & comments
+// Post actions � server-side likes & comments
 function bindPostActions(container){
-// Like buttons — OPTIMISTIC: update UI immediately, sync to server async
+// Like buttons � OPTIMISTIC: update UI immediately, sync to server async
 container.querySelectorAll('.post-card__action[data-action="like"]').forEach(function(btn){btn.addEventListener('click',function(){
 if(!session){
   /* quick shake animation instead of alert */
@@ -2311,7 +2311,7 @@ if(!session){
 var id=this.dataset.id,svg=this.querySelector('svg');
 var cache=likesCache[id]||{count:0,userLiked:false};
 var nowLiked=!cache.userLiked;
-/* ── Optimistic update — instant ── */
+/* -- Optimistic update � instant -- */
 cache.userLiked=nowLiked;
 cache.count=Math.max(0,cache.count+(nowLiked?1:-1));
 likesCache[id]=cache;
@@ -2325,21 +2325,21 @@ if(stats){var lSpan=stats.querySelector('.stat-likes');
   if(cache.count>0){if(lSpan)lSpan.textContent=cache.count+' like'+(cache.count>1?'s':'');
     else{var s=document.createElement('span');s.className='stat-likes';s.textContent=cache.count+' like'+(cache.count>1?'s':'');stats.insertAdjacentElement('afterbegin',s);}
   }else if(lSpan)lSpan.remove();}
-/* ── Background sync — fire and forget ── */
+/* -- Background sync � fire and forget -- */
 postAction({action:'toggleLike',token:session.token,postId:id},8000)
   .then(function(res){if(res&&res.ok){likesCache[id]={count:res.likeCount,userLiked:res.liked};}})
   .catch(function(){/* keep optimistic */});
 });});
 
-// Comment button — show input instantly, lazily fetch thread in background
+// Comment button � show input instantly, lazily fetch thread in background
 container.querySelectorAll('.post-card__action[data-action="comment"]').forEach(function(btn){btn.addEventListener('click',function(){
 var card=this.closest('.post-card');var id=this.dataset.id;var commentsEl=card.querySelector('.post-card__comments');
-/* Show compose input immediately — no waiting */
+/* Show compose input immediately � no waiting */
 var existing=card.querySelector('.comment-compose__input');
 if(existing){existing.focus();existing.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
 /* Inject compose box right now */
 if(session&&commentsEl){
-  commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment…" data-post-id="'+id+'"></div>');
+  commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment�" data-post-id="'+id+'"></div>');
   bindPostActions(commentsEl);
   var inp=commentsEl.querySelector('.comment-compose__input');if(inp)inp.focus();
 }
@@ -2352,7 +2352,7 @@ if(commentsEl&&!commentsCache[id]){
       var compose=commentsEl.querySelector('.comment-compose');
       commentsEl.innerHTML=renderComments(commentsCache[id],id);
       if(compose)commentsEl.appendChild(compose);
-      else if(session)commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment…" data-post-id="'+id+'"></div>');
+      else if(session)commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment�" data-post-id="'+id+'"></div>');
       bindPostActions(commentsEl);
       var inp=commentsEl.querySelector('.comment-compose__input');if(inp)inp.focus();
     }
@@ -2364,13 +2364,13 @@ if(commentsEl&&!commentsCache[id]){
 container.querySelectorAll('.post-card__action[data-action="share"]').forEach(function(btn){btn.addEventListener('click',function(){
 showShareModal(this.dataset.text||'');});});
 
-// Comment submit — optimistic render, then sync
+// Comment submit � optimistic render, then sync
 container.querySelectorAll('.comment-compose__input').forEach(function(input){input.addEventListener('keydown',function(e){
 if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();var text=this.value.trim();if(!text||!session)return;
 var postId=this.dataset.postId||this.dataset.replyTo;
 var parentId=this.dataset.parentCommentId||'';
 var origValue=this.value; this.value='';
-/* ── Optimistic: inject comment immediately ── */
+/* -- Optimistic: inject comment immediately -- */
 var tempId='tmp-'+Date.now();
 var tempComment={id:tempId,author:session.name,role:session.role,text:text,timestamp:Date.now(),replies:[]};
 if(!commentsCache[postId])commentsCache[postId]=[];
@@ -2382,11 +2382,11 @@ if(commentsEl){
   var compose=commentsEl.querySelector('.comment-compose');
   commentsEl.innerHTML=renderComments(commentsCache[pid]||[],pid);
   if(compose)commentsEl.appendChild(compose);
-  else if(session)commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment…" data-post-id="'+pid+'"></div>');
+  else if(session)commentsEl.insertAdjacentHTML('beforeend','<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment�" data-post-id="'+pid+'"></div>');
   bindPostActions(commentsEl);
   var newInp=commentsEl.querySelector('.comment-compose__input');if(newInp)newInp.focus();
 }
-/* ── Background sync ── */
+/* -- Background sync -- */
 postAction({action:'postComment',token:session.token,postId:postId,text:text,parentCommentId:parentId},8000)
   .then(function(res){
     if(res&&res.ok&&res.comment){
@@ -2428,7 +2428,7 @@ if(res.ok&&res.comment){
 }this.disabled=false;var composeWrap=this.closest('.comment-compose');if(composeWrap)composeWrap.remove();}});}
 });});
 
-// Delete comment — persists via deleteComment
+// Delete comment � persists via deleteComment
 container.querySelectorAll('.delete-comment-btn').forEach(function(btn){btn.addEventListener('click',async function(){
 if(!session)return;
 if(!confirm('Delete this comment?'))return;
@@ -2445,7 +2445,7 @@ var card=this.closest('.post-card');var commentsEl=card.querySelector('.post-car
 if(commentsEl){commentsEl.innerHTML=renderComments(commentsCache[postId]||[],postId)+(session?'<div class="comment-compose"><div class="comment-compose__avatar">'+initials(session.name)+'</div><input class="comment-compose__input" placeholder="Write a comment..." data-post-id="'+postId+'"></div>':'');bindPostActions(commentsEl);}
 });});
 
-// Author profile popover — click an author name or avatar
+// Author profile popover � click an author name or avatar
 container.querySelectorAll('.author-link,[data-author]').forEach(function(el){if(!el.dataset.author)return;el.addEventListener('click',function(e){e.stopPropagation();showAuthorProfile(this.dataset.author,this.dataset.role,this);});});
 
 // Post owner / moderation menu (edit, delete, pin, hide)
@@ -2478,9 +2478,9 @@ try{
   var commentPayload=session?{action:'getComments',token:session.token,postIds:postIds}:{action:'getComments',passphrase_hash:'public-read',postIds:postIds};
   var commentsRes=await postAction(commentPayload);
   if(commentsRes&&commentsRes.ok&&commentsRes.comments)Object.assign(commentsCache,commentsRes.comments);
-}catch(e){/* silent — use empty caches */}}
+}catch(e){/* silent � use empty caches */}}
 
-// Author profile popover — lightweight identity card
+// Author profile popover � lightweight identity card
 var authorFilter=null;
 function showAuthorProfile(name,role,anchor){
   if(!name||name==='Anonymous')return;
@@ -2504,7 +2504,7 @@ function applyAuthorFilter(){
   var feed=document.getElementById('posts-feed');if(!feed)return;
   var list=authorFilter?posts.filter(function(p){return p.from===authorFilter;}):posts.slice(0,30);
   var banner=authorFilter?'<div class="author-filter-banner">Showing posts by <strong>'+esc(authorFilter)+'</strong> <button id="clear-author-filter">Show all</button></div>':'';
-  if(!list.length){feed.innerHTML=banner+'<div class="empty-state"><div class="empty-state__icon">📭</div><h3 class="empty-state__title">No posts</h3></div>';}
+  if(!list.length){feed.innerHTML=banner+'<div class="empty-state"><div class="empty-state__icon">??</div><h3 class="empty-state__title">No posts</h3></div>';}
   else{feed.innerHTML=banner+list.map(renderPost).join('');bindPostActions(feed);}
   var cb=document.getElementById('clear-author-filter');if(cb)cb.addEventListener('click',function(){authorFilter=null;renderHomeFeed();});
   // switch to Home channel so the filtered feed is visible
@@ -2513,7 +2513,7 @@ function applyAuthorFilter(){
 
 // Share modal
 function showShareModal(text){
-var url=window.location.href,encoded=encodeURIComponent(text+' — '+url);
+var url=window.location.href,encoded=encodeURIComponent(text+' � '+url);
 var modal=document.createElement('div');modal.className='share-modal';
 modal.innerHTML='<div class="share-modal__sheet"><h3 class="share-modal__title">Share this post</h3><div class="share-modal__grid">'+
 '<a class="share-modal__option" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#0088cc"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>Telegram</a>'+
@@ -2534,21 +2534,21 @@ var composeMedia=null;
 wireMention(document.getElementById('compose-input'),document.getElementById('compose-mention-menu'));
 var cpPhotoBtn=document.getElementById('compose-photo-btn'),cpPhotoInput=document.getElementById('compose-photo-input'),cpPreview=document.getElementById('compose-attach-preview'),cpPreviewImg=document.getElementById('compose-attach-img'),cpRemove=document.getElementById('compose-attach-remove');
 if(cpPhotoBtn&&cpPhotoInput){cpPhotoBtn.addEventListener('click',function(){cpPhotoInput.click();});
-cpPhotoInput.addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;cpPhotoBtn.disabled=true;cpPhotoBtn.textContent='Uploading…';var url=await uploadPhoto(f);cpPhotoBtn.disabled=false;cpPhotoBtn.textContent='📷 Photo';this.value='';if(url){composeMedia=url;if(cpPreviewImg)cpPreviewImg.src=driveImg(url);if(cpPreview)cpPreview.hidden=false;}});}
+cpPhotoInput.addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;cpPhotoBtn.disabled=true;cpPhotoBtn.textContent='Uploading�';var url=await uploadPhoto(f);cpPhotoBtn.disabled=false;cpPhotoBtn.textContent='?? Photo';this.value='';if(url){composeMedia=url;if(cpPreviewImg)cpPreviewImg.src=driveImg(url);if(cpPreview)cpPreview.hidden=false;}});}
 if(cpRemove)cpRemove.addEventListener('click',function(){composeMedia=null;if(cpPreview)cpPreview.hidden=true;if(cpPreviewImg)cpPreviewImg.src='';});
 // Scripture Note passage picker: reveal a book/chapter/verse selector when type='bible'
-// NOTE: called from Init (after BIBLE_BOOKS is defined) — must NOT run inline here,
+// NOTE: called from Init (after BIBLE_BOOKS is defined) � must NOT run inline here,
 // or BIBLE_BOOKS is still undefined and .map() throws, halting the whole script.
 function initComposeRefPicker(){
   var typeSel=document.getElementById('compose-type'),refRow=document.getElementById('compose-ref-row'),refBook=document.getElementById('compose-ref-book'),refCh=document.getElementById('compose-ref-ch'),refV=document.getElementById('compose-ref-v');
   if(!typeSel||!refRow||!refBook)return;
   var books=(typeof BIBLE_BOOKS!=='undefined'&&BIBLE_BOOKS)||window.BIBLE_BOOKS||[];
-  refBook.innerHTML='<option value="">Book…</option>'+books.map(function(b){return '<option value="'+esc(b[0])+'">'+esc(b[0])+'</option>';}).join('');
-  function fillCh(){var b=refBook.value;var n=b?chaptersOf(b):0;var o='<option value="">Ch…</option>';for(var c=1;c<=n;c++)o+='<option value="'+c+'">'+c+'</option>';refCh.innerHTML=o;}
+  refBook.innerHTML='<option value="">Book�</option>'+books.map(function(b){return '<option value="'+esc(b[0])+'">'+esc(b[0])+'</option>';}).join('');
+  function fillCh(){var b=refBook.value;var n=b?chaptersOf(b):0;var o='<option value="">Ch�</option>';for(var c=1;c<=n;c++)o+='<option value="'+c+'">'+c+'</option>';refCh.innerHTML=o;}
   refBook.addEventListener('change',fillCh);fillCh();
   typeSel.addEventListener('change',function(){refRow.hidden=this.value!=='bible';if(this.value==='bible')populateMyMarks();});
 
-  // "From my highlights & notes" — pull the verses this user has marked so a
+  // "From my highlights & notes" � pull the verses this user has marked so a
   // Scripture Note links back to Discuss Scripture. Notes carry their text;
   // highlights seed a reflection prompt.
   var refMine=document.getElementById('compose-ref-mine');
@@ -2562,7 +2562,7 @@ function initComposeRefPicker(){
     // Highlights from the currently-open chapter (studyMarks) that aren't already noted.
     try{ if(typeof studyMarks!=='undefined'&&studyMarks){Object.keys(studyMarks).forEach(function(ref){var m=studyMarks[ref];if(m&&m.highlight&&m.highlight.color&&!(m.note&&m.note.text)){opts.push({ref:ref,text:'',kind:'highlight'});}});} }catch(e){}
     var seen={};var uniq=[];opts.forEach(function(o){if(!seen[o.ref+o.kind]){seen[o.ref+o.kind]=1;uniq.push(o);}});
-    refMine.innerHTML='<option value="">From my highlights &amp; notes…</option>'+uniq.map(function(o,i){var label=(o.kind==='note'?'📝 ':'🖊️ ')+o.ref+(o.text?' — '+o.text.slice(0,40):'');return '<option value="'+i+'">'+esc(label)+'</option>';}).join('');
+    refMine.innerHTML='<option value="">From my highlights &amp; notes�</option>'+uniq.map(function(o,i){var label=(o.kind==='note'?'?? ':'??? ')+o.ref+(o.text?' � '+o.text.slice(0,40):'');return '<option value="'+i+'">'+esc(label)+'</option>';}).join('');
     refMine._opts=uniq;
   }
   if(refMine)refMine.addEventListener('change',function(){
@@ -2572,7 +2572,7 @@ function initComposeRefPicker(){
     if(m){refBook.value=m[1];fillCh();refCh.value=m[2];refV.value=m[3]||'';}
     // Seed the composer text so the post feels organic and invites others in.
     var input=document.getElementById('compose-input');
-    if(input&&!input.value.trim()){input.value=o.kind==='note'?o.text:('Reflecting on '+o.ref+' — ');input.focus();}
+    if(input&&!input.value.trim()){input.value=o.kind==='note'?o.text:('Reflecting on '+o.ref+' � ');input.focus();}
   });
 }
 if(cpBtn)cpBtn.addEventListener('click',async function(){if(!session)return;var input=document.getElementById('compose-input'),text=input.value.trim();if(!text&&!composeMedia)return;var type=document.getElementById('compose-type').value,channel=type==='prayer'?'prayer':(type==='thanksgiving'?'thanksgiving':(type==='bible'?'scripture':'main'));var media=composeMedia;
@@ -2589,13 +2589,13 @@ if(prPhotoBtn&&prPhotoInput){prPhotoBtn.addEventListener('click',function(){prPh
 if(prRemove)prRemove.addEventListener('click',function(){prayerMedia=null;if(prPreview)prPreview.hidden=true;if(prPreviewImg)prPreviewImg.src='';});
 if(psBtn)psBtn.addEventListener('click',async function(){if(!session)return;var input=document.getElementById('prayer-compose-input'),text=input.value.trim();if(!text&&!prayerMedia)return;var type=document.getElementById('prayer-type-select').value;var anon=document.getElementById('prayer-anon').checked;var tg=document.getElementById('prayer-share-telegram');var shareTg=tg?tg.checked:false;var media=prayerMedia;var body=(anon?'[Anonymous] ':'')+text;psBtn.disabled=true;try{var res=await postAction({action:'createPost',token:session.token,channel:type,text:body,media_url:media||'',share_telegram:shareTg});if(res&&res.ok){input.value='';prayerMedia=null;if(prPreview)prPreview.hidden=true;if(tg)tg.checked=false;input.style.height='auto';addPostOptimistic(res.post,{from:anon?'Anonymous':session.name,role:(session.role||'member'),text:body,media_url:media,channel:type});}}catch(e){}psBtn.disabled=false;});
 
-// Prayer filter — animated sliding pill highlight
+// Prayer filter � animated sliding pill highlight
 function movePrayerSlider(){var slider=document.getElementById('prayer-filter-slider');var btns=document.querySelectorAll('.prayer-filter__btn');if(!slider||!btns.length)return;var active=document.querySelector('.prayer-filter__btn.is-active')||btns[0];slider.style.width=active.offsetWidth+'px';slider.style.transform='translateX('+active.offsetLeft+'px)';}
 document.querySelectorAll('.prayer-filter__btn').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.prayer-filter__btn').forEach(function(b){b.classList.remove('is-active');});this.classList.add('is-active');prayerFilter=this.dataset.filter;movePrayerSlider();renderPrayerFeed();});});
 setTimeout(movePrayerSlider,100);window.addEventListener('resize',movePrayerSlider);
 
-// eLibrary — course list hoisted to module scope so the home dashboard can read it.
-var ELIBRARY_COURSES=[{id:'four-spiritual-laws',icon:'✝️',img:'assets/images/elibrary/four-spiritual-laws.webp',name:'Four Spiritual Laws',desc:'Interactive Gospel presentation in 4 laws.',badge:'free'},{id:'20-day-plan',icon:'📖',img:'assets/images/elibrary/20-day-plan.jpg',name:'20-Day Reading Plan',desc:'Journey through Scripture in 4 weeks.',badge:'free'},{id:'what-is-seed',icon:'🌱',name:'What is Seed the Word?',desc:'Learn about our ministry and values.',badge:'free'},{id:'recommended-listening',icon:'🎧',name:'Recommended Listening',desc:'Channels and podcasts we trust.',badge:'free'},{id:'how-to-seed',icon:'🌾',name:'How to Seed',desc:'Practical evangelism guide.',badge:'free'},{id:'how-to-grow',icon:'💧',name:'How to Grow',desc:'Four-movement discipleship process.',badge:'free'},{id:'how-to-harvest',icon:'🌻',name:'How to Harvest',desc:'Helping believers find their calling.',badge:'free'},{id:'marriage-young-adults',icon:'💒',name:'Marriage & Young Adults',desc:'Young adult discipleship topics.',badge:'coming',placeholder:true},{id:'outreach-partnerships',icon:'🤝',name:'Outreach & Partnerships',desc:'Ministry partnerships.',badge:'coming',placeholder:true},{id:'social-media',icon:'📱',name:'Social Media for Jesus',desc:'Online evangelism.',badge:'coming',placeholder:true},{id:'deeper-doctrine',icon:'📜',name:'Deeper Doctrine',desc:'Doctrinal training.',badge:'coming',placeholder:true}];
+// eLibrary � course list hoisted to module scope so the home dashboard can read it.
+var ELIBRARY_COURSES=[{id:'four-spiritual-laws',icon:'??',img:'assets/images/elibrary/four-spiritual-laws.webp',name:'Four Spiritual Laws',desc:'Interactive Gospel presentation in 4 laws.',badge:'free'},{id:'20-day-plan',icon:'??',img:'assets/images/elibrary/20-day-plan.jpg',name:'20-Day Reading Plan',desc:'Journey through Scripture in 4 weeks.',badge:'free'},{id:'what-is-seed',icon:'??',name:'What is Seed the Word?',desc:'Learn about our ministry and values.',badge:'free'},{id:'recommended-listening',icon:'??',name:'Recommended Listening',desc:'Channels and podcasts we trust.',badge:'free'},{id:'how-to-seed',icon:'??',name:'How to Seed',desc:'Practical evangelism guide.',badge:'free'},{id:'how-to-grow',icon:'??',name:'How to Grow',desc:'Four-movement discipleship process.',badge:'free'},{id:'how-to-harvest',icon:'??',name:'How to Harvest',desc:'Helping believers find their calling.',badge:'free'},{id:'marriage-young-adults',icon:'??',name:'Marriage & Young Adults',desc:'Young adult discipleship topics.',badge:'coming',placeholder:true},{id:'outreach-partnerships',icon:'??',name:'Outreach & Partnerships',desc:'Ministry partnerships.',badge:'coming',placeholder:true},{id:'social-media',icon:'??',name:'Social Media for Jesus',desc:'Online evangelism.',badge:'coming',placeholder:true},{id:'deeper-doctrine',icon:'??',name:'Deeper Doctrine',desc:'Doctrinal training.',badge:'coming',placeholder:true}];
 function renderELibrary(){var grid=document.getElementById('elibrary-grid');if(!grid)return;
 var courses=ELIBRARY_COURSES;
 grid.innerHTML=courses.map(function(c){return'<div class="elibrary-card'+(c.placeholder?' elibrary-card--placeholder':'')+'" data-course="'+c.id+'">'+(c.img?'<div class="elibrary-card__icon-image"><img src="'+c.img+'" alt="" loading="lazy"></div>':'<div class="elibrary-card__icon">'+c.icon+'</div>')+'<h3 class="elibrary-card__name">'+c.name+'</h3><p class="elibrary-card__desc">'+c.desc+'</p><span class="elibrary-card__badge elibrary-card__badge--'+(c.badge==='free'?'free':'coming')+'">'+(c.badge==='free'?'Free':'Coming Soon')+'</span></div>';}).join('');
@@ -2603,7 +2603,7 @@ grid.querySelectorAll('.elibrary-card:not(.elibrary-card--placeholder)').forEach
 if(id==='how-to-seed'){window.location.href='how-to-seed.html';return;}
 if(id==='how-to-grow'){window.location.href='how-to-grow.html';return;}
 if(id==='how-to-harvest'){window.location.href='how-to-harvest.html';return;}
-// The 20-day plan has a full, printable take-home page — send there instead of the modal.
+// The 20-day plan has a full, printable take-home page � send there instead of the modal.
 if(id==='20-day-plan'){window.location.href='start-here.html';return;}
 if(window.openCourseViewer){
   // Public eLibrary: always start from beginning (no progress tracking)
@@ -2612,8 +2612,8 @@ if(window.openCourseViewer){
 else{alert('Course viewer loading... please try again in a moment.');}
 });});}
 
-// Bible reading — hero "Today's Reading" band
-function updateReading(){var today=new Date().getDay();var cards=document.querySelectorAll('#bible-plan-container .bible-day-card');var text='Rest day — catch up or revisit a chapter.';if(cards.length){var idx=today>=1&&today<=5?today-1:-1;if(idx>=0&&cards[idx]){var t=cards[idx].querySelector('.bible-day-card__reading,.bible-day-card__title,h3,strong');text=t?t.textContent.trim():"See today's chapter";}}
+// Bible reading � hero "Today's Reading" band
+function updateReading(){var today=new Date().getDay();var cards=document.querySelectorAll('#bible-plan-container .bible-day-card');var text='Rest day � catch up or revisit a chapter.';if(cards.length){var idx=today>=1&&today<=5?today-1:-1;if(idx>=0&&cards[idx]){var t=cards[idx].querySelector('.bible-day-card__reading,.bible-day-card__title,h3,strong');text=t?t.textContent.trim():"See today's chapter";}}
 var rt=document.getElementById('reading-today-text'),sr=document.getElementById('sidebar-reading');if(rt)rt.textContent=text;if(sr)sr.textContent=text;
 // Fold today's reading reference into the Home hero.
 var hr=document.getElementById('hero-reading-ref');
@@ -2635,7 +2635,7 @@ if(rbToggle&&rbBody&&rbBand){
 // Calendar
 var calAttempts=0,calCheck=setInterval(function(){calAttempts++;if(window.googleCalendar&&window.googleCalendar.events&&window.googleCalendar.events.length){clearInterval(calCheck);var cal=window.googleCalendar,now=new Date(),upcoming=cal.events.filter(function(ev){var s=cal.getEventStart(ev);return s&&s>now;}).slice(0,5);if(!upcoming.length)return;var html=upcoming.map(function(ev){var s=cal.getEventStart(ev);return'<div class="event-item"><div class="event-item__date"><span class="event-item__month">'+s.toLocaleDateString('en-US',{month:'short'})+'</span><span class="event-item__day">'+s.getDate()+'</span></div><div class="event-item__info"><div class="event-item__title">'+(ev.summary||'Event')+'</div><div class="event-item__time">'+s.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'</div></div></div>';}).join('');var el=document.getElementById('events-list'),se=document.getElementById('sidebar-events'),ec2=document.getElementById('events-count');if(el)el.innerHTML=html;if(se)se.innerHTML=html;if(ec2)ec2.textContent=upcoming.length+' upcoming';}else if(calAttempts>40)clearInterval(calCheck);},500);
 
-// ── Scripture study reader (today's chapter + highlights + notes) ──
+// -- Scripture study reader (today's chapter + highlights + notes) --
 var readerRef=null, studyMarks={}, activeVerseRef=null;
 function bookForYouVersion(book){ // YouVersion uses USFM-ish book codes; map common NT books
   var m={'Matthew':'MAT','Mark':'MRK','Luke':'LUK','John':'JHN','Acts':'ACT','Romans':'ROM','1 Corinthians':'1CO','2 Corinthians':'2CO','Galatians':'GAL','Ephesians':'EPH','Philippians':'PHP','Colossians':'COL','1 Thessalonians':'1TH','2 Thessalonians':'2TH','1 Timothy':'1TI','2 Timothy':'2TI','Titus':'TIT','Philemon':'PHM','Hebrews':'HEB','James':'JAS','1 Peter':'1PE','2 Peter':'2PE','1 John':'1JN','2 John':'2JN','3 John':'3JN','Jude':'JUD','Revelation':'REV'};
@@ -2677,22 +2677,22 @@ async function loadChapter(book,chapter,isToday){
   if(eyebrow)eyebrow.textContent=isToday?"Today's Reading":'Bible';
   // Keep the Home hero's Today's Reading in sync when this is the day's chapter.
   if(isToday){var hr=document.getElementById('hero-reading-ref');if(hr)hr.textContent=readerRef;var hyv=document.getElementById('hero-reading-yv');if(hyv){var yc=bookForYouVersion(book);hyv.href=yc?('https://www.bible.com/bible/1/'+yc+'.'+chapter):('https://www.bible.com/search/bible?q='+encodeURIComponent(readerRef));}}
-  if(discTitle)discTitle.textContent='💬 Discussion — '+readerRef;
+  if(discTitle)discTitle.textContent='?? Discussion � '+readerRef;
   // sync picker
   var bookSel=document.getElementById('reader-book-select');if(bookSel&&bookSel.value!==book)bookSel.value=book;
   populateChapterSelect(book,chapter);
   var yvCode=bookForYouVersion(book);
   if(yvEl)yvEl.href=yvCode?('https://www.bible.com/bible/1/'+yvCode+'.'+chapter):('https://www.bible.com/search/bible?q='+encodeURIComponent(readerRef));
-  versesEl.innerHTML='<p class="reader-loading">Loading '+esc(readerRef)+'…</p>';
+  versesEl.innerHTML='<p class="reader-loading">Loading '+esc(readerRef)+'�</p>';
   try{
     var res=await fetch('https://bible-api.com/'+encodeURIComponent(readerRef)+'?translation=web',{cache:'default'}).then(function(r){return r.ok?r.json():null;});
-    if(!res||!res.verses||!res.verses.length){versesEl.innerHTML='<p class="reader-loading">Could not load the chapter text. <a href="'+(yvEl?yvEl.href:'#')+'" target="_blank" rel="noopener">Read it on YouVersion →</a></p>';return;}
+    if(!res||!res.verses||!res.verses.length){versesEl.innerHTML='<p class="reader-loading">Could not load the chapter text. <a href="'+(yvEl?yvEl.href:'#')+'" target="_blank" rel="noopener">Read it on YouVersion ?</a></p>';return;}
     versesEl.innerHTML=res.verses.map(function(v){var ref=readerRef+':'+v.verse;return '<span class="verse" data-ref="'+esc(ref)+'" data-verse="'+v.verse+'"><sup class="verse__num">'+v.verse+'</sup>'+esc(v.text.trim())+' </span>';}).join('');
     versesEl.querySelectorAll('.verse').forEach(function(el){el.addEventListener('click',function(){onVerseTap(this);});});
     studyMarks={};document.getElementById('verse-actions').hidden=true;
     loadStudyMarks();
     versesEl.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }catch(e){versesEl.innerHTML='<p class="reader-loading">Could not load the chapter text (offline?). <a href="'+(yvEl?yvEl.href:'#')+'" target="_blank" rel="noopener">Read on YouVersion →</a></p>';}
+  }catch(e){versesEl.innerHTML='<p class="reader-loading">Could not load the chapter text (offline?). <a href="'+(yvEl?yvEl.href:'#')+'" target="_blank" rel="noopener">Read on YouVersion ?</a></p>';}
 }
 async function loadStudyMarks(){
   renderMyNotes(); // paint whatever we have (or the signed-out hint) immediately
@@ -2706,7 +2706,7 @@ function applyStudyMarks(){
     var ref=el.dataset.ref;el.className='verse';el.querySelector('.verse__note-dot')&&el.querySelector('.verse__note-dot').remove();
     var m=studyMarks[ref];if(!m)return;
     if(m.highlight&&m.highlight.color)el.classList.add('verse--hl','verse--hl-'+m.highlight.color);
-    if(m.note&&m.note.text){el.classList.add('verse--noted');el.insertAdjacentHTML('beforeend','<span class="verse__note-dot" title="You have a note here">📝</span>');}
+    if(m.note&&m.note.text){el.classList.add('verse--noted');el.insertAdjacentHTML('beforeend','<span class="verse__note-dot" title="You have a note here">??</span>');}
   });
 }
 function onVerseTap(el){
@@ -2726,7 +2726,7 @@ async function saveMark(type,color,text){
   }catch(e){alert('Could not save.');}
 }
 
-// ── My Notes list (private per-user notes) — chapter scope + view-all ──
+// -- My Notes list (private per-user notes) � chapter scope + view-all --
 var allNotesCache=null;
 function noteMarksForChapter(){
   // Notes from the in-memory studyMarks (current chapter), newest ref order.
@@ -2748,8 +2748,8 @@ function renderMyNotes(){
     return '<div class="mynote" data-ref="'+esc(n.ref)+'">'+
       '<div class="mynote__body"><button type="button" class="mynote__ref" data-ref="'+esc(n.ref)+'">'+esc(n.ref)+'</button>'+
       '<p class="mynote__text">'+esc(n.text)+'</p></div>'+
-      '<div class="mynote__actions"><button type="button" class="mynote__edit" data-ref="'+esc(n.ref)+'" title="Edit">✏️</button>'+
-      '<button type="button" class="mynote__del" data-ref="'+esc(n.ref)+'" title="Delete">🗑️</button></div></div>';
+      '<div class="mynote__actions"><button type="button" class="mynote__edit" data-ref="'+esc(n.ref)+'" title="Edit">??</button>'+
+      '<button type="button" class="mynote__del" data-ref="'+esc(n.ref)+'" title="Delete">???</button></div></div>';
   }).join('');
   list.querySelectorAll('.mynote__ref').forEach(function(b){b.addEventListener('click',function(){jumpToNote(this.dataset.ref);});});
   list.querySelectorAll('.mynote__edit').forEach(function(b){b.addEventListener('click',function(){editNote(this.dataset.ref);});});
@@ -2791,7 +2791,7 @@ async function deleteNote(ref){
 }
 async function loadAllNotes(){
   if(!session)return;
-  var list=document.getElementById('mynotes-list');if(list)list.innerHTML='<div class="mynotes__empty">Loading all your notes…</div>';
+  var list=document.getElementById('mynotes-list');if(list)list.innerHTML='<div class="mynotes__empty">Loading all your notes�</div>';
   try{
     var res=await postAction({action:'getStudyMarks',token:session.token}); // no chapter = all
     var notes=(res&&res.ok&&res.marks)?res.marks.filter(function(m){return m.type==='note'&&m.text;}).map(function(m){return {ref:m.ref,text:m.text,timestamp:m.timestamp||0};}):[];
@@ -2811,7 +2811,7 @@ async function loadAllNotes(){
   var bar=document.getElementById('verse-actions');if(!bar)return;
   bar.querySelectorAll('.hl-swatch').forEach(function(b){b.addEventListener('click',function(){saveMark('highlight',this.dataset.color,'');});});
   var noteBtn=document.getElementById('verse-note-btn'),modal=document.getElementById('note-modal'),modalText=document.getElementById('note-modal-text');
-  if(noteBtn)noteBtn.addEventListener('click',function(){if(!activeVerseRef)return;document.getElementById('note-modal-ref').textContent=activeVerseRef;var vEl=document.querySelector('#reader-verses .verse[data-ref="'+activeVerseRef.replace(/"/g,'')+'"]');document.getElementById('note-modal-verse').textContent=vEl?vEl.textContent.replace(/^\d+/,'').replace('📝','').trim():'';var existing=studyMarks[activeVerseRef]&&studyMarks[activeVerseRef].note;modalText.value=existing?existing.text:'';modal.hidden=false;modalText.focus();});
+  if(noteBtn)noteBtn.addEventListener('click',function(){if(!activeVerseRef)return;document.getElementById('note-modal-ref').textContent=activeVerseRef;var vEl=document.querySelector('#reader-verses .verse[data-ref="'+activeVerseRef.replace(/"/g,'')+'"]');document.getElementById('note-modal-verse').textContent=vEl?vEl.textContent.replace(/^\d+/,'').replace('??','').trim():'';var existing=studyMarks[activeVerseRef]&&studyMarks[activeVerseRef].note;modalText.value=existing?existing.text:'';modal.hidden=false;modalText.focus();});
   document.getElementById('note-modal-cancel').addEventListener('click',function(){modal.hidden=true;});
   document.getElementById('note-modal-save').addEventListener('click',function(){saveMark('note','',modalText.value.trim());modal.hidden=true;});
   modal.addEventListener('click',function(e){if(e.target===modal)modal.hidden=true;});
@@ -2825,13 +2825,13 @@ async function loadAllNotes(){
   btn.addEventListener('click',async function(){
     if(!session)return;var input=document.getElementById('scripture-input'),text=input.value.trim();if(!text)return;
     var body=(readerRef?'['+readerRef+'] ':'')+text;
-    btn.disabled=true;btn.textContent='…';
+    btn.disabled=true;btn.textContent='�';
     try{var res=await postAction({action:'createPost',token:session.token,channel:'scripture',text:body});if(res&&res.ok){input.value='';input.style.height='auto';addPostOptimistic(res.post,{from:session.name,role:(session.role||'member'),text:body,channel:'scripture'});}else{alert((res&&res.error)||'Could not post.');}}catch(e){alert('Could not post.');}
     btn.disabled=false;btn.textContent='Post to discussion';
   });
 })();
 
-// ── Group chats / forum topics ─────────────────────────────────────────
+// -- Group chats / forum topics -----------------------------------------
 // Groups are named rooms. Messages inside a group are ordinary posts with
 // channel = 'group:<id>' so likes/comments/replies reuse the feed machinery.
 var groupsData=[], groupPosts=[], currentGroup=null;
@@ -2850,14 +2850,14 @@ async function loadGroups(){
 }
 function renderGroupsList(){
   var list=document.getElementById('groups-list');if(!list)return;
-  if(!groupsData.length){list.innerHTML='<div class="groups-list__empty">'+(window._groupsNotDeployed?'Group chats are almost ready — an admin needs to redeploy the server update.':('No groups yet. '+(session?'Create the first one!':'Sign in to start one.')))+'</div>';return;}
+  if(!groupsData.length){list.innerHTML='<div class="groups-list__empty">'+(window._groupsNotDeployed?'Group chats are almost ready � an admin needs to redeploy the server update.':('No groups yet. '+(session?'Create the first one!':'Sign in to start one.')))+'</div>';return;}
   list.innerHTML=groupsData.map(function(g){
     return '<button type="button" class="group-card" data-group="'+esc(g.id)+'">'+
-      '<span class="group-card__icon">💬</span>'+
+      '<span class="group-card__icon">??</span>'+
       '<span class="group-card__info"><span class="group-card__name">'+esc(g.name)+'</span>'+
       (g.description?'<span class="group-card__desc">'+esc(g.description)+'</span>':'')+
-      '<span class="group-card__meta">'+(g.messageCount||0)+' message'+(g.messageCount===1?'':'s')+' · started by '+esc((g.creator||'').split(' ')[0]||'someone')+'</span></span>'+
-      '<span class="group-card__chev">›</span></button>';
+      '<span class="group-card__meta">'+(g.messageCount||0)+' message'+(g.messageCount===1?'':'s')+' � started by '+esc((g.creator||'').split(' ')[0]||'someone')+'</span></span>'+
+      '<span class="group-card__chev">�</span></button>';
   }).join('');
   list.querySelectorAll('.group-card').forEach(function(b){b.addEventListener('click',function(){openGroup(this.dataset.group);});});
   if(typeof renderHomeDashboard==='function')renderHomeDashboard(); // refresh home group quick-links
@@ -2877,7 +2877,7 @@ async function openGroup(id){
   var compose=document.getElementById('group-compose');if(compose)compose.style.display=session?'':'none';
   ensureReplyAsControl();
   var av=document.getElementById('group-compose-avatar');if(av&&session)av.textContent=initials(session.name);
-  var feed=document.getElementById('group-room-feed');feed.innerHTML='<div style="text-align:center;color:var(--color-text-muted);font-size:0.84rem;padding:2rem;">Loading messages…</div>';
+  var feed=document.getElementById('group-room-feed');feed.innerHTML='<div style="text-align:center;color:var(--color-text-muted);font-size:0.84rem;padding:2rem;">Loading messages�</div>';
   try{
     var res=await postAction(session?{action:'getFeed',token:session.token,channel:'group:'+id,limit:80}:{action:'getFeed',passphrase_hash:'public-read',channel:'group:'+id,limit:80});
     if(res&&res.ok){viewerIsSuper=!!res.viewerIsSuper;groupPosts=(res.posts||[]).map(mapServerPost).sort(function(a,b){return a.timestamp-b.timestamp;});}
@@ -2892,7 +2892,7 @@ function mapServerPost(p){
 }
 function renderGroupRoom(){
   var feed=document.getElementById('group-room-feed');if(!feed)return;
-  if(!groupPosts.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">💬</div><h3 class="empty-state__title">No messages yet</h3><p class="empty-state__text">Be the first to share in this group.</p></div>';return;}
+  if(!groupPosts.length){feed.innerHTML='<div class="empty-state"><div class="empty-state__icon">??</div><h3 class="empty-state__title">No messages yet</h3><p class="empty-state__text">Be the first to share in this group.</p></div>';return;}
   feed.innerHTML=groupPosts.map(renderPost).join('');bindPostActions(feed);
 }
 function closeGroup(){
@@ -2912,7 +2912,7 @@ function ensureReplyAsControl(){
   sel.innerHTML='<option value="">Reply as '+esc(session.name)+'</option><option value="'+esc(GROUP_MINISTRY_VOICE)+'">Reply as '+esc(GROUP_MINISTRY_VOICE)+'</option>';
   actions.insertBefore(sel,actions.firstChild);
 }
-// Compose in a group room (with photo attach — reuses uploadPhoto/driveImg).
+// Compose in a group room (with photo attach � reuses uploadPhoto/driveImg).
 var groupMedia=null;
 (function(){
   var btn=document.getElementById('group-post-btn');if(!btn)return;
@@ -2920,7 +2920,7 @@ var groupMedia=null;
   var gPhotoBtn=document.getElementById('group-photo-btn'),gPhotoInput=document.getElementById('group-photo-input'),gPreview=document.getElementById('group-attach-preview'),gPreviewImg=document.getElementById('group-attach-img'),gRemove=document.getElementById('group-attach-remove');
   if(gPhotoBtn&&gPhotoInput){
     gPhotoBtn.addEventListener('click',function(){gPhotoInput.click();});
-    gPhotoInput.addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;gPhotoBtn.disabled=true;gPhotoBtn.textContent='Uploading…';var url=await uploadPhoto(f);gPhotoBtn.disabled=false;gPhotoBtn.textContent='📷 Photo';this.value='';if(url){groupMedia=url;if(gPreviewImg)gPreviewImg.src=driveImg(url);if(gPreview)gPreview.hidden=false;}});
+    gPhotoInput.addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;gPhotoBtn.disabled=true;gPhotoBtn.textContent='Uploading�';var url=await uploadPhoto(f);gPhotoBtn.disabled=false;gPhotoBtn.textContent='?? Photo';this.value='';if(url){groupMedia=url;if(gPreviewImg)gPreviewImg.src=driveImg(url);if(gPreview)gPreview.hidden=false;}});
   }
   if(gRemove)gRemove.addEventListener('click',function(){groupMedia=null;if(gPreview)gPreview.hidden=true;if(gPreviewImg)gPreviewImg.src='';});
   btn.addEventListener('click',async function(){
@@ -2930,7 +2930,7 @@ var groupMedia=null;
     var replyAsSel=document.getElementById('group-replyas');
     var replyAs=replyAsSel?replyAsSel.value:'';
     if(replyAs)payload.reply_as=replyAs;
-    btn.disabled=true;btn.textContent='…';
+    btn.disabled=true;btn.textContent='�';
     try{
       var res=await postAction(payload);
       if(res&&res.ok){input.value='';input.style.height='auto';groupMedia=null;if(gPreview)gPreview.hidden=true;if(gPreviewImg)gPreviewImg.src='';
@@ -2974,8 +2974,8 @@ var groupMedia=null;
   });
 })();
 
-// ── Stories rail (24h ephemeral photos) — Instagram-style, grouped by
-// author, with per-viewer "seen" rings (synced via markStoryViewed). ──
+// -- Stories rail (24h ephemeral photos) � Instagram-style, grouped by
+// author, with per-viewer "seen" rings (synced via markStoryViewed). --
 var storiesData=[];      // flat list from the server (each has .seen)
 var storyGroups=[];      // [{author, pic, stories:[...], allSeen}]
 function buildStoryGroups(list){
@@ -2987,7 +2987,7 @@ function buildStoryGroups(list){
     if(!s.seen)byAuthor[key].allSeen=false;
   });
   var groups=order.map(function(k){
-    // Oldest→newest within an author so playback runs chronologically.
+    // Oldest?newest within an author so playback runs chronologically.
     byAuthor[k].stories.sort(function(a,b){return a.created_at-b.created_at;});
     return byAuthor[k];
   });
@@ -3004,7 +3004,7 @@ async function loadStories(){
   var rail=document.getElementById('stories-rail');if(!rail)return;
   var myPicUrl=session?(session.profilePicUrl||session.profilePic||''):'';
   var myAv=myPicUrl?'<img class="story-bubble__img" src="'+esc(driveImg(myPicUrl))+'" alt="" onerror="this.parentNode.textContent=\''+esc(initials(session.name))+'\'">':esc(initials(session.name));
-  var mine=session?'<button class="story-bubble story-bubble--add" id="story-add"><span class="story-bubble__ring"><span class="story-bubble__av">'+myAv+'</span></span><span class="story-bubble__plus">＋</span><span class="story-bubble__label">Your story</span></button>':'';
+  var mine=session?'<button class="story-bubble story-bubble--add" id="story-add"><span class="story-bubble__ring"><span class="story-bubble__av">'+myAv+'</span></span><span class="story-bubble__plus">+</span><span class="story-bubble__label">Your story</span></button>':'';
   var items='';
   try{
     var res=await postAction(session?{action:'getStories',token:session.token}:{action:'getStories',passphrase_hash:'public-read'});
@@ -3012,7 +3012,7 @@ async function loadStories(){
     storyGroups=buildStoryGroups(storiesData);
     items=storyGroups.map(function(g,i){
       // Bubble thumbnail = a PREVIEW of the latest story's photo (what's inside),
-      // not the profile picture — so people can see the content at a glance.
+      // not the profile picture � so people can see the content at a glance.
       var latest=g.stories[g.stories.length-1];
       var thumb=latest&&latest.image?driveImg(latest.image):(g.pic?driveImg(g.pic):'');
       var av=thumb?'<img class="story-bubble__img" src="'+esc(thumb)+'" alt="" onerror="this.parentNode.textContent=\''+esc(initials(g.author))+'\'">':'<span class="story-bubble__av">'+esc(initials(g.author))+'</span>';
@@ -3027,13 +3027,13 @@ async function loadStories(){
   rail.querySelectorAll('.story-bubble[data-group]').forEach(function(b){b.addEventListener('click',function(){openStory(parseInt(this.dataset.group),0);});});
 }
 (function(){var fi=document.getElementById('story-file-input');if(fi)fi.addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;this.value='';var url=await uploadPhoto(f);if(!url)return;var cap=prompt('Add a caption (optional):','')||'';try{var res=await postAction({action:'createStory',token:session.token,image:url,caption:cap});if(res&&res.ok)loadStories();else alert((res&&res.error)||'Could not post story.');}catch(e){alert('Could not post story.');}});})();
-// ── Image lightbox — tap any feed/group photo to view it full-size ──
+// -- Image lightbox � tap any feed/group photo to view it full-size --
 function openImageLightbox(src){
   if(!src)return;
   var existing=document.getElementById('img-lightbox');if(existing)existing.remove();
   var box=document.createElement('div');
   box.id='img-lightbox';box.className='img-lightbox';
-  box.innerHTML='<button class="img-lightbox__close" aria-label="Close">×</button><img class="img-lightbox__img" src="'+esc(src)+'" alt="">';
+  box.innerHTML='<button class="img-lightbox__close" aria-label="Close">�</button><img class="img-lightbox__img" src="'+esc(src)+'" alt="">';
   document.body.appendChild(box);
   document.body.style.overflow='hidden';
   function close(){box.remove();document.body.style.overflow='';document.removeEventListener('keydown',onKey);}
@@ -3049,8 +3049,8 @@ document.addEventListener('click',function(e){
   if(img){e.preventDefault();openImageLightbox(img.getAttribute('src'));}
 });
 
-// ── Story viewer — Instagram-style: per-author playback, animated
-// segmented progress, hold-to-pause, tap zones, swipe, keyboard. ──
+// -- Story viewer � Instagram-style: per-author playback, animated
+// segmented progress, hold-to-pause, tap zones, swipe, keyboard. --
 var STORY_DURATION=6000;
 var storyGroupIdx=0, storyItemIdx=0, storyTimer=null, storyElapsed=0, storyStart=0, storyPaused=false;
 function curGroup(){return storyGroups[storyGroupIdx];}
@@ -3076,7 +3076,7 @@ function storyNext(){
 function storyPrev(){
   if(storyItemIdx>0){storyItemIdx--;renderStory();}
   else if(storyGroupIdx>0){storyGroupIdx--;storyItemIdx=curGroup().stories.length-1;renderStory();}
-  // else: at very first story — stay put.
+  // else: at very first story � stay put.
 }
 function markCurrentStorySeen(){
   var s=curStory();if(!s||s.seen||!session)return;
@@ -3094,7 +3094,7 @@ function renderStory(){
   var g=curGroup();
   document.getElementById('story-viewer-img').src=driveImg(s.image);
   document.getElementById('story-viewer-av').textContent=initials(s.author);
-  document.getElementById('story-viewer-author').textContent=s.author+' · '+timeAgo(s.created_at);
+  document.getElementById('story-viewer-author').textContent=s.author+' � '+timeAgo(s.created_at);
   document.getElementById('story-viewer-caption').textContent=s.caption||'';
   // Segmented progress bar: one segment per story IN THIS AUTHOR'S set.
   var bar=document.getElementById('story-progress');
@@ -3154,8 +3154,8 @@ function resumeStory(){
       var t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;
       if(Math.abs(dy)>80&&Math.abs(dy)>Math.abs(dx)){closeStory();return;}
       if(Math.abs(dx)>50){
-        if(dx<0){/* swipe left → next author */ if(storyGroupIdx<storyGroups.length-1){storyGroupIdx++;storyItemIdx=0;renderStory();}else closeStory();}
-        else{/* swipe right → prev author */ if(storyGroupIdx>0){storyGroupIdx--;storyItemIdx=0;renderStory();}}
+        if(dx<0){/* swipe left ? next author */ if(storyGroupIdx<storyGroups.length-1){storyGroupIdx++;storyItemIdx=0;renderStory();}else closeStory();}
+        else{/* swipe right ? prev author */ if(storyGroupIdx>0){storyGroupIdx--;storyItemIdx=0;renderStory();}}
       }
     },{passive:true});
   }
@@ -3168,7 +3168,7 @@ function resumeStory(){
   });
 })();
 
-// ── Messages panel (DMs) — team members only, uses existing DM backend ──
+// -- Messages panel (DMs) � team members only, uses existing DM backend --
 (function(){
   var fab=document.getElementById('msg-fab'),drawer=document.getElementById('msg-drawer');
   if(!fab||!drawer)return;
@@ -3188,13 +3188,13 @@ function resumeStory(){
   }
   async function openThread(name){
     activeContact=name;contactsEl.hidden=true;threadEl.hidden=false;backBtn.hidden=false;titleEl.textContent=name;
-    scrollEl.innerHTML='<p class="msg-empty">Loading…</p>';
+    scrollEl.innerHTML='<p class="msg-empty">Loading�</p>';
     try{var res=await postAction({action:'getDmMessages',token:session.token,with_user:name});
       if(res&&res.ok){renderThread(res.messages||[]);}else{scrollEl.innerHTML='<p class="msg-empty">Could not load.</p>';}
     }catch(e){scrollEl.innerHTML='<p class="msg-empty">Could not load.</p>';}
   }
   function renderThread(msgs){
-    if(!msgs.length){scrollEl.innerHTML='<p class="msg-empty">Say hello 👋</p>';return;}
+    if(!msgs.length){scrollEl.innerHTML='<p class="msg-empty">Say hello ??</p>';return;}
     scrollEl.innerHTML=msgs.sort(function(a,b){return a.timestamp-b.timestamp;}).map(function(m){
       var mine=session&&m.from===session.name;
       return '<div class="msg-bubble'+(mine?' msg-bubble--mine':'')+'">'+esc(m.text)+'<span class="msg-bubble__time">'+timeAgo(m.timestamp)+'</span></div>';
@@ -3214,18 +3214,18 @@ function resumeStory(){
   inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send();}});
 })();
 
-// Theme — handled by theme-toggle.js site-wide
+// Theme � handled by theme-toggle.js site-wide
 
 // Init
 checkSession();renderELibrary();initComposeRefPicker();paintCachedFeed();loadFeed();loadStories();loadGroups();
-// No aggressive polling — Apps Script round-trips are slow, and constant
+// No aggressive polling � Apps Script round-trips are slow, and constant
 // re-renders made the feed feel sluggish. The feed loads once on open and
 // updates optimistically after the user's own actions. A gentle refresh
 // only fires when returning to the tab after being away 2+ minutes.
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-lastFeedLoad>120000){loadFeed();}});
 // Close any open post menus on outside click.
 document.addEventListener('click',function(){document.querySelectorAll('.post-card__menu-list').forEach(function(l){l.hidden=true;});});
-// Tapping a scripture chip on any post opens the reader at that passage —
+// Tapping a scripture chip on any post opens the reader at that passage �
 // an organic path from the feed into Discuss Scripture.
 document.addEventListener('click',function(ev){
   var chip=ev.target.closest&&ev.target.closest('.scripture-chip[data-scripture-ref]');
@@ -3243,7 +3243,7 @@ document.addEventListener('click',function(ev){
 </script>
 
 <script>
-/* ── Community page — entry animations & micro-interaction polish ── */
+/* -- Community page � entry animations & micro-interaction polish -- */
 (function() {
   /* 1. Scroll-reveal: watch .reveal elements and add .is-visible */
   var revealEls = document.querySelectorAll('.reveal');
@@ -3278,7 +3278,7 @@ document.addEventListener('click',function(ev){
   }
   ['posts-feed','prayer-posts-feed','scripture-posts-feed'].forEach(staggerFeed);
 
-  /* 3. Channel switch — scroll active tab into view on mobile with smooth spring */
+  /* 3. Channel switch � scroll active tab into view on mobile with smooth spring */
   var channelBar = document.querySelector('.channel-bar');
   if (channelBar) {
     document.addEventListener('click', function(e) {
@@ -3291,7 +3291,7 @@ document.addEventListener('click',function(ev){
     });
   }
 
-  /* 4. Animate hero eyebrow on page load — pulse in after 180ms */
+  /* 4. Animate hero eyebrow on page load � pulse in after 180ms */
   var eyebrow = document.querySelector('.fk-hero__eyebrow');
   if (eyebrow) {
     eyebrow.style.opacity = '0';
@@ -3311,7 +3311,7 @@ document.addEventListener('click',function(ev){
     chip.style.animationDelay = (0.22 + i * 0.08) + 's';
   });
 
-  /* 6. Bottom nav — highlight active tab matching current channel */
+  /* 6. Bottom nav � highlight active tab matching current channel */
   function syncBottomNav(channel) {
     var items = document.querySelectorAll('.bottom-nav__item');
     items.forEach(function(item) {
@@ -3339,7 +3339,7 @@ document.addEventListener('click',function(ev){
     };
   }
 
-  /* 7. Compose box — focus-ring entrance: scroll it into view when shown */
+  /* 7. Compose box � focus-ring entrance: scroll it into view when shown */
   var composeBox = document.getElementById('compose-box');
   if (composeBox) {
     var composeObserver = new MutationObserver(function() {
@@ -3352,7 +3352,7 @@ document.addEventListener('click',function(ev){
     composeObserver.observe(composeBox, { attributes: true, attributeFilter: ['style'] });
   }
 
-  /* 8. Populate left-nav profile from session — read STW_Auth directly */
+  /* 8. Populate left-nav profile from session � read STW_Auth directly */
   function normalizePicUrl(u) {
     if (!u) return '';
     if (u.indexOf('data:') === 0) return u;
@@ -3381,7 +3381,7 @@ document.addEventListener('click',function(ev){
     var parts    = (s.name || '?').trim().split(/\s+/);
     var initials = parts.map(function(w){ return w.charAt(0).toUpperCase(); }).slice(0,2).join('');
     if (init) init.textContent = initials;
-    /* Avatar — normalize the Drive URL ourselves (reliable) */
+    /* Avatar � normalize the Drive URL ourselves (reliable) */
     var rawPic = s.profilePicUrl || s.profilePic || '';
     var picSrc = normalizePicUrl(rawPic);
     /* Also try the already-rendered nav badge (most reliable, already has normalized src) */
@@ -3403,7 +3403,7 @@ document.addEventListener('click',function(ev){
   setTimeout(populateLeftNav, 150);
   window.addEventListener('stwSessionRefreshed', populateLeftNav);
 
-  /* 9. Sidebar: Today's Reading — read the bible-plan container directly */
+  /* 9. Sidebar: Today's Reading � read the bible-plan container directly */
   function populateSidebarReading() {
     var sidebarReading = document.getElementById('sidebar-reading-content');
     if (!sidebarReading) return;
@@ -3428,8 +3428,8 @@ document.addEventListener('click',function(ev){
         '<div style="font-size:0.68rem;color:var(--hmuted,#7A8FA6);margin-top:0.15rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;">Today\'s chapter</div>' +
       '</div>' +
       '<div style="display:flex;flex-direction:column;gap:0.4rem;">' +
-        '<button onclick="switchChannel(\'scripture\')" style="display:flex;align-items:center;justify-content:center;gap:0.4rem;width:100%;padding:0.55rem 0.8rem;background:linear-gradient(135deg,#FFB347,#FFCF77);color:#fff;border:none;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;font-family:var(--font-sans);box-shadow:0 2px 8px rgba(255,179,71,0.35);">📖 Open Discuss Scripture</button>' +
-        '<a href="' + yvHref + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:0.35rem;padding:0.48rem 0.8rem;border:1.5px solid rgba(255,179,71,0.3);border-radius:999px;font-size:0.76rem;font-weight:600;color:#b8700a;text-decoration:none;font-family:var(--font-sans);">↗ Open in YouVersion</a>' +
+        '<button onclick="switchChannel(\'scripture\')" style="display:flex;align-items:center;justify-content:center;gap:0.4rem;width:100%;padding:0.55rem 0.8rem;background:linear-gradient(135deg,#FFB347,#FFCF77);color:#fff;border:none;border-radius:999px;font-size:0.76rem;font-weight:700;cursor:pointer;font-family:var(--font-sans);box-shadow:0 2px 8px rgba(255,179,71,0.35);">?? Open Discuss Scripture</button>' +
+        '<a href="' + yvHref + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:0.35rem;padding:0.48rem 0.8rem;border:1.5px solid rgba(255,179,71,0.3);border-radius:999px;font-size:0.76rem;font-weight:600;color:#b8700a;text-decoration:none;font-family:var(--font-sans);">? Open in YouVersion</a>' +
       '</div>';
   }
 
@@ -3446,7 +3446,7 @@ document.addEventListener('click',function(ev){
     if (sidebarReadingTries > 20) clearInterval(sidebarReadingInterval);
   }, 400);
 
-  /* 10. Prayer + member count — read from the page's own data, no extra API calls */
+  /* 10. Prayer + member count � read from the page's own data, no extra API calls */
   (function loadCommunityStats() {
     var prayerEl = document.getElementById('lnav-stat-prayers');
     var memberEl = document.getElementById('lnav-stat-members');
@@ -3487,8 +3487,8 @@ document.addEventListener('click',function(ev){
       }
       if (statTries > 60) { /* 12s timeout */
         clearInterval(statInterval);
-        if (prayerEl && prayerEl.querySelector('.skeleton')) prayerEl.textContent = '—';
-        if (memberEl && memberEl.querySelector('.skeleton')) memberEl.textContent = '—';
+        if (prayerEl && prayerEl.querySelector('.skeleton')) prayerEl.textContent = '�';
+        if (memberEl && memberEl.querySelector('.skeleton')) memberEl.textContent = '�';
       }
     }, 200);
 
@@ -3509,7 +3509,7 @@ document.addEventListener('click',function(ev){
       if (typeof switchChannel === 'function') {
         clearInterval(switchInterval);
         switchChannel('scripture');
-        /* Ensure the reader actually loads — poll until loadReader + BiblePlan are ready */
+        /* Ensure the reader actually loads � poll until loadReader + BiblePlan are ready */
         var readerTries = 0;
         var readerInterval = setInterval(function() {
           readerTries++;
@@ -3519,7 +3519,7 @@ document.addEventListener('click',function(ev){
                          && versesEl && !versesEl.querySelector('.skeleton')
                          && versesEl.textContent.trim().length > 20;
           if (loaded) { clearInterval(readerInterval); return; }
-          /* BiblePlan available — force a chapter load */
+          /* BiblePlan available � force a chapter load */
           if (typeof loadChapter === 'function' && window.BiblePlan && window.BiblePlan.getReadingForDate) {
             clearInterval(readerInterval);
             var r = window.BiblePlan.getReadingForDate(new Date());

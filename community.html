@@ -2036,15 +2036,17 @@ var target=document.getElementById('channel-'+ch);
 if(target){
   target.classList.add('is-active');
   target.removeAttribute('style');
+  /* Explicitly ensure visible and in flow */
+  target.style.display = 'block';
+  target.style.position = 'static';
+  target.style.height = 'auto';
+  target.style.width = 'auto';
+  target.style.overflow = 'visible';
+  target.style.visibility = 'visible';
+  target.style.opacity = '1';
+  target.style.minHeight = '0';
+  target.style.maxHeight = 'none';
 }
-/* Debug log after each switch */
-setTimeout(function(){
-  var mf = document.querySelector('main.social-main');
-  if(mf) console.log('[STW Switch to '+ch+'] social-main height:',mf.getBoundingClientRect().height);
-  document.querySelectorAll('.channel-section').forEach(function(s){
-    console.log('[STW Switch to '+ch+']',s.id,'display:',getComputedStyle(s).display,'position:',getComputedStyle(s).position,'height:',s.getBoundingClientRect().height,'style:',s.getAttribute('style')?'has-inline':'no-inline');
-  });
-},100);
 setLastSeen(ch);var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
 // Lazily load the Scripture reader the first time that channel is opened.
 if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
@@ -2057,7 +2059,18 @@ window.switchChannel=switchChannel;
     s.setAttribute('style','position:absolute !important;visibility:hidden !important;height:0 !important;overflow:hidden !important;pointer-events:none !important;opacity:0 !important;top:0 !important;left:0 !important;width:0 !important;min-height:0 !important;max-height:0 !important;padding:0 !important;margin:0 !important;border:none !important;');
   });
   var active = document.querySelector('.channel-section.is-active');
-  if(active) active.removeAttribute('style');
+  if(active) {
+    active.removeAttribute('style');
+    active.style.display = 'block';
+    active.style.position = 'static';
+    active.style.height = 'auto';
+    active.style.width = 'auto';
+    active.style.overflow = 'visible';
+    active.style.visibility = 'visible';
+    active.style.opacity = '1';
+    active.style.minHeight = '0';
+    active.style.maxHeight = 'none';
+  }
 
   /* Apply 3-col flex layout on desktop only */
   if (window.innerWidth >= 1024) {

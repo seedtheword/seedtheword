@@ -196,13 +196,13 @@ body.community-body {
   .social-wrapper {
     display: grid !important;
     grid-template-columns: 190px minmax(0,1fr) 240px !important;
-    grid-template-areas: "leftnav feed rightsidebar" !important;
     align-items: start !important;
     width: 100% !important;
     min-width: 0;
+    box-sizing: border-box;
   }
   .left-nav {
-    grid-area: leftnav !important;
+    grid-column: 1 !important;
     display: flex !important; flex-direction: column; gap: 0;
     position: sticky !important; top: 132px !important;
     height: calc(100vh - 132px) !important; max-height: calc(100vh - 132px);
@@ -216,7 +216,7 @@ body.community-body {
   }
   .left-nav::-webkit-scrollbar { display: none; }
   .social-main {
-    grid-area: feed !important;
+    grid-column: 2 !important;
     display: block !important;
     min-width: 0 !important;
     max-width: none !important;
@@ -227,7 +227,7 @@ body.community-body {
     overflow-x: hidden;
   }
   .social-sidebar {
-    grid-area: rightsidebar !important;
+    grid-column: 3 !important;
     display: block !important;
     min-width: 0 !important;
     position: sticky !important; top: 132px !important;
@@ -238,6 +238,11 @@ body.community-body {
     border-left: 1px solid var(--comm-border);
     box-sizing: border-box;
     background: var(--comm-bg, #F0F8FF);
+    align-self: start;
+    /* Ensure visibility — sidebar should show on all tabs */
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 5;
   }
   .channel-section { width: 100%; min-width: 0; box-sizing: border-box; }
   /* Channel bar aligns with center column */

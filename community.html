@@ -1104,6 +1104,11 @@ body.community-body {
     .btn-outline { border-color: var(--color-border) !important; color: var(--color-text) !important; }
   </style>
   <!-- GRID LAYOUT OVERRIDE — loaded absolutely last, highest possible specificity -->
+  <!-- DEBUG: outline social-main children to find the gap source -->
+  <style>
+    #social-wrapper > main.social-main > * { outline: 2px solid red !important; }
+    #social-wrapper > main.social-main { background: yellow !important; }
+  </style>
   <style id="community-grid-override">
     @media(min-width:1024px){
       /* FLEX layout override — grid was fighting other CSS */

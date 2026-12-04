@@ -2037,14 +2037,22 @@ function switchChannel(ch){
     /* scrollIntoView only on mobile — on desktop the bar is sticky and always visible */
     if(a&&t.scrollIntoView&&window.innerWidth<1024){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}
   });
-  /* Swap active section — class only, CSS handles show/hide */
+  /* Swap active section — force inline display to override any CSS cascade */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.removeAttribute('style');
+    s.style.display = 'none';
+    s.style.visibility = 'hidden';
+    s.style.height = '0';
+    s.style.overflow = 'hidden';
   });
   var target=document.getElementById('channel-'+ch);
   if(target){
     target.classList.add('is-active');
+    target.style.display = 'block';
+    target.style.visibility = 'visible';
+    target.style.height = 'auto';
+    target.style.overflow = 'visible';
+    target.style.minHeight = 'calc(100vh - 132px)';
   }
   /* Sync left nav */
   document.querySelectorAll('.left-nav__item[data-channel]').forEach(function(btn){
@@ -2061,14 +2069,24 @@ function switchChannel(ch){
 window.switchChannel=switchChannel;
 /* Initialize: collapse all inactive sections on page load via class only */
 (function initSections(){
-  /* Mark all sections inactive, strip any leftover inline styles */
+  /* Mark all sections inactive, explicitly hide via inline style */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.removeAttribute('style');
+    s.style.display = 'none';
+    s.style.visibility = 'hidden';
+    s.style.height = '0';
+    s.style.overflow = 'hidden';
   });
   /* Activate home */
   var home = document.getElementById('channel-home');
-  if(home){ home.classList.add('is-active'); }
+  if(home){
+    home.classList.add('is-active');
+    home.style.display = 'block';
+    home.style.visibility = 'visible';
+    home.style.height = 'auto';
+    home.style.overflow = 'visible';
+    home.style.minHeight = 'calc(100vh - 132px)';
+  }
 
   /* Apply 3-col flex layout on desktop */
   if (window.innerWidth >= 1024) {

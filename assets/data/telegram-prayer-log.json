@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618870,
-  "lastModified": "2026-12-04T18:25:42Z",
+  "lastUpdateId": 669618875,
+  "lastModified": "2026-12-04T18:55:33Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -504,36 +504,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7738,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Wow!!! What are the chances!",
-      "ts": "2026-11-20T18:44:29Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 7739,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "I also wanna say a big thank you to the Lord once again for giving me another good nights sleep",
-      "ts": "2026-11-20T18:51:03Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 7740,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "(I wanna say it was the temperature of the room… but I give credit to God for helping me figure that out too 😊)",
-      "ts": "2026-11-20T18:51:42Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7763,
@@ -1043,6 +1013,46 @@
       "kind": "telegram",
       "text": "I got told by my father not to quit, hopefully I will be given the opportunity to heal as I need.\n\nIf I can't... I might just need to stop.",
       "ts": "2026-12-04T18:15:04Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8040,
+      "userId": 5309134293,
+      "displayName": "David",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Dear Seed the Word Church, can I have you all lift Vanessa up in prayer right now? I can feel it in the spirit that she needs strong encouragement and strong prayer. And I'm praying to God fervently in spirit and I ask you all to help me lift her up in prayer so that the Holy Spirit could uplift her and give her strength right now in this moment",
+      "ts": "2026-12-04T18:48:44Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8041,
+      "userId": 5309134293,
+      "displayName": "David",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "She's a very good sister of ours. She's doing so much good for this ministry and she deserves to have freedom even more in Jesus name. I want to rebuke Satan. I want to put him behind her and I want him to run from her and give her peace and comfort and consolidation in the Holy Spirit",
+      "ts": "2026-12-04T18:49:10Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8042,
+      "userId": 5309134293,
+      "displayName": "David",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "May our Lord Jesus Christ forever be glorified.To Him be glory and honor forever and ever. Amen",
+      "ts": "2026-12-04T18:49:32Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8043,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "In Jesus mighty name",
+      "ts": "2026-12-04T18:49:52Z"
     }
   ]
 }

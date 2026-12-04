@@ -92,9 +92,9 @@
 
 /* Channel section entrance */
 .community-body .channel-section.is-active {
-  animation: sectionIn 0.3s cubic-bezier(0.2,0,0,1);
+  animation: sectionIn 0.25s cubic-bezier(0.2,0,0,1) forwards;
 }
-@keyframes sectionIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:none;} }
+@keyframes sectionIn { from { transform: translateY(6px); } to { transform: none; } }
 
 /* ═══════════════════════════════════════════════════════════
    SECTION HEADER CARDS — slim, no left border on desktop

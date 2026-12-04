@@ -1137,7 +1137,7 @@ body:has(.community-layout) {
   max-width: 600px;
 }
 .channel-section {
-  animation: postFadeIn 0.3s var(--ease) both;
+  /* animation removed — sections use opacity from .channel-section / .channel-section.is-active CSS rules */
 }
 
 /* ── Reading Today Card ────────────────────────────────────── */

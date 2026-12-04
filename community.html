@@ -474,7 +474,7 @@ body.community-body {
   height: auto;
   overflow: visible;
   opacity: 1;
-  animation: sectionSpring 0.3s cubic-bezier(0.2,0,0,1) both;
+  animation: sectionSpring 0.25s cubic-bezier(0.2,0,0,1) forwards;
 }
 /* Force sticky verse-actions to hide in inactive sections */
 .channel-section:not(.is-active) .verse-actions { display: none !important; }
@@ -482,8 +482,8 @@ body.community-body {
 .channel-section:not(.is-active) .vs-block,
 .channel-section:not(.is-active) .vs-studio { display: none !important; }
 @keyframes sectionSpring {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(6px); }
+  to   { transform: none; }
 }
 
 /* ── Events collapse ─────────────────────────────────────── */

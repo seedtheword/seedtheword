@@ -191,7 +191,8 @@ body.community-body {
 
 /* ── Desktop 3-col: flex layout ──────────────────────────── */
 @media(min-width:1024px) {
-  html, body.community-body { overflow-x: hidden; }
+  html { overflow-x: clip; }
+  body.community-body { overflow-x: hidden; }
   /* Flex row — no grid, no auto-placement complications */
   .social-wrapper {
     display: flex !important;
@@ -2061,7 +2062,8 @@ function switchChannel(ch){
   var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
   if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
   if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
-  window.scrollTo({top:0});
+  /* Reset scroll — works even when body is a scroll container */
+  try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
 }
 window.switchChannel=switchChannel;
 /* Initialize: collapse all inactive sections on page load via class only */

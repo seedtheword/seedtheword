@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618864,
-  "lastModified": "2026-12-04T17:25:44Z",
+  "lastUpdateId": 669618865,
+  "lastModified": "2026-12-04T17:55:33Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -1003,6 +1003,16 @@
       "kind": "telegram",
       "text": "Direct translation for our English speaking audience:\n\nUncle Jacob (he prefers James) is requesting prayer for our evangelism work here in Germany and expresses his gratitude with blessings.",
       "ts": "2026-12-04T14:30:35Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8036,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Prayer for Brock he is a physical therapy appointment guy with me, he had hip surgery and is recovering. Give him some thoughts and prayers 🙏",
+      "ts": "2026-12-04T17:44:21Z"
     }
   ]
 }

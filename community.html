@@ -2043,7 +2043,8 @@ function switchChannel(ch){
     var a=t.dataset.channel===ch;
     t.classList.toggle('is-active',a);
     t.setAttribute('aria-selected',a?'true':'false');
-    if(a&&t.scrollIntoView){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}
+    /* scrollIntoView only on mobile — on desktop the bar is sticky and always visible */
+    if(a&&t.scrollIntoView&&window.innerWidth<1024){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}
   });
   /* Swap active section — class only, CSS handles show/hide */
   document.querySelectorAll('.channel-section').forEach(function(s){
@@ -2062,8 +2063,9 @@ function switchChannel(ch){
   var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
   if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
   if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
-  /* Reset scroll — works even when body is a scroll container */
+  /* Reset page scroll and left nav scroll */
   try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+  var ln=document.querySelector('nav.left-nav'); if(ln) ln.scrollTop=0;
 }
 window.switchChannel=switchChannel;
 /* Initialize: collapse all inactive sections on page load via class only */

@@ -223,10 +223,10 @@ body.community-body {
   .social-main {
     flex: 1 1 auto !important;
     min-width: 0 !important;
-    max-width: none !important;
+    max-width: calc(100vw - 190px - 240px) !important;
     width: auto !important;
     margin: 0 !important;
-    padding: 0 240px 0 0 !important;
+    padding: 0 !important;
     box-sizing: border-box !important;
     overflow-x: hidden;
     align-self: flex-start !important;
@@ -275,12 +275,12 @@ body.community-body {
 @media(min-width:1280px) {
   .left-nav { flex: 0 0 220px !important; width: 220px !important; min-width: 220px !important; max-width: 220px !important; }
   .social-sidebar { flex: 0 0 270px !important; width: 270px !important; min-width: 270px !important; max-width: 270px !important; }
-  .social-main { padding-right: 270px !important; }
+  .social-main { max-width: calc(100vw - 220px - 270px) !important; padding: 0 !important; }
 }
 @media(min-width:1440px) {
   .left-nav { flex: 0 0 240px !important; width: 240px !important; min-width: 240px !important; max-width: 240px !important; }
   .social-sidebar { flex: 0 0 300px !important; width: 300px !important; min-width: 300px !important; max-width: 300px !important; }
-  .social-main { padding-right: 300px !important; }
+  .social-main { max-width: calc(100vw - 240px - 300px) !important; padding: 0 !important; }
 }
 /* Profile card */
 .left-nav__profile {
@@ -1127,9 +1127,9 @@ body.community-body {
       #social-wrapper > main.social-main {
         flex: 1 1 auto !important;
         min-width: 0 !important;
-        max-width: none !important;
+        max-width: calc(100vw - 190px - 240px) !important;
         margin: 0 !important;
-        padding: 0 240px 0 0 !important;
+        padding: 0 !important;
         align-self: flex-start !important;
         min-height: calc(100vh - 132px) !important;
         box-sizing: border-box !important;
@@ -1173,12 +1173,12 @@ body.community-body {
     @media(min-width:1280px){
       #social-wrapper > nav.left-nav { flex: 0 0 220px !important; width: 220px !important; }
       #social-wrapper > aside.social-sidebar { flex: 0 0 270px !important; width: 270px !important; right: 0 !important; }
-      #social-wrapper > main.social-main { padding-right: 270px !important; }
+      #social-wrapper > main.social-main { max-width: calc(100vw - 220px - 270px) !important; padding: 0 !important; }
     }
     @media(min-width:1440px){
       #social-wrapper > nav.left-nav { flex: 0 0 240px !important; width: 240px !important; }
       #social-wrapper > aside.social-sidebar { flex: 0 0 300px !important; width: 300px !important; right: 0 !important; }
-      #social-wrapper > main.social-main { padding-right: 300px !important; }
+      #social-wrapper > main.social-main { max-width: calc(100vw - 240px - 300px) !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -2087,7 +2087,7 @@ window.switchChannel=switchChannel;
       leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;position:sticky;top:132px;max-height:calc(100vh - 132px);overflow-y:auto;z-index:5;border-right:1px solid #E4E6EB;background:var(--comm-bg,#F0F8FF);box-sizing:border-box;';
     }
     if (mainFeed) {
-      mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0 240px 0 0;align-self:flex-start;position:relative;min-height:calc(100vh - 132px);box-sizing:border-box;';
+      mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px - 240px);margin:0;padding:0;align-self:flex-start;position:relative;min-height:calc(100vh - 132px);box-sizing:border-box;';
     }
     if (sidebar) {
       sidebar.style.cssText = 'width:240px;display:block;background:#fff;border-left:1px solid #E4E6EB;position:fixed;top:132px;right:0;height:calc(100vh - 132px);overflow-y:auto;z-index:5;box-sizing:border-box;padding:1rem 0.75rem 1rem 0.5rem;';

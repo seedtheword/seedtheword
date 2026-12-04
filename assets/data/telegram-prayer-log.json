@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669618879,
-  "lastModified": "2026-12-04T19:40:44Z",
+  "lastModified": "2026-12-04T21:55:35Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -504,16 +504,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7763,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Pray that I can untangle this huge ball of lights 😅",
-      "ts": "2026-11-20T21:55:27Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7769,

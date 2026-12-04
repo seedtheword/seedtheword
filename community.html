@@ -2034,63 +2034,54 @@ if(session){var myPic=session.profilePicUrl||session.profilePic||'';document.que
 
 // Channel nav
 var activeChannel='home';
-function switchChannel(ch){activeChannel=ch;
-document.querySelectorAll('.channel-tab').forEach(function(t){var a=t.dataset.channel===ch;t.classList.toggle('is-active',a);t.setAttribute('aria-selected',a?'true':'false');if(a&&t.scrollIntoView){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}});
-document.querySelectorAll('.channel-section').forEach(function(s){
-  s.classList.remove('is-active');
-  /* Force all content inside inactive sections to truly collapse */
-  s.setAttribute('style','position:absolute !important;visibility:hidden !important;height:0 !important;overflow:hidden !important;pointer-events:none !important;opacity:0 !important;top:0 !important;left:0 !important;width:0 !important;min-height:0 !important;max-height:0 !important;padding:0 !important;margin:0 !important;border:none !important;');
-});
-var target=document.getElementById('channel-'+ch);
-if(target){
-  target.classList.add('is-active');
-  target.removeAttribute('style');
-  target.style.display = 'block';
-  target.style.position = 'static';
-  target.style.height = 'auto';
-  target.style.width = 'auto';
-  target.style.overflow = 'visible';
-  target.style.visibility = 'visible';
-  target.style.opacity = '1';
-}
-setLastSeen(ch);var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
-// Lazily load the Scripture reader the first time that channel is opened.
-if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
-if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
-window.scrollTo({top:0,behavior:'smooth'});}
-window.switchChannel=switchChannel;
-/* Initialize: collapse all inactive sections immediately on page load */
-(function initSections(){
-  /* Collapse ALL sections first (including the initially-active Home section) */
+function switchChannel(ch){
+  activeChannel=ch;
+  /* Sync channel-bar tabs */
+  document.querySelectorAll('.channel-tab').forEach(function(t){
+    var a=t.dataset.channel===ch;
+    t.classList.toggle('is-active',a);
+    t.setAttribute('aria-selected',a?'true':'false');
+    if(a&&t.scrollIntoView){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}
+  });
+  /* Swap active section — class only, CSS handles show/hide */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.setAttribute('style','position:absolute !important;visibility:hidden !important;height:0 !important;overflow:hidden !important;pointer-events:none !important;opacity:0 !important;top:0 !important;left:0 !important;width:0 !important;min-height:0 !important;max-height:0 !important;padding:0 !important;margin:0 !important;border:none !important;');
+    s.removeAttribute('style');
   });
-  /* Then explicitly activate home */
-  var home = document.getElementById('channel-home');
-  if(home){
-    home.classList.add('is-active');
-    home.removeAttribute('style');
-    home.style.display = 'block';
-    home.style.position = 'static';
-    home.style.height = 'auto';
-    home.style.width = 'auto';
-    home.style.overflow = 'visible';
-    home.style.visibility = 'visible';
-    home.style.opacity = '1';
+  var target=document.getElementById('channel-'+ch);
+  if(target){
+    target.classList.add('is-active');
   }
+  /* Sync left nav */
+  document.querySelectorAll('.left-nav__item[data-channel]').forEach(function(btn){
+    btn.classList.toggle('left-nav__item--active', btn.getAttribute('data-channel')===ch);
+  });
+  setLastSeen(ch);
+  var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
+  if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
+  if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+window.switchChannel=switchChannel;
+/* Initialize: collapse all inactive sections on page load via class only */
+(function initSections(){
+  /* Mark all sections inactive, strip any leftover inline styles */
+  document.querySelectorAll('.channel-section').forEach(function(s){
+    s.classList.remove('is-active');
+    s.removeAttribute('style');
+  });
+  /* Activate home */
+  var home = document.getElementById('channel-home');
+  if(home){ home.classList.add('is-active'); }
 
-  /* Apply 3-col flex layout on desktop only */
+  /* Apply 3-col flex layout on desktop */
   if (window.innerWidth >= 1024) {
     var wrapper = document.getElementById('social-wrapper');
     var leftNav = document.querySelector('nav.left-nav');
     var mainFeed = document.querySelector('main.social-main');
-    var sidebar = document.querySelector('aside.social-sidebar');
+    var sidebar  = document.querySelector('aside.social-sidebar');
     if (wrapper) {
-      wrapper.style.display = 'flex';
-      wrapper.style.flexDirection = 'row';
-      wrapper.style.alignItems = 'flex-start';
-      wrapper.style.width = '100%';
+      wrapper.style.cssText = 'display:flex;flex-direction:row;align-items:flex-start;width:100%;';
     }
     if (leftNav) {
       leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;position:sticky;top:132px;max-height:calc(100vh - 132px);overflow-y:auto;z-index:5;border-right:1px solid #E4E6EB;background:var(--comm-bg,#F0F8FF);box-sizing:border-box;';
@@ -2099,7 +2090,7 @@ window.switchChannel=switchChannel;
       mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0 240px 0 0;align-self:flex-start;position:relative;min-height:calc(100vh - 132px);box-sizing:border-box;';
     }
     if (sidebar) {
-      sidebar.style.cssText = 'flex:0 0 240px;width:240px;min-width:240px;max-width:240px;display:block;background:#fff;border-left:1px solid #E4E6EB;position:fixed;top:132px;right:0;height:calc(100vh - 132px);overflow-y:auto;z-index:5;box-sizing:border-box;';
+      sidebar.style.cssText = 'width:240px;display:block;background:#fff;border-left:1px solid #E4E6EB;position:fixed;top:132px;right:0;height:calc(100vh - 132px);overflow-y:auto;z-index:5;box-sizing:border-box;padding:1rem 0.75rem 1rem 0.5rem;';
     }
   }
 })();

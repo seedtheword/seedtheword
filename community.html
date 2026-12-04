@@ -473,6 +473,7 @@ body.community-body {
   position: static;
   width: auto;
   height: auto;
+  min-height: calc(100vh - 132px);
   overflow: visible;
   opacity: 1;
   animation: sectionSpring 0.25s cubic-bezier(0.2,0,0,1) forwards;
@@ -1162,7 +1163,7 @@ body.community-body {
       }
       #social-wrapper > main.social-main > section.channel-section.is-active {
         display: block !important;
-        min-height: 0 !important;
+        min-height: calc(100vh - 132px) !important;
         position: static !important;
         visibility: visible !important;
         height: auto !important;

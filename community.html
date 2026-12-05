@@ -2059,6 +2059,14 @@ function switchChannel(ch){
     if(activeChannel===ch){
       try { window.scrollTo({top:0,left:0,behavior:'instant'}); } catch(e){ window.scrollTo(0,0); }
       try { document.documentElement.scrollTop=0; document.body.scrollTop=0; document.querySelector('html').scrollTop=0; } catch(e){}
+      /* DIAGNOSTIC */
+      var mf=document.querySelector('main.social-main');
+      var sec=document.getElementById('channel-prayer');
+      if(mf&&sec&&ch==='prayer'){
+        var d=document.getElementById('_dbg3');
+        if(!d){d=document.createElement('div');d.id='_dbg3';d.style.cssText='position:fixed;top:60px;left:120px;right:250px;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:9999;';document.body.appendChild(d);}
+        d.textContent='mf.offsetTop='+mf.offsetTop+' mf.offsetParent='+mf.offsetParent.tagName+' | sec.offsetTop='+sec.offsetTop+' | scroll='+window.pageYOffset+'/'+document.body.scrollTop+' | mf.style.marginLeft='+mf.style.marginLeft;
+      }
     }
   }, 100);
   setTimeout(function(){

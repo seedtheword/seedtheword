@@ -2064,6 +2064,23 @@ function switchChannel(ch){
     try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
     var ln=document.querySelector('nav.left-nav'); if(ln) ln.scrollTop=0;
   }, 0);
+  /* Belt-and-suspenders: also reset after 50ms and 300ms to catch async scroll */
+  setTimeout(function(){
+    window.scrollTo(0, 0);
+    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+  }, 50);
+  setTimeout(function(){
+    window.scrollTo(0, 0);
+    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+  }, 300);
+  setTimeout(function(){
+    window.scrollTo(0, 0);
+    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+  }, 800);
+  setTimeout(function(){
+    window.scrollTo(0, 0);
+    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+  }, 2000);
 }
 window.switchChannel=switchChannel;
 /* Initialize: collapse all inactive sections on page load via class only */

@@ -463,7 +463,6 @@ body.community-body {
   opacity: 1;
   animation: sectionSpring 0.25s cubic-bezier(0.2,0,0,1) forwards;
 }
-/* Force sticky verse-actions to hide in inactive sections */
 .channel-section:not(.is-active) .verse-actions { display: none !important; }
 .channel-section:not(.is-active) canvas,
 .channel-section:not(.is-active) .vs-block,
@@ -1151,7 +1150,6 @@ body.community-body {
       #social-wrapper > main.social-main > section.channel-section.is-active {
         display: block !important;
         position: static !important;
-        min-height: calc(100vh - 132px) !important;
         visibility: visible !important;
         height: auto !important;
         opacity: 1 !important;
@@ -2046,7 +2044,7 @@ function switchChannel(ch){
   var target=document.getElementById('channel-'+ch);
   if(target){
     target.classList.add('is-active');
-    target.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;min-height:calc(100vh - 132px);display:block;';
+    target.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;display:block;';
   }
   /* Sync left nav */
   document.querySelectorAll('.left-nav__item[data-channel]').forEach(function(btn){
@@ -2088,7 +2086,7 @@ window.switchChannel=switchChannel;
   var home = document.getElementById('channel-home');
   if(home){
     home.classList.add('is-active');
-    home.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;min-height:calc(100vh - 132px);display:block;';
+    home.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;display:block;';
   }
 
   /* Apply 3-col fixed layout on desktop — both sidebars fixed, center column uses margins */

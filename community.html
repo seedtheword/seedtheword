@@ -80,11 +80,13 @@
 
 /* ── Page base ──────────────────────────────────────────── */
 html { overflow-x: hidden; } /* prevent horizontal scroll from fixed sidebars */
+html { overflow-x: hidden; scroll-behavior: auto; } /* prevent horizontal scroll from fixed sidebars */
 body.community-body {
   background: var(--comm-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   padding-bottom: 68px;
+  scroll-behavior: auto;
 }
 @media(min-width:1024px){ body.community-body { padding-bottom: 0; } }
 
@@ -191,7 +193,6 @@ body.community-body {
 
 /* ── Desktop 3-col: fixed sidebars, margin-based center ─── */
 @media(min-width:1024px) {
-  html { overflow-x: clip; }
   body.community-body { overflow-x: hidden; }
   .social-wrapper {
     display: block !important;
@@ -2023,9 +2024,11 @@ if(session){var myPic=session.profilePicUrl||session.profilePic||'';document.que
 // Channel nav
 var activeChannel='home';
 function switchChannel(ch){
-  /* Reset scroll FIRST synchronously — before any DOM changes prevent async scroll races */
-  window.scrollTo(0, 0);
-  try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+  /* Scroll to top — target every possible scroll container */
+  try { window.scrollTo({top:0, left:0, behavior:'instant'}); } catch(e1) { try { window.scrollTo(0,0); } catch(e2){} }
+  try { document.documentElement.scrollTop = 0; } catch(e){}
+  try { document.body.scrollTop = 0; } catch(e){}
+  try { document.querySelector('html').scrollTop = 0; } catch(e){}
   activeChannel=ch;
   /* Sync channel-bar tabs */
   document.querySelectorAll('.channel-tab').forEach(function(t){
@@ -2055,10 +2058,22 @@ function switchChannel(ch){
   if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
   /* Safety-net resets for async scrolls (e.g. loadChapter completing after tab switch) */
   setTimeout(function(){
-    if(activeChannel===ch){ window.scrollTo(0,0); try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){} }
-  }, 300);
+    if(activeChannel===ch){
+      try { window.scrollTo({top:0,left:0,behavior:'instant'}); } catch(e){ window.scrollTo(0,0); }
+      try { document.documentElement.scrollTop=0; document.body.scrollTop=0; document.querySelector('html').scrollTop=0; } catch(e){}
+    }
+  }, 100);
   setTimeout(function(){
-    if(activeChannel===ch){ window.scrollTo(0,0); try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){} }
+    if(activeChannel===ch){
+      try { window.scrollTo({top:0,left:0,behavior:'instant'}); } catch(e){ window.scrollTo(0,0); }
+      try { document.documentElement.scrollTop=0; document.body.scrollTop=0; } catch(e){}
+    }
+  }, 500);
+  setTimeout(function(){
+    if(activeChannel===ch){
+      try { window.scrollTo({top:0,left:0,behavior:'instant'}); } catch(e){ window.scrollTo(0,0); }
+      try { document.documentElement.scrollTop=0; document.body.scrollTop=0; } catch(e){}
+    }
   }, 2000);
 }
 window.switchChannel=switchChannel;

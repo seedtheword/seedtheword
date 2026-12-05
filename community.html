@@ -2036,15 +2036,33 @@ function switchChannel(ch){
     /* scrollIntoView only on mobile — on desktop the bar is sticky and always visible */
     if(a&&t.scrollIntoView&&window.innerWidth<1024){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}
   });
-  /* Swap active section — force inline display to override any CSS cascade */
+  /* Swap active section — set display:none directly then rest of hiding via cssText */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;';
+    s.style.display = 'none';
+    s.style.position = 'absolute';
+    s.style.top = '0';
+    s.style.left = '0';
+    s.style.width = '0';
+    s.style.height = '0';
+    s.style.overflow = 'hidden';
+    s.style.visibility = 'hidden';
+    s.style.pointerEvents = 'none';
+    s.style.opacity = '0';
   });
   var target=document.getElementById('channel-'+ch);
   if(target){
     target.classList.add('is-active');
-    target.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;display:block;';
+    target.style.display = 'block';
+    target.style.position = 'static';
+    target.style.width = '100%';
+    target.style.height = 'auto';
+    target.style.overflow = 'visible';
+    target.style.visibility = 'visible';
+    target.style.pointerEvents = 'auto';
+    target.style.opacity = '1';
+    target.style.top = '';
+    target.style.left = '';
   }
   /* Sync left nav */
   document.querySelectorAll('.left-nav__item[data-channel]').forEach(function(btn){
@@ -2057,17 +2075,9 @@ function switchChannel(ch){
   /* Safety-net resets for async scrolls (e.g. loadChapter completing after tab switch) */
   setTimeout(function(){
     if(activeChannel===ch){
+      /* Safety-net resets for async scrolls */
       try { window.scrollTo({top:0,left:0,behavior:'instant'}); } catch(e){ window.scrollTo(0,0); }
-      try { document.documentElement.scrollTop=0; document.body.scrollTop=0; document.querySelector('html').scrollTop=0; } catch(e){}
-      /* DIAGNOSTIC */
-      var mf=document.querySelector('main.social-main');
-      var sec=document.getElementById('channel-prayer');
-      if(mf&&sec&&ch==='prayer'){
-        var d=document.getElementById('_dbg3');
-        if(!d){d=document.createElement('div');d.id='_dbg3';d.style.cssText='position:fixed;top:60px;left:120px;right:250px;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:9999;';document.body.appendChild(d);}
-        var ln=document.querySelector('nav.left-nav');
-        d.textContent='mf.offsetTop='+mf.offsetTop+' | sec.offsetTop='+sec.offsetTop+' sec.compPos='+getComputedStyle(sec).position+' sec.compDisp='+getComputedStyle(sec).display+' | home.compPos='+getComputedStyle(document.getElementById('channel-home')).position+' | wrapper.h='+document.getElementById('social-wrapper').offsetHeight;
-      }
+      try { document.documentElement.scrollTop=0; document.body.scrollTop=0; } catch(e){}
     }
   }, 100);
   setTimeout(function(){
@@ -2089,13 +2099,23 @@ window.switchChannel=switchChannel;
   /* Mark all sections inactive, explicitly hide via inline style */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;';
+    s.style.display = 'none';
+    s.style.position = 'absolute';
+    s.style.top = '0'; s.style.left = '0';
+    s.style.width = '0'; s.style.height = '0';
+    s.style.overflow = 'hidden'; s.style.visibility = 'hidden';
+    s.style.pointerEvents = 'none'; s.style.opacity = '0';
   });
   /* Activate home */
   var home = document.getElementById('channel-home');
   if(home){
     home.classList.add('is-active');
-    home.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;display:block;';
+    home.style.display = 'block';
+    home.style.position = 'static';
+    home.style.width = '100%'; home.style.height = 'auto';
+    home.style.overflow = 'visible'; home.style.visibility = 'visible';
+    home.style.pointerEvents = 'auto'; home.style.opacity = '1';
+    home.style.top = ''; home.style.left = '';
   }
 
   /* Apply 3-col fixed layout on desktop — both sidebars fixed, center column uses margins */

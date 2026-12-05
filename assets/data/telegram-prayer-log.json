@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669618881,
-  "lastModified": "2026-12-05T17:10:34Z",
+  "lastModified": "2026-12-05T19:40:44Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -510,16 +510,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7774,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Prayers for my momma and her birthday to go well today. 💕",
-      "ts": "2026-11-21T19:38:53Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7775,

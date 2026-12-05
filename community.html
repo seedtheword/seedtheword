@@ -2058,10 +2058,12 @@ function switchChannel(ch){
   var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
   if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
   if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
-  /* Reset page scroll and left nav scroll */
-  window.scrollTo(0, 0);
-  try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
-  var ln=document.querySelector('nav.left-nav'); if(ln) ln.scrollTop=0;
+  /* Reset page scroll and left nav scroll — deferred so it fires after any click-triggered scrolls */
+  setTimeout(function(){
+    window.scrollTo(0, 0);
+    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+    var ln=document.querySelector('nav.left-nav'); if(ln) ln.scrollTop=0;
+  }, 0);
 }
 window.switchChannel=switchChannel;
 /* Initialize: collapse all inactive sections on page load via class only */
@@ -3286,8 +3288,8 @@ document.addEventListener('click',function(ev){
     document.addEventListener('click', function(e) {
       var tab = e.target.closest('.channel-tab');
       if (!tab || !channelBar.contains(tab)) return;
-      /* Use scrollIntoView if available, fallback to scrollLeft calc */
-      if (tab.scrollIntoView) {
+      /* Only scroll tab into view on mobile — desktop bar is sticky and always visible */
+      if (window.innerWidth < 1024 && tab.scrollIntoView) {
         tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
     });

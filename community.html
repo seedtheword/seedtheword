@@ -2031,6 +2031,9 @@ if(session){var myPic=session.profilePicUrl||session.profilePic||'';document.que
 // Channel nav
 var activeChannel='home';
 function switchChannel(ch){
+  /* Reset scroll FIRST synchronously — before any DOM changes prevent async scroll races */
+  window.scrollTo(0, 0);
+  try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
   activeChannel=ch;
   /* Sync channel-bar tabs */
   document.querySelectorAll('.channel-tab').forEach(function(t){
@@ -2058,28 +2061,12 @@ function switchChannel(ch){
   var badge=document.getElementById('badge-'+ch);if(badge)badge.textContent='';
   if(ch==='scripture'&&!readerRef&&typeof loadReader==='function')loadReader();
   if(ch==='scripture'&&typeof loadGroups==='function')loadGroups();
-  /* Reset page scroll and left nav scroll — deferred so it fires after any click-triggered scrolls */
+  /* Safety-net resets for async scrolls (e.g. loadChapter completing after tab switch) */
   setTimeout(function(){
-    window.scrollTo(0, 0);
-    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
-    var ln=document.querySelector('nav.left-nav'); if(ln) ln.scrollTop=0;
-  }, 0);
-  /* Belt-and-suspenders: also reset after 50ms and 300ms to catch async scroll */
-  setTimeout(function(){
-    window.scrollTo(0, 0);
-    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
-  }, 50);
-  setTimeout(function(){
-    window.scrollTo(0, 0);
-    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+    if(activeChannel===ch){ window.scrollTo(0,0); try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){} }
   }, 300);
   setTimeout(function(){
-    window.scrollTo(0, 0);
-    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
-  }, 800);
-  setTimeout(function(){
-    window.scrollTo(0, 0);
-    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
+    if(activeChannel===ch){ window.scrollTo(0,0); try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){} }
   }, 2000);
 }
 window.switchChannel=switchChannel;

@@ -2066,7 +2066,7 @@ function switchChannel(ch){
         var d=document.getElementById('_dbg3');
         if(!d){d=document.createElement('div');d.id='_dbg3';d.style.cssText='position:fixed;top:60px;left:120px;right:250px;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:9999;';document.body.appendChild(d);}
         var ln=document.querySelector('nav.left-nav');
-        d.textContent='mf.pos='+getComputedStyle(mf).position+' mf.offsetTop='+mf.offsetTop+' | sec.offsetTop='+sec.offsetTop+' | ln.pos='+getComputedStyle(ln).position+' ln.offsetTop='+ln.offsetTop+' | wrapper.offsetTop='+document.getElementById('social-wrapper').offsetTop;
+        d.textContent='mf.offsetTop='+mf.offsetTop+' | sec.offsetTop='+sec.offsetTop+' sec.compPos='+getComputedStyle(sec).position+' sec.compDisp='+getComputedStyle(sec).display+' | home.compPos='+getComputedStyle(document.getElementById('channel-home')).position+' | wrapper.h='+document.getElementById('social-wrapper').offsetHeight;
       }
     }
   }, 100);

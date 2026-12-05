@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669618882,
-  "lastModified": "2026-12-05T19:55:34Z",
+  "lastModified": "2026-12-05T22:10:36Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -510,16 +510,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7775,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Tell her to come to Poland and I'll visit you both😇",
-      "ts": "2026-11-21T21:57:56Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7780,

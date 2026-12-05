@@ -2035,6 +2035,8 @@ function switchChannel(ch){
   window.scrollTo(0, 0);
   try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
   activeChannel=ch;
+  /* DIAGNOSTIC */
+  if(ch!=='scripture'){setTimeout(function(){var s=document.getElementById('channel-scripture');var m=document.querySelector('main.social-main');if(s&&m){var sc=getComputedStyle(s);var mc=getComputedStyle(m);var d=document.getElementById('_dbg2');if(!d){d=document.createElement('div');d.id='_dbg2';d.style.cssText='position:fixed;top:40px;left:80px;right:250px;background:rgba(0,0,0,0.9);color:#ff0;font:11px monospace;padding:6px;z-index:9999;';document.body.appendChild(d);}d.textContent='scripture: disp='+sc.display+' pos='+sc.position+' h='+sc.height+' vis='+sc.visibility+' | main: disp='+mc.display+' pos='+mc.position+' | inline-style='+s.style.cssText.substring(0,80);}},100);}
   /* Sync channel-bar tabs */
   document.querySelectorAll('.channel-tab').forEach(function(t){
     var a=t.dataset.channel===ch;

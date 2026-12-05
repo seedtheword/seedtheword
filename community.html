@@ -2065,7 +2065,8 @@ function switchChannel(ch){
       if(mf&&sec&&ch==='prayer'){
         var d=document.getElementById('_dbg3');
         if(!d){d=document.createElement('div');d.id='_dbg3';d.style.cssText='position:fixed;top:60px;left:120px;right:250px;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:9999;';document.body.appendChild(d);}
-        d.textContent='mf.pos='+getComputedStyle(mf).position+' mf.offsetTop='+mf.offsetTop+' mf.offsetParent='+(mf.offsetParent?mf.offsetParent.tagName+'.'+mf.offsetParent.className.split(' ')[0]:'null')+' | sec.offsetTop='+sec.offsetTop+' sec.offsetParent='+(sec.offsetParent?sec.offsetParent.tagName+'.'+sec.offsetParent.className.split(' ')[0]:'null')+' | mf.style.pos='+mf.style.position;
+        var ln=document.querySelector('nav.left-nav');
+        d.textContent='mf.pos='+getComputedStyle(mf).position+' mf.offsetTop='+mf.offsetTop+' | sec.offsetTop='+sec.offsetTop+' | ln.pos='+getComputedStyle(ln).position+' ln.offsetTop='+ln.offsetTop+' | wrapper.offsetTop='+document.getElementById('social-wrapper').offsetTop;
       }
     }
   }, 100);

@@ -231,8 +231,7 @@ body.community-body {
     box-sizing: border-box !important;
     overflow-x: hidden;
     align-self: flex-start !important;
-    display: grid !important;
-    grid-template-columns: 1fr !important;
+    position: relative;
   }
   .social-sidebar {
     flex: 0 0 240px !important;
@@ -1104,11 +1103,6 @@ body.community-body {
     .btn-outline { border-color: var(--color-border) !important; color: var(--color-text) !important; }
   </style>
   <!-- GRID LAYOUT OVERRIDE — loaded absolutely last, highest possible specificity -->
-  <!-- DEBUG: outline social-main children to find the gap source -->
-  <style>
-    #social-wrapper > main.social-main > * { outline: 2px solid red !important; }
-    #social-wrapper > main.social-main { background: yellow !important; }
-  </style>
   <style id="community-grid-override">
     @media(min-width:1024px){
       /* FLEX layout override — grid was fighting other CSS */
@@ -1132,8 +1126,8 @@ body.community-body {
         padding: 0 !important;
         align-self: flex-start !important;
         box-sizing: border-box !important;
-        display: grid !important;
-        grid-template-columns: 1fr !important;
+        display: block !important;
+        position: relative !important;
       }
       #social-wrapper > aside.social-sidebar {
         flex: 0 0 240px !important;
@@ -1153,19 +1147,23 @@ body.community-body {
       }
       #social-wrapper > main.social-main > section.channel-section:not(.is-active) {
         display: none !important;
-        grid-row: 1 !important;
-        grid-column: 1 !important;
+        position: absolute !important;
+        top: 0 !important; left: 0 !important;
+        width: 0 !important; height: 0 !important;
+        overflow: hidden !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
       }
       #social-wrapper > main.social-main > section.channel-section.is-active {
         display: block !important;
-        grid-row: 1 !important;
-        grid-column: 1 !important;
-        min-height: calc(100vh - 132px) !important;
         position: static !important;
+        min-height: calc(100vh - 132px) !important;
         visibility: visible !important;
         height: auto !important;
         opacity: 1 !important;
         overflow: visible !important;
+        width: 100% !important;
       }
     }
     @media(min-width:1280px){
@@ -2045,19 +2043,12 @@ function switchChannel(ch){
   /* Swap active section — force inline display to override any CSS cascade */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.style.display = 'none';
-    s.style.visibility = 'hidden';
-    s.style.height = '0';
-    s.style.overflow = 'hidden';
+    s.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;';
   });
   var target=document.getElementById('channel-'+ch);
   if(target){
     target.classList.add('is-active');
-    target.style.display = 'block';
-    target.style.visibility = 'visible';
-    target.style.height = 'auto';
-    target.style.overflow = 'visible';
-    target.style.minHeight = 'calc(100vh - 132px)';
+    target.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;min-height:calc(100vh - 132px);display:block;';
   }
   /* Sync left nav */
   document.querySelectorAll('.left-nav__item[data-channel]').forEach(function(btn){
@@ -2077,20 +2068,13 @@ window.switchChannel=switchChannel;
   /* Mark all sections inactive, explicitly hide via inline style */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.style.display = 'none';
-    s.style.visibility = 'hidden';
-    s.style.height = '0';
-    s.style.overflow = 'hidden';
+    s.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;';
   });
   /* Activate home */
   var home = document.getElementById('channel-home');
   if(home){
     home.classList.add('is-active');
-    home.style.display = 'block';
-    home.style.visibility = 'visible';
-    home.style.height = 'auto';
-    home.style.overflow = 'visible';
-    home.style.minHeight = 'calc(100vh - 132px)';
+    home.style.cssText = 'position:static;width:100%;height:auto;overflow:visible;visibility:visible;pointer-events:auto;opacity:1;min-height:calc(100vh - 132px);display:block;';
   }
 
   /* Apply 3-col flex layout on desktop */
@@ -2106,7 +2090,7 @@ window.switchChannel=switchChannel;
       leftNav.style.cssText = 'flex:0 0 190px;width:190px;min-width:190px;max-width:190px;align-self:flex-start;display:flex;flex-direction:column;position:sticky;top:132px;max-height:calc(100vh - 132px);overflow-y:auto;z-index:5;border-right:1px solid #E4E6EB;background:var(--comm-bg,#F0F8FF);box-sizing:border-box;';
     }
     if (mainFeed) {
-      mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px - 240px);margin:0;padding:0;align-self:flex-start;display:grid;grid-template-columns:1fr;box-sizing:border-box;';
+      mainFeed.style.cssText = 'flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px - 240px);margin:0;padding:0;align-self:flex-start;position:relative;box-sizing:border-box;';
     }
     if (sidebar) {
       sidebar.style.cssText = 'width:240px;display:block;background:#fff;border-left:1px solid #E4E6EB;position:fixed;top:132px;right:0;bottom:0;overflow-y:auto;z-index:5;box-sizing:border-box;padding:1rem 0.75rem 1rem 0.5rem;';

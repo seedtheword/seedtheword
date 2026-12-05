@@ -2062,21 +2062,6 @@ function switchChannel(ch){
   window.scrollTo(0, 0);
   try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch(e) {}
   var ln=document.querySelector('nav.left-nav'); if(ln) ln.scrollTop=0;
-  /* DIAGNOSTIC — remove after fix */
-  setTimeout(function(){
-    var mf=document.querySelector('main.social-main');
-    var sec=document.getElementById('channel-'+ch);
-    var wrapper=document.getElementById('social-wrapper');
-    if(!mf||!sec||!wrapper)return;
-    var mfR=mf.getBoundingClientRect();
-    var secR=sec.getBoundingClientRect();
-    var wR=wrapper.getBoundingClientRect();
-    var info='scroll='+document.documentElement.scrollTop+'/'+document.body.scrollTop+' | wrapper.top='+Math.round(wR.top)+' | main.top='+Math.round(mfR.top)+' h='+Math.round(mfR.height)+' | '+sec.id+' top='+Math.round(secR.top)+' h='+Math.round(secR.height)+' disp='+getComputedStyle(sec).display+' pos='+getComputedStyle(sec).position;
-    var scr=document.getElementById('channel-scripture');
-    if(scr){var scrR=scr.getBoundingClientRect();info+=' | scr-h='+Math.round(scrR.height)+' scr-disp='+getComputedStyle(scr).display+' scr-pos='+getComputedStyle(scr).position+' scr-vis='+getComputedStyle(scr).visibility;}
-    var d=document.getElementById('_dbg');if(!d){d=document.createElement('div');d.id='_dbg';d.style.cssText='position:fixed;bottom:4px;left:0;right:0;background:rgba(0,0,0,0.85);color:#0f0;font:11px monospace;padding:4px 8px;z-index:9999;white-space:nowrap;overflow:auto;';document.body.appendChild(d);}
-    d.textContent=ch+': '+info;
-  }, 200);
 }
 window.switchChannel=switchChannel;
 /* Initialize: collapse all inactive sections on page load via class only */
@@ -2701,7 +2686,8 @@ async function loadChapter(book,chapter,isToday){
     versesEl.querySelectorAll('.verse').forEach(function(el){el.addEventListener('click',function(){onVerseTap(this);});});
     studyMarks={};document.getElementById('verse-actions').hidden=true;
     loadStudyMarks();
-    versesEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+    /* Only scroll to verses if scripture tab is currently active */
+    if(activeChannel==='scripture') versesEl.scrollIntoView({behavior:'smooth',block:'nearest'});
   }catch(e){versesEl.innerHTML='<p class="reader-loading">Could not load the chapter text (offline?). <a href="'+(yvEl?yvEl.href:'#')+'" target="_blank" rel="noopener">Read on YouVersion →</a></p>';}
 }
 async function loadStudyMarks(){

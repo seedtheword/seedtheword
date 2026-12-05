@@ -2703,14 +2703,6 @@ async function loadChapter(book,chapter,isToday){
     versesEl.querySelectorAll('.verse').forEach(function(el){el.addEventListener('click',function(){onVerseTap(this);});});
     studyMarks={};document.getElementById('verse-actions').hidden=true;
     loadStudyMarks();
-    /* Only scroll to verses if scripture tab is currently active */
-    if(activeChannel==='scripture'){
-      versesEl.scrollIntoView({behavior:'instant',block:'nearest'});
-    } else {
-      /* Chapter loaded while user is on another tab — undo any scroll that happened */
-      window.scrollTo(0,0);
-      try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){}
-    }
   }catch(e){versesEl.innerHTML='<p class="reader-loading">Could not load the chapter text (offline?). <a href="'+(yvEl?yvEl.href:'#')+'" target="_blank" rel="noopener">Read on YouVersion →</a></p>';}
 }
 async function loadStudyMarks(){
@@ -2732,7 +2724,7 @@ function onVerseTap(el){
   if(!session){alert('Log in to highlight and take notes.');return;}
   activeVerseRef=el.dataset.ref;
   var bar=document.getElementById('verse-actions');document.getElementById('verse-actions-ref').textContent=activeVerseRef;
-  bar.hidden=false;bar.scrollIntoView({behavior:'smooth',block:'nearest'});
+  bar.hidden=false;if(activeChannel==='scripture')bar.scrollIntoView({behavior:'instant',block:'nearest'});
   document.querySelectorAll('#reader-verses .verse--selected').forEach(function(v){v.classList.remove('verse--selected');});el.classList.add('verse--selected');
 }
 async function saveMark(type,color,text){

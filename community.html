@@ -2024,11 +2024,11 @@ if(session){var myPic=session.profilePicUrl||session.profilePic||'';document.que
 // Channel nav
 var activeChannel='home';
 function switchChannel(ch){
-  /* Scroll to top — target every possible scroll container */
+  /* Cancel any in-progress smooth scroll, then jump to top */
+  try { window.scrollTo({top: window.pageYOffset || document.documentElement.scrollTop, behavior:'instant'}); } catch(e){}
   try { window.scrollTo({top:0, left:0, behavior:'instant'}); } catch(e1) { try { window.scrollTo(0,0); } catch(e2){} }
   try { document.documentElement.scrollTop = 0; } catch(e){}
   try { document.body.scrollTop = 0; } catch(e){}
-  try { document.querySelector('html').scrollTop = 0; } catch(e){}
   activeChannel=ch;
   /* Sync channel-bar tabs */
   document.querySelectorAll('.channel-tab').forEach(function(t){
@@ -2705,7 +2705,7 @@ async function loadChapter(book,chapter,isToday){
     loadStudyMarks();
     /* Only scroll to verses if scripture tab is currently active */
     if(activeChannel==='scripture'){
-      versesEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+      versesEl.scrollIntoView({behavior:'instant',block:'nearest'});
     } else {
       /* Chapter loaded while user is on another tab — undo any scroll that happened */
       window.scrollTo(0,0);

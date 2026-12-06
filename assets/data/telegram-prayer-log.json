@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618890,
-  "lastModified": "2026-12-06T10:25:32Z",
+  "lastUpdateId": 669618891,
+  "lastModified": "2026-12-06T17:10:32Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -1049,6 +1049,16 @@
       "kind": "telegram",
       "text": "Благословений",
       "ts": "2026-12-05T16:20:47Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8058,
+      "userId": 8583445613,
+      "displayName": "Edward Wei",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "I am requesting prayers for healing for @Davy_Lep . He has been at a work accident and is taking the week off. He has been seeing a physical therapist please pray for God's Love in this situation.",
+      "ts": "2026-12-06T17:00:34Z"
     }
   ]
 }

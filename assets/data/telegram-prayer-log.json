@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618891,
-  "lastModified": "2026-12-06T17:10:32Z",
+  "lastUpdateId": 669618892,
+  "lastModified": "2026-12-06T19:10:31Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -1059,6 +1059,16 @@
       "kind": "telegram",
       "text": "I am requesting prayers for healing for @Davy_Lep . He has been at a work accident and is taking the week off. He has been seeing a physical therapist please pray for God's Love in this situation.",
       "ts": "2026-12-06T17:00:34Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8059,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Prayers for service members that my Dads church was doing special prayers for them today. 🙏",
+      "ts": "2026-12-06T19:10:20Z"
     }
   ]
 }

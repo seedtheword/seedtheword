@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669618913,
-  "lastModified": "2026-12-07T04:25:31Z",
+  "lastModified": "2026-12-07T05:25:33Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -510,16 +510,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7780,
-      "userId": 8626979782,
-      "displayName": "Ava Smith",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Please pray for my friend Roberto. He is facing car and financial issues and wants to move out of his house by the end of January. Please lift him up in prayer and love.",
-      "ts": "2026-11-23T05:21:44Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7793,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618913,
-  "lastModified": "2026-12-07T05:25:33Z",
+  "lastUpdateId": 669618916,
+  "lastModified": "2026-12-07T06:55:32Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -1219,6 +1219,36 @@
       "kind": "telegram",
       "text": "I’ll double check with the team",
       "ts": "2026-12-07T04:10:57Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8078,
+      "userId": 8583445613,
+      "displayName": "Edward Wei",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Yeah we always do Monday night Bible studies!",
+      "ts": "2026-12-07T06:52:42Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8079,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "I didn't know since Lepesha is not feeling well",
+      "ts": "2026-12-07T06:53:18Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8080,
+      "userId": 8583445613,
+      "displayName": "Edward Wei",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Would love to see you we could use a greeter as I will be grabbing food for us why did ya ask?",
+      "ts": "2026-12-07T06:53:38Z"
     }
   ]
 }

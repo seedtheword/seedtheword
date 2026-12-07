@@ -1095,6 +1095,11 @@ body.community-body {
     .btn-outline { border-color: var(--color-border) !important; color: var(--color-text) !important; }
   </style>
   <!-- GRID LAYOUT OVERRIDE — loaded absolutely last, highest possible specificity -->
+  <!-- DEBUG: make prayer section bright red background -->
+  <style>
+    #channel-prayer { background: red !important; min-height: 200px !important; }
+    #channel-prayer .section-header-card { background: blue !important; color: white !important; }
+  </style>
   <style id="community-grid-override">
     @media(min-width:1024px){
       #social-wrapper {

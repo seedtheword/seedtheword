@@ -3528,41 +3528,13 @@ document.addEventListener('click',function(ev){
     };
   })();
 
-  /* 11. Desktop: auto-switch to Scripture so center feed shows the reader.
-     Wait until switchChannel AND BiblePlan are both available. */
+  /* 11. Desktop: pre-load the Scripture reader without switching tabs.
+     This loads the reader data in background so Scripture is ready when clicked. */
   if (window.innerWidth >= 1024) {
-    var switchTries = 0;
-    var switchInterval = setInterval(function() {
-      switchTries++;
-      if (typeof switchChannel === 'function') {
-        clearInterval(switchInterval);
-        switchChannel('scripture');
-        /* Ensure the reader actually loads — poll until loadReader + BiblePlan are ready */
-        var readerTries = 0;
-        var readerInterval = setInterval(function() {
-          readerTries++;
-          var versesEl = document.getElementById('reader-verses');
-          var refEl    = document.getElementById('reader-ref');
-          var loaded   = refEl && refEl.textContent && refEl.textContent.trim().length > 2
-                         && versesEl && !versesEl.querySelector('.skeleton')
-                         && versesEl.textContent.trim().length > 20;
-          if (loaded) { clearInterval(readerInterval); return; }
-          /* BiblePlan available — force a chapter load */
-          if (typeof loadChapter === 'function' && window.BiblePlan && window.BiblePlan.getReadingForDate) {
-            clearInterval(readerInterval);
-            var r = window.BiblePlan.getReadingForDate(new Date());
-            if (r) loadChapter(r.book, r.chapter, true);
-            else if (typeof loadReader === 'function') loadReader();
-          } else if (typeof loadReader === 'function' && readerTries > 5) {
-            /* loadReader will re-try itself once BiblePlan resolves */
-            loadReader();
-            clearInterval(readerInterval);
-          }
-          if (readerTries > 30) clearInterval(readerInterval);
-        }, 300);
-      }
-      if (switchTries > 40) clearInterval(switchInterval);
-    }, 100);
+    setTimeout(function(){
+      if (typeof loadReader === 'function') loadReader();
+      if (typeof loadGroups === 'function') loadGroups();
+    }, 1000);
   }
 
   /* 12. Populate sidebar What's Happening from Google Calendar data

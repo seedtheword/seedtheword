@@ -2028,6 +2028,11 @@ function switchChannel(ch){
   try { document.documentElement.scrollTop = 0; } catch(e){}
   try { document.body.scrollTop = 0; } catch(e){}
   activeChannel=ch;
+  /* DEBUG: log all sections' current state */
+  console.log('[STW] BEFORE switch to', ch);
+  document.querySelectorAll('.channel-section').forEach(function(s){
+    console.log(' ', s.id, 'hidden='+s.hidden, 'style.display='+s.style.display, 'comp.display='+getComputedStyle(s).display, 'offsetH='+s.offsetHeight);
+  });
   /* Sync channel-bar tabs */
   document.querySelectorAll('.channel-tab').forEach(function(t){
     var a=t.dataset.channel===ch;

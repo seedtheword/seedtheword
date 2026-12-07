@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669618916,
-  "lastModified": "2026-12-07T06:55:32Z",
+  "lastUpdateId": 669618922,
+  "lastModified": "2026-12-07T07:10:32Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -1249,6 +1249,16 @@
       "kind": "telegram",
       "text": "Would love to see you we could use a greeter as I will be grabbing food for us why did ya ask?",
       "ts": "2026-12-07T06:53:38Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8081,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Yes if you can come that would be great !!! We will pray for it!",
+      "ts": "2026-12-07T06:58:40Z"
     }
   ]
 }

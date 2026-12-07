@@ -1095,11 +1095,6 @@ body.community-body {
     .btn-outline { border-color: var(--color-border) !important; color: var(--color-text) !important; }
   </style>
   <!-- GRID LAYOUT OVERRIDE — loaded absolutely last, highest possible specificity -->
-  <!-- DEBUG: make prayer section bright red background -->
-  <style>
-    #channel-prayer { background: red !important; min-height: 200px !important; }
-    #channel-prayer .section-header-card { background: blue !important; color: white !important; }
-  </style>
   <style id="community-grid-override">
     @media(min-width:1024px){
       #social-wrapper {
@@ -2047,6 +2042,7 @@ function switchChannel(ch){
     s.hidden = true;
     s.setAttribute('style', 'display:none;position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;');
   });
+  console.log('[STW] switchChannel to', ch, '— sections hidden:', document.querySelectorAll('.channel-section[hidden]').length);
   var target=document.getElementById('channel-'+ch);
   if(target){
     target.classList.add('is-active');

@@ -2057,6 +2057,8 @@ function switchChannel(ch){
     target.style.opacity = '1';
     target.style.top = '';
     target.style.left = '';
+    target.style.background = (ch !== 'home' && ch !== 'scripture') ? 'rgba(255,255,0,0.3)' : '';
+    console.log('[STW] activated', ch, 'offsetTop='+target.offsetTop, 'offsetParent='+( target.offsetParent ? target.offsetParent.id || target.offsetParent.className.split(' ')[0] : 'null'), 'display='+getComputedStyle(target).display);
   }
   /* Sync left nav */
   document.querySelectorAll('.left-nav__item[data-channel]').forEach(function(btn){

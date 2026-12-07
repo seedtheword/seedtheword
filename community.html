@@ -3529,14 +3529,16 @@ document.addEventListener('click',function(ev){
     };
   })();
 
-  /* 11. Desktop: pre-load the Scripture reader without switching tabs.
-     This loads the reader data in background so Scripture is ready when clicked. */
+  /* 11. Desktop: pre-load reader data after a delay — but skip if it causes layout issues */
+  /* Temporarily disabled to debug scroll issue */
+  /*
   if (window.innerWidth >= 1024) {
     setTimeout(function(){
       if (typeof loadReader === 'function') loadReader();
       if (typeof loadGroups === 'function') loadGroups();
     }, 1000);
   }
+  */
 
   /* 12. Populate sidebar What's Happening from Google Calendar data
      (the google-calendar.js already populates #sidebar-events on some pages;

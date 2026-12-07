@@ -2036,19 +2036,10 @@ function switchChannel(ch){
     /* scrollIntoView only on mobile — on desktop the bar is sticky and always visible */
     if(a&&t.scrollIntoView&&window.innerWidth<1024){try{t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){}}
   });
-  /* Swap active section — set display:none directly then rest of hiding via cssText */
+  /* Swap active section — setAttribute to guarantee display:none cannot be overridden */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.style.display = 'none';
-    s.style.position = 'absolute';
-    s.style.top = '0';
-    s.style.left = '0';
-    s.style.width = '0';
-    s.style.height = '0';
-    s.style.overflow = 'hidden';
-    s.style.visibility = 'hidden';
-    s.style.pointerEvents = 'none';
-    s.style.opacity = '0';
+    s.setAttribute('style', 'display:none;position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;');
   });
   var target=document.getElementById('channel-'+ch);
   if(target){
@@ -2099,12 +2090,7 @@ window.switchChannel=switchChannel;
   /* Mark all sections inactive, explicitly hide via inline style */
   document.querySelectorAll('.channel-section').forEach(function(s){
     s.classList.remove('is-active');
-    s.style.display = 'none';
-    s.style.position = 'absolute';
-    s.style.top = '0'; s.style.left = '0';
-    s.style.width = '0'; s.style.height = '0';
-    s.style.overflow = 'hidden'; s.style.visibility = 'hidden';
-    s.style.pointerEvents = 'none'; s.style.opacity = '0';
+    s.setAttribute('style', 'display:none;position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;');
   });
   /* Activate home */
   var home = document.getElementById('channel-home');

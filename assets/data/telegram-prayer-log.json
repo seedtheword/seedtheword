@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619022,
-  "lastModified": "2026-12-08T16:40:33Z",
+  "lastUpdateId": 669619044,
+  "lastModified": "2026-12-08T16:55:37Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -1385,6 +1385,16 @@
       "kind": "telegram",
       "text": "Лбящим  Бога ,призванным по его изволению все содействие ко Благу.",
       "ts": "2026-12-08T03:51:51Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8189,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "From Ben:\n\nHey, I was just texting Brian.\n\n I was planning to hang out with him today, but something happened.\n\nThey had to take his mom to a medical center in Seattle to get her checked up.\n\n She is not feeling well and has had black spots appearing underneath her skin for a while.\n\n I offered us to pray his mom and family. \n\nHe said yes, and said thanks.\n\nCan we get some people to pray for Brian's mom and family?",
+      "ts": "2026-12-08T16:53:20Z"
     }
   ]
 }

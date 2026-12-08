@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619046,
-  "lastModified": "2026-12-08T17:10:40Z",
+  "lastModified": "2026-12-08T18:25:33Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -516,16 +516,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7797,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Please pray for my strength in Jesus, that I may keep persevering even when times get tough or discouraging",
-      "ts": "2026-11-24T18:14:35Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7802,

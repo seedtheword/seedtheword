@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619157,
-  "lastModified": "2026-12-10T21:40:35Z",
+  "lastUpdateId": 669619158,
+  "lastModified": "2026-12-10T22:10:36Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -522,26 +522,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7828,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Forwarded from a friend @Saha262626",
-      "ts": "2026-11-26T22:01:37Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 7829,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "I thank God for everything He has done this year: for the opportunity to go to Poland, for the wonderful time spent with the youth, for the Holy Spirit, for the moments of evangelism, and for David Ageev.",
-      "ts": "2026-11-26T22:01:37Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7834,
@@ -1371,6 +1351,16 @@
       "kind": "telegram",
       "text": "Amen",
       "ts": "2026-12-09T12:27:30Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8286,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Please pray for patience and strength in this time with my family.",
+      "ts": "2026-12-10T22:07:23Z"
     }
   ]
 }

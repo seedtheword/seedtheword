@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619180,
-  "lastModified": "2026-12-11T18:55:33Z",
+  "lastModified": "2026-12-11T19:40:36Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -522,16 +522,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7846,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Pray for strength in my life, guidance on what the next step is, for wisdom, and most of all, for my family.\nThank you Seed The Word",
-      "ts": "2026-11-27T19:35:19Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7847,

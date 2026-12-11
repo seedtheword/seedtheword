@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619172,
-  "lastModified": "2026-12-11T08:10:32Z",
+  "lastModified": "2026-12-11T08:25:35Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -522,26 +522,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7835,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Forwarded from a German friend 🤗",
-      "ts": "2026-11-27T08:15:13Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 7836,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "I'm also gratefull for you my brother in christ 😊",
-      "ts": "2026-11-27T08:15:13Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7837,

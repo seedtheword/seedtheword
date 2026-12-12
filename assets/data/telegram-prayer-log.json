@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619183,
-  "lastModified": "2026-12-12T14:25:32Z",
+  "lastUpdateId": 669619186,
+  "lastModified": "2026-12-12T14:40:33Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -1361,6 +1361,26 @@
       "kind": "telegram",
       "text": "Glory in the highest",
       "ts": "2026-12-11T05:38:02Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8311,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Prayer for scammer",
+      "ts": "2026-12-12T14:32:56Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8312,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "That they repent and turn away from this life",
+      "ts": "2026-12-12T14:33:16Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619213,
-  "lastModified": "2026-12-13T17:25:32Z",
+  "lastModified": "2026-12-13T21:10:31Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -528,16 +528,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7930,
-      "userId": 8583445613,
-      "displayName": "Edward Wei",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Team, let's be praying for Ella's dad Jorge:\n\n\"My father was having some heart issues this weekend so we've been at the ER all weekend\"",
-      "ts": "2026-11-29T20:57:52Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7931,

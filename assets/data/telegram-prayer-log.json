@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619240,
-  "lastModified": "2026-12-16T14:25:34Z",
+  "lastModified": "2026-12-16T16:10:38Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -540,16 +540,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 7966,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Prayer for direction, and safety.\n\nThat I don't take things into my hands and lean on my own understanding.\n\nIf I become homeless prayers for Gods provision and support.",
-      "ts": "2026-12-02T15:55:57Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 7988,

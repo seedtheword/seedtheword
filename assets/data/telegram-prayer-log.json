@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619258,
-  "lastModified": "2026-12-18T01:40:36Z",
+  "lastModified": "2026-12-18T01:49:37Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -546,26 +546,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8006,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Praise God, at least 1 more day, I have been delayed being moved back to morning stocking.\n\nOne step at a time.\n\nStep by step.",
-      "ts": "2026-12-04T01:48:36Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 8007,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "We might have more days but guaranteed I am not going back tomorrow.",
-      "ts": "2026-12-04T01:49:18Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8029,

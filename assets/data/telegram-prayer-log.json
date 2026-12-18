@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619260,
-  "lastModified": "2026-12-18T18:10:39Z",
+  "lastModified": "2026-12-18T18:25:38Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -546,26 +546,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8038,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Prayers that I may do, what I am needed to do.\n\nI really don't want to quit my job, so hopefully they open a position.\n\nI had a physical therapist appointment this morning, and my tendons were so tight.\n\nWe had to stop early and they typed up a recommendation",
-      "ts": "2026-12-04T18:13:55Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 8039,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "I got told by my father not to quit, hopefully I will be given the opportunity to heal as I need.\n\nIf I can't... I might just need to stop.",
-      "ts": "2026-12-04T18:15:04Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8040,

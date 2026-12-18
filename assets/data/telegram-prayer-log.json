@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619260,
-  "lastModified": "2026-12-18T17:55:40Z",
+  "lastModified": "2026-12-18T18:10:39Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -546,16 +546,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8037,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Hallelujah!",
-      "ts": "2026-12-04T18:03:08Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8038,

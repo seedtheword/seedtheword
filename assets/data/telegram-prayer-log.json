@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619274,
-  "lastModified": "2026-12-19T16:17:41Z",
+  "lastModified": "2026-12-19T16:25:39Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -552,16 +552,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8050,
-      "userId": 9006530294,
-      "displayName": "Яков",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Благословений",
-      "ts": "2026-12-05T16:20:47Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8058,

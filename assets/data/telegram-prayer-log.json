@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619308,
-  "lastModified": "2026-12-20T17:10:46Z",
+  "lastModified": "2026-12-20T19:10:52Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -552,16 +552,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8059,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Prayers for service members that my Dads church was doing special prayers for them today. 🙏",
-      "ts": "2026-12-06T19:10:20Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8060,

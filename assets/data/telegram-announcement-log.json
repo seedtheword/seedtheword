@@ -1,6 +1,6 @@
 {
   "_help": "Auto-managed by .github/scripts/post_calendar_to_telegram.py. Tracks which event statuses have been announced so we don't spam the chat. Do not edit by hand; if you need to force a re-announcement, delete the relevant event entry and commit.",
-  "updated": "2026-12-19T00:26:12+00:00",
+  "updated": "2026-12-20T03:26:10+00:00",
   "events": {
     "t23tminu5mkg15ote1mc6m2730@google.com": {
       "title": "SEED THE WORD YOUNG ADULTS/BIBLE STUDY",
@@ -12,8 +12,8 @@
     },
     "jld2489fp6rmg6trefedbao81k@google.com": {
       "title": "SEED THE WORD CHRISTMAS CAROLING",
-      "start": "2026-12-17T02:00:00+00:00",
-      "lastPosted": "2026-12-13T03:26:06+00:00",
+      "start": "2026-12-24T02:30:00+00:00",
+      "lastPosted": "2026-12-20T03:26:10+00:00",
       "upcomingPosted": true,
       "reminderPosted": true,
       "recapPosted": true
@@ -21,13 +21,13 @@
     "g5khotcb5rvegi4dtd11knlrhg@google.com": {
       "title": "Sam Petrov prayer night",
       "start": "2026-12-19T03:00:00+00:00",
-      "lastPosted": "2026-12-19T00:26:12+00:00",
+      "lastPosted": "2026-12-20T03:26:10+00:00",
       "recapPosted": true,
       "reminderPosted": true
     }
   },
   "schedule": {
     "lastOverview": "2026-11-02",
-    "lastRecap": "2026-12-12"
+    "lastRecap": "2026-12-19"
   }
 }

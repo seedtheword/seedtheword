@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619326,
-  "lastModified": "2026-12-21T22:10:36Z",
+  "lastModified": "2026-12-21T22:25:44Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -558,16 +558,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8138,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "My bad we’re doing this in the wrong channel 😅",
-      "ts": "2026-12-07T22:10:42Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8145,

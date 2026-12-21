@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619312,
-  "lastModified": "2026-12-21T06:55:38Z",
+  "lastModified": "2026-12-21T07:10:37Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -552,16 +552,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8081,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Yes if you can come that would be great !!! We will pray for it!",
-      "ts": "2026-12-07T06:58:40Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8099,

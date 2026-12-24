@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619340,
-  "lastModified": "2026-12-24T14:40:37Z",
+  "lastModified": "2026-12-24T16:17:38Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -555,6 +555,12 @@
       "messageId": 8438,
       "entryCount": 1,
       "postedAt": "2026-12-21T16:17:36Z"
+    },
+    "2026-W52-thu": {
+      "since": "2026-12-24T16:17:30Z",
+      "messageId": 8462,
+      "entryCount": 2,
+      "postedAt": "2026-12-24T16:17:38Z"
     }
   },
   "entries": [

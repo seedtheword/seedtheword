@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619345,
-  "lastModified": "2026-12-24T22:10:39Z",
+  "lastUpdateId": 669619347,
+  "lastModified": "2026-12-24T22:25:36Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -564,16 +564,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8287,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Always praying fam!",
-      "ts": "2026-12-10T22:14:16Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8288,

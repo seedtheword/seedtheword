@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619354,
-  "lastModified": "2026-12-25T05:25:42Z",
+  "lastModified": "2026-12-25T05:40:43Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -564,36 +564,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8297,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Thank you brother 🙏",
-      "ts": "2026-12-11T05:37:46Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 8298,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "All glory to God",
-      "ts": "2026-12-11T05:37:54Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 8299,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Glory in the highest",
-      "ts": "2026-12-11T05:38:02Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8311,

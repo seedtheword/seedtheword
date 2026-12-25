@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619348,
-  "lastModified": "2026-12-24T23:40:41Z",
+  "lastModified": "2026-12-25T00:10:41Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -564,16 +564,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8289,
-      "userId": 8856423800,
-      "displayName": "Ella",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Keep going the Lord sees your efforts",
-      "ts": "2026-12-11T00:09:09Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8290,

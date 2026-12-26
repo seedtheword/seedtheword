@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619374,
-  "lastModified": "2026-12-26T13:40:34Z",
+  "lastModified": "2026-12-26T14:40:51Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -564,26 +564,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8311,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Prayer for scammer",
-      "ts": "2026-12-12T14:32:56Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 8312,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "That they repent and turn away from this life",
-      "ts": "2026-12-12T14:33:16Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8340,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619402,
-  "lastModified": "2026-12-28T23:25:38Z",
+  "lastUpdateId": 669619404,
+  "lastModified": "2026-12-28T23:55:41Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -775,6 +775,26 @@
       "kind": "telegram",
       "text": "He sounds like a Christian, he does Christian things, yet, smokes and would box people for fun, neither are explicit sins, he's an interesting fella.",
       "ts": "2026-12-28T22:15:39Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8519,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Pray for Noei, he's a young guy who was wearing a necklace of Judas, whom I hopefully convinced to go back to church",
+      "ts": "2026-12-28T23:52:30Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8520,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Travis, prayers for him, a roommate who is battling cancer, that he might recieve healing",
+      "ts": "2026-12-28T23:53:16Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619397,
-  "lastModified": "2026-12-28T16:17:43Z",
+  "lastUpdateId": 669619399,
+  "lastModified": "2026-12-28T22:10:40Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -735,6 +735,26 @@
       "kind": "telegram",
       "text": "I was able to evangelize to my Zip driver Mike, and encouraged him to go to church tomorrow, please pray for him",
       "ts": "2026-12-27T04:54:39Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8515,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "I am so grateful for a family like you guys. I cannot stress enough. Thank you for a year full of good people, good memories, and lots of Jesus",
+      "ts": "2026-12-28T21:55:59Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8516,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Praise God, I am greatful for you guys, you guys are awesome, definitely you are my brothers and sisters in Christ",
+      "ts": "2026-12-28T22:03:50Z"
     }
   ]
 }

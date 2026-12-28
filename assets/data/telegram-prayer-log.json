@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619399,
-  "lastModified": "2026-12-28T22:10:40Z",
+  "lastUpdateId": 669619401,
+  "lastModified": "2026-12-28T22:25:51Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -755,6 +755,26 @@
       "kind": "telegram",
       "text": "Praise God, I am greatful for you guys, you guys are awesome, definitely you are my brothers and sisters in Christ",
       "ts": "2026-12-28T22:03:50Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8517,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Hey, can we lift up this brother in Christ in prayer, Brian Magee, for healing in his arm, in case he isn't saved, let Jesus work in his soul.",
+      "ts": "2026-12-28T22:11:26Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8518,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "He sounds like a Christian, he does Christian things, yet, smokes and would box people for fun, neither are explicit sins, he's an interesting fella.",
+      "ts": "2026-12-28T22:15:39Z"
     }
   ]
 }

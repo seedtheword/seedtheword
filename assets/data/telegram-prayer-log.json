@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619396,
-  "lastModified": "2026-12-28T01:25:47Z",
+  "lastModified": "2026-12-28T02:40:38Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -570,26 +570,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8344,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "We will be praying fervently 🙏💞 thank you for reaching out to us!",
-      "ts": "2026-12-14T02:39:07Z"
-    },
-    {
-      "chatId": -1003502632009,
-      "messageId": 8345,
-      "userId": 7369089799,
-      "displayName": "Vanessa Arent",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "You’re always welcome to join our group with our activities!",
-      "ts": "2026-12-14T02:39:28Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8346,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619458,
-  "lastModified": "2026-12-30T07:40:36Z",
+  "lastUpdateId": 669619459,
+  "lastModified": "2026-12-30T07:55:36Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -835,6 +835,16 @@
       "kind": "telegram",
       "text": "But do be praying for Ella and her health too",
       "ts": "2026-12-30T00:06:01Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8560,
+      "userId": 5309134293,
+      "displayName": "David",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "@Vanessa_mind please DM me about the Ellie situation, this is new",
+      "ts": "2026-12-30T07:47:00Z"
     }
   ]
 }

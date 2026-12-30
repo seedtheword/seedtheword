@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619461,
-  "lastModified": "2026-12-30T15:40:36Z",
+  "lastUpdateId": 669619464,
+  "lastModified": "2026-12-30T15:55:40Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -845,6 +845,16 @@
       "kind": "telegram",
       "text": "@Vanessa_mind please DM me about the Ellie situation, this is new",
       "ts": "2026-12-30T07:47:00Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8563,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Pray for my flight to Idaho!",
+      "ts": "2026-12-30T15:53:40Z"
     }
   ]
 }

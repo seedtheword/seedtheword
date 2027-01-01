@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619473,
-  "lastModified": "2027-01-01T22:40:43Z",
+  "lastUpdateId": 669619476,
+  "lastModified": "2027-01-01T23:25:44Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -801,6 +801,36 @@
       "kind": "telegram",
       "text": "Pray for my flight to Idaho!",
       "ts": "2026-12-30T15:53:40Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8578,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Prayer request from Ellie:\n\nHappy new year . I got kicked out of my house last night because my roommate accused of stealing food. I’m having so much warfare I need al the prayers I can get and help please share this with your group I have to come up with a couple of hundred dollars to survive the next week . I got paid but now I’m literally on the streets I had to go back to my parents I feel as if I’m truly dying",
+      "ts": "2027-01-01T23:17:05Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8579,
+      "userId": 5309134293,
+      "displayName": "David",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "TELL HER TO COME TO PRAYER IMMEDIATELY",
+      "ts": "2027-01-01T23:24:00Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8580,
+      "userId": 5309134293,
+      "displayName": "David",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "It's only going to get worse",
+      "ts": "2027-01-01T23:24:07Z"
     }
   ]
 }

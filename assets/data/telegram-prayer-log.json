@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619478,
-  "lastModified": "2027-01-01T23:40:33Z",
+  "lastModified": "2027-01-01T23:55:33Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -582,16 +582,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8393,
-      "userId": 8045440327,
-      "displayName": "Liam Webster PrayerDog",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "Prayer for Matthew he's a sampler guy at Costco he is asking for Prayer for guidance and discipline and strength, additional growth in faith.",
-      "ts": "2026-12-18T23:41:41Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8409,

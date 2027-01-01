@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastUpdateId": 669619470,
-  "lastModified": "2027-01-01T03:40:42Z",
+  "lastModified": "2027-01-01T20:55:32Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -582,16 +582,6 @@
     }
   },
   "entries": [
-    {
-      "chatId": -1003502632009,
-      "messageId": 8389,
-      "userId": 5309134293,
-      "displayName": "David",
-      "anonymous": false,
-      "kind": "telegram",
-      "text": "The guys and myself went on a night stroll and ended up evangelizing and handed out 5 Bibles, 2 in Russian and 3 in Lithuanian, God is alive!",
-      "ts": "2026-12-18T20:55:16Z"
-    },
     {
       "chatId": -1003502632009,
       "messageId": 8393,

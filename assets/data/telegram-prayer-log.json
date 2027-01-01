@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619476,
-  "lastModified": "2027-01-01T23:25:44Z",
+  "lastUpdateId": 669619478,
+  "lastModified": "2027-01-01T23:40:33Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -831,6 +831,16 @@
       "kind": "telegram",
       "text": "It's only going to get worse",
       "ts": "2027-01-01T23:24:07Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8582,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Can I forward this to SOL",
+      "ts": "2027-01-01T23:37:25Z"
     }
   ]
 }

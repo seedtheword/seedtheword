@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastUpdateId": 669619478,
-  "lastModified": "2027-01-01T23:55:33Z",
+  "lastUpdateId": 669619482,
+  "lastModified": "2027-01-02T00:10:31Z",
   "optOut": [],
   "completedSlots": {
     "2026-W22-thu": {
@@ -831,6 +831,26 @@
       "kind": "telegram",
       "text": "Can I forward this to SOL",
       "ts": "2027-01-01T23:37:25Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8583,
+      "userId": 7369089799,
+      "displayName": "Vanessa Arent",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Where though",
+      "ts": "2027-01-01T23:59:08Z"
+    },
+    {
+      "chatId": -1003502632009,
+      "messageId": 8584,
+      "userId": 8045440327,
+      "displayName": "Liam Webster PrayerDog",
+      "anonymous": false,
+      "kind": "telegram",
+      "text": "Pray, is what I believe he meant we don't need a tabernacle anymore",
+      "ts": "2027-01-02T00:00:38Z"
     }
   ]
 }
